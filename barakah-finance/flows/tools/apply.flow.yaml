@@ -242,11 +242,26 @@ steps:
   aborted:
     - end: { status: aborted, body: '{$t("apply.aborted")}' }
 
+  # A failed save after a form: "send again" CARRIES what the applicant already gave (the
+  # product, name and income are this flow's inputs; a `with:` folds them into the form's state),
+  # so only the rest is asked again — the form does not start over.
   save_failed:
-    - answer:
-        instructions: 'The application could not be saved. Say so plainly in one line and give the branch line. Do NOT claim an application exists.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("apply.save_failed_body")}'
+        buttons:
+          - { title: '{$t("apply.btn_resend")}', on_select: { invoke: apply, with: { product_id: '$state.product_id', full_name: '$state.full_name', monthly_income: '$state.monthly_income', salary_certificate: '$state.salary_certificate' } } }
+          - { title: '{$t("apply.btn_home")}',   on_select: { invoke: home } }
+      memory_note: 'The application could NOT be saved — no application exists. Nothing was promised.'
+    - end: applied
 
-  # Reached from a picker's `on_empty:` — the list came back empty (e.g. before the catalog is
-  # filled). `aborted`: nothing was done. The AI Agent says it, in the language the customer writes in.
+  # Reached from a picker's `on_empty:` — the product list came back empty (e.g. before the
+  # catalog is filled). `aborted`: nothing was done. The card says so in the pack's own words.
   nothing_to_pick:
-    - end: { status: aborted, instructions: 'There is nothing to choose from for this right now — the list came back empty. Say so in one short line, in the customer''s language, and offer another way to help. Do NOT invent options.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("apply.nothing_body")}'
+        buttons:
+          - { title: '{$t("apply.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No finance product is published yet, so there was nothing to choose — nothing was done.'
+    - end: aborted

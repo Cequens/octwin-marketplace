@@ -2,7 +2,7 @@
 # Strict schema: unknown keys are rejected on deploy. Keep `octwin validate` green.
 
 id:          xpeng-egypt
-version: '4.9.2'
+version: '4.10.0'
 description: 'XPeng Egypt assistant — browse models, capture leads, book test drives, activate the XPeng App, open after-sales support tickets, or talk to a person, on WhatsApp & web (AR/EN).'
 
 # Storefront face. Without this block the pack still publishes and installs, but
@@ -72,6 +72,8 @@ inbound_preprocessing:
 agents:
   - id:                assistant
     display_name:      'XPeng Egypt Assistant'
+    # With the AI switched off (a no-AI project or test chat), a message that matches nothing opens home.
+    when_unsure: [flow: home]
     tools:
       - home
       - browse-models
@@ -88,3 +90,18 @@ agents:
     include_platform_protocol: true
     instructions:
       - file: prompts/identity.md
+
+# ONE failure card for every flow: it answers any `failed` port a step leaves out (which used to throw into the
+# generic apology). "Start again" re-opens the flow that failed (`$self`) — honestly named, since answers already
+# given are not kept — and home is always there. The same with the AI on or off.
+flow_defaults:
+  outputs:
+    failed:
+      - render:
+          render_intent: detail_card
+          body: '{$t("xpeng-egypt.failure_body")}'
+          buttons:
+            - { title: '{$t("xpeng-egypt.failure_start_again")}', on_select: { invoke: $self } }
+            - { title: '{$t("xpeng-egypt.failure_home")}', on_select: { invoke: home } }
+        memory_note: 'A step failed; offered to start this flow again or go back to the main menu.'
+      - end: failed

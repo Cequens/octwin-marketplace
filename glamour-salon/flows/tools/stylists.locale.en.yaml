@@ -4,3 +4,9 @@ strings:
   intro:      '👩‍🎨 Our team — ordered by what clients rated them:'
   rating:     '⭐ {rating} from {count} reviews'
   btn_book:   '📅 Book with her'
+
+  none_body:        '👩‍🎨 Our team list is not published yet. Browse our services and prices, or go back to the main menu.'
+  unavailable_body: '😔 We could not load the team list just now. Please try again in a moment.'
+  btn_services:     '💈 Services & prices'
+  btn_retry:        '🔄 Try again'
+  btn_home:         '🏠 Main menu'

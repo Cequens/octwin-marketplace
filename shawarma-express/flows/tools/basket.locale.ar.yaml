@@ -68,3 +68,15 @@ strings:
   placed_branch:    '🏠 الفرع: {branch}'
   placed_eta:       '🛵 المطبخ بدأ التحضير — بنبلّغك أول ما يخرج مع الدليفري.'
   aborted:          'تم إلغاء الأوردر — سلتك زي ما هي 🛒'
+
+  # Edge steps — a short line + taps that move the customer on (no model speaks here).
+  short_body:       '⚠️ ناقصك {shortfall} وتوصل للحد الأدنى للتوصيل ({minimum}). ضيف إضافة أو مشروب ونكمّل.'
+  sold_out:         '😔 {dish} خلص النهارده. شوف حاجة تانية من نفس القسم.'
+  place_failed:     '😔 الأوردر ما اتسجّلش بسبب مشكلة عندنا — سلتك محفوظة زي ما هي. جرّب كمان شوية أو كلّم أقرب فرع.'
+  unavailable:      '😔 السلة مش متاحة دلوقتي. جرّب كمان شوية.'
+  btn_sides:        '🍟 الإضافات'
+  btn_drinks:       '🥤 المشروبات'
+  btn_basket:       '🛒 سلتي'
+  btn_similar:      '🌯 أصناف شبهه'
+  btn_branches:     '📍 فروعنا'
+  btn_home:         '🏠 الرئيسية'

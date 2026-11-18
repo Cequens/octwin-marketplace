@@ -49,3 +49,8 @@ strings:
   result_widened:  '✨ I did not find an exact match within your budget, but these {count} are closest to your taste:'
   btn_add:         '🛒 Add to basket'
   btn_detail:      '📋 Details'
+
+  # Edge steps — a short line + taps that move the shopper on (no model speaks here).
+  nothing:         '😔 Nothing in the collection matches right now: {brief}. Browse the whole collection, or take the quiz again with other answers.'
+  btn_shop:        '🛍️ Full collection'
+  btn_again:       '🔄 Retake the quiz'

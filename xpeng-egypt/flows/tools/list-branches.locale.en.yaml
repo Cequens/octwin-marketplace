@@ -15,3 +15,6 @@ strings:
   intro_near:  'Here are the XPENG showrooms closest to you 👇 nearest first.'
   km:          '{km} km away'
   directions:  '🗺️ Directions'
+
+  too_far_body: 'There is no XPENG showroom near your location — all three are in Greater Cairo: Sheikh Zayed, DUNE Mall and Mivida. Leave your details and our sales team will contact you.'
+  none_body:    "Sorry, we can't show the showroom details right now. Leave your details and our sales team will contact you."

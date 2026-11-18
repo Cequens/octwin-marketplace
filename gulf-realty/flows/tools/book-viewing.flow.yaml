@@ -201,7 +201,6 @@ steps:
         ok:           [{ goto: booked }]
         full:         [{ goto: slot_taken }]
         invalid_slot: [{ goto: slot_taken }]
-        failed:       [{ end: failed }]
         invalid: []
 
   booked:
@@ -243,10 +242,29 @@ steps:
   # Reached from the slot picker's on_empty: when there is nothing free to
   # offer. aborted, not applied - nothing was booked, and the terminal drives
   # the envelope, thread memory and analytics.
+  # Its copy used to ASK ("another advisor, or later?") with nothing to tap — with no AI reading
+  # the reply, the question had no answer. The taps are the answer now; "another advisor"
+  # keeps the project, so only the advisor is asked again.
   no_slots:
-    - end: { status: aborted, body: '{$t("book-viewing.no_slots")}' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("book-viewing.no_slots")}'
+        buttons:
+          - { title: '{$t("book-viewing.btn_other_advisor")}', on_select: { invoke: book-viewing, with: { development_id: '$state.development_id' } } }
+          - { title: '{$t("book-viewing.btn_browse")}',        on_select: { invoke: browse-projects } }
+          - { title: '{$t("book-viewing.btn_home")}',          on_select: { invoke: home } }
+      memory_note: 'No free viewing slots with that advisor; offered another advisor or the projects.'
+    - end: aborted
 
-  # Reached from a picker's `on_empty:` — the list came back empty (e.g. before the catalog is
-  # filled). `aborted`: nothing was done. The AI Agent says it, in the customer's language.
+  # Reached from a picker's `on_empty:` — no project or no advisor to offer (e.g. before the
+  # catalog is filled). `aborted`: nothing was done.
   nothing_to_pick:
-    - end: { status: aborted, instructions: 'There is nothing to choose from for this right now — the list came back empty. Say so in one short line, in the customer''s language, and offer another way to help. Do NOT invent options.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("book-viewing.nothing_body")}'
+        buttons:
+          - { title: '{$t("book-viewing.btn_browse")}', on_select: { invoke: browse-projects } }
+          - { title: '{$t("book-viewing.btn_mine")}',   on_select: { invoke: my-requests } }
+          - { title: '{$t("book-viewing.btn_home")}',   on_select: { invoke: home } }
+      memory_note: 'Nothing to book a viewing with right now (no project or no advisor listed).'
+    - end: aborted

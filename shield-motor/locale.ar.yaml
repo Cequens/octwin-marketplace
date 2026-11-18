@@ -5,6 +5,10 @@
 # is not covered without the bot adding a reason the assessor did not give.
 pack_id: shield-motor
 strings:
+  # The pack's ONE failure card (manifest `flow_defaults.outputs.failed`).
+  failure_body: 'عذراً، حدث خلل لدينا ولم نتمكن من الإكمال. يمكنك البدء من جديد أو العودة إلى القائمة الرئيسية.'
+  failure_start_again: '🔁 ابدأ من جديد'
+  failure_home: '🏠 القائمة الرئيسية'
   field_picker_footer: 'اختر من القائمة 👆'
 
   cases.own_damage:   'أضرار بالمركبة'

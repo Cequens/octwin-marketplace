@@ -20,3 +20,9 @@ strings:
   down_header:       '⚠️ الأسعار غير متاحة الآن'
   down_body:         'ما قدرنا نوصل لنظام الأسعار هذه اللحظة. تقدر تسجّل طلبك وبنرجع لك بالسعر المعتمد.'
   btn_rfq_anyway:    '📝 سجّل الطلب'
+
+  # Edge steps — a short line + taps that move the customer on (no model speaks here).
+  no_match:          '🔍 ما لقينا «{asked}» في قائمة الأسعار. سجّل طلب عرض سعر ونوفّره لك، أو تصفّح كل الأصناف.'
+  empty:             '📭 قائمة الأسعار فاضية الحين. سجّل طلبك وبنرجع لك بالسعر المعتمد.'
+  btn_all:           '🧱 كل الأصناف'
+  btn_home:          '🏠 الرئيسية'

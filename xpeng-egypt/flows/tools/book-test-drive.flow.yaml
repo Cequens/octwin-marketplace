@@ -326,14 +326,34 @@ steps:
                 body: '{$state.branch_name}'
     - end: applied
 
+  # Too late, not a failure: picking another time IS the next move. The tap carries the model
+  # and (when it came in) the showroom, so only the slot and the contact confirm are asked again.
   slot_taken:
-    - answer:
-        instructions: "The chosen test-drive slot is no longer available (just taken or full). Apologize briefly in the customer's language and invite them to book again to pick another time."
+    - render:
+        render_intent: detail_card
+        body: '{$t("book-test-drive.slot_taken_body")}'
+        buttons:
+          - { title: '{$t("book-test-drive.btn_other_time")}', on_select: { invoke: book-test-drive, with: { branch_code: '$input.branch_code', model_code: '$state.model_code' } } }
+          - { title: '{$t("xpeng-egypt.cta_leave_details")}', on_select: { invoke: capture-lead, with: { interested_model: '$state.model_code', interest_type: test_drive } } }
+      memory_note: 'The chosen test-drive slot at {$state.branch_name} was taken before it could be booked — nothing was reserved.'
+    - end: applied
 
   no_slots:
-    - answer:
-        instructions: "There are no open test-drive slots at this showroom right now. Apologize in the customer's language, suggest trying another branch, or offer to capture their details via capture-lead so sales can arrange a time."
+    - render:
+        render_intent: detail_card
+        body: '{$t("book-test-drive.no_slots_body", { branch: $coalesce($state.branch_name, "") })}'
+        buttons:
+          - { title: '{$t("book-test-drive.btn_other_branch")}', on_select: { invoke: book-test-drive, with: { model_code: '$state.model_code' } } }
+          - { title: '{$t("xpeng-egypt.cta_leave_details")}',   on_select: { invoke: capture-lead, with: { interested_model: '$state.model_code', interest_type: test_drive } } }
+      memory_note: 'No open test-drive slots at {$state.branch_name} in the next 14 days — offered another showroom or a sales callback.'
+    - end: applied
 
   no_branches:
-    - answer:
-        instructions: "Showrooms couldn't be loaded. Apologize briefly in the customer's language and offer to take their details via capture-lead."
+    - render:
+        render_intent: detail_card
+        body: '{$t("book-test-drive.no_branches_body")}'
+        buttons:
+          - { title: '{$t("xpeng-egypt.cta_leave_details")}', on_select: { invoke: capture-lead, with: { interested_model: '$state.model_code', interest_type: test_drive } } }
+          - { title: '{$t("xpeng-egypt.cta_browse")}',        on_select: { invoke: browse-models } }
+      memory_note: 'No showroom could be listed for a test drive — offered a sales callback.'
+    - end: applied

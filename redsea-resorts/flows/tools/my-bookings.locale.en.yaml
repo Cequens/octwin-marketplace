@@ -4,3 +4,9 @@ strings:
   header:      '🧾 Your bookings'
   btn_rooms:   '🛏️ Rooms'
   btn_book:    '📅 New booking'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'You have no booking yet 🌊 Browse the rooms and book your stay in minutes.'
+  unavailable_body: 'Sorry, we cannot show your bookings just now. Please try again shortly.'
+  btn_retry:        '🔄 Try again'
+  btn_home:         '🏠 Home'

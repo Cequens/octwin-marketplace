@@ -133,7 +133,15 @@ steps:
       memory_note: 'Fragrance quiz widened past the budget cap and recommended {$length($picks.rows)} product(s).'
     - end: applied
 
+  # Nothing like it in the catalogue — say what they asked for, and offer the whole
+  # collection, or the quiz again with other answers (a search, not a save: safe to repeat).
   nothing:
-    - answer:
-        data: { brief: '$state.brief' }
-        instructions: 'The quiz produced no match. Say so in one line, mention what they asked for, and offer a full browse (shop). Never invent a product.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("fragrance-finder.nothing", { brief: $state.brief })}'
+        buttons:
+          - { title: '{$t("fragrance-finder.btn_shop")}',  on_select: { invoke: shop } }
+          - { title: '{$t("fragrance-finder.btn_again")}', on_select: { invoke: fragrance-finder } }
+      memory_note: 'The fragrance quiz found no match for "{$state.brief}" — offered the full collection.'
+      data: { brief: '$state.brief' }
+    - end: applied

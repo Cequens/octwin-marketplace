@@ -71,9 +71,23 @@ steps:
     - end: applied
 
   none:
-    - answer:
-        instructions: 'This customer has no vehicle or job on file yet. Say so warmly in one line and offer the photo triage (damage-check) or the service menu.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("my-garage.header")}'
+        body: '{$t("my-garage.none_body")}'
+        buttons:
+          - { title: '{$t("my-garage.btn_check")}',    on_select: { invoke: damage-check } }
+          - { title: '{$t("my-garage.btn_services")}', on_select: { invoke: services } }
+      memory_note: 'This customer has no vehicle or job card on file yet; offered the photo check and the service menu.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The garage lookup failed. Apologise in one line and offer to try again shortly. Do NOT state a job stage from memory.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("my-garage.header")}'
+        body: '{$t("my-garage.unavailable_body")}'
+        buttons:
+          - { title: '{$t("my-garage.btn_retry")}', on_select: { invoke: my-garage } }
+          - { title: '{$t("my-garage.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The garage lookup failed; no job stage was stated.'
+    - end: applied

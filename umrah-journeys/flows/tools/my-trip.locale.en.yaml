@@ -11,3 +11,8 @@ strings:
   none_header:   '🧾 No booking yet'
   none_body:     'We have not recorded a booking for you yet. Would you like to see the available packages and have us hold one for you?'
   btn_book:      '📝 Book a package'
+
+  # Edge steps — a short line + taps that move the pilgrim on (no model speaks here).
+  unavailable:   '😔 We cannot show your booking right now. Please try again in a little while.'
+  btn_retry:     '🔄 Try again'
+  btn_home:      '🏠 Main menu'

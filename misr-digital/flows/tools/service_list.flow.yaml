@@ -27,7 +27,6 @@ steps:
       outputs:
         ok:     [{ goto: show }]
         empty:  [{ goto: none }]
-        failed: [{ end: failed }]
   show:
     # Journey: browsing a category is searching by another route.
     - track: { event: category_browsed, metadata: { category: '$input.category' } }
@@ -43,6 +42,15 @@ steps:
           on_select:   { invoke: service_detail, with: { code: '$item.fields.code' } }
       memory_note: 'Listed services in a category ({$page.total}).'
     - end: applied
+  # An empty category: offer the other categories and the portal, never a dead end.
   none:
-    - answer:
-        instructions: 'No services were found in that category yet. Apologize briefly and offer to browse other categories via the services menu, or open the portal at digital.gov.eg. Reply in FORMAL Arabic (فصحى) — this is a government service.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("service_list.none_body")}'
+        buttons:
+          - { title: '{$t("service_list.btn_services")}', on_select: { invoke: services } }
+          - { title: '{$t("service_list.btn_portal")}',   on_select: { invoke: portal } }
+          - { title: '{$t("service_list.btn_home")}',     on_select: { invoke: home } }
+      memory_note: 'No services listed in the category "{$input.category}" yet; offered the other categories and the portal.'
+      data: { category: '$input.category' }
+    - end: applied

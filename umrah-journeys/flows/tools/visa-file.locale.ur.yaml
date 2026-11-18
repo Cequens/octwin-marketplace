@@ -44,3 +44,7 @@ strings:
   btn_packages:      '🕋 پیکجز دیکھیں'
   caption_photo:     'ذاتی تصویر — {name}'
   uploaded_photo:    '🖼️ ہمیں ذاتی تصویر بھی مل گئی۔'
+
+  # Edge steps — a short line + taps that move the pilgrim on (no model speaks here).
+  attach_failed:     '⚠️ پاسپورٹ کی تصویر مل گئی، لیکن ہماری طرف کی خرابی کی وجہ سے آپ کی فائل میں شامل نہیں ہو سکی۔ ویزا ٹیم آپ کے ساتھ اس کی پیروی کرے گی۔'
+  unavailable:       '😔 فائل کا نظام اس وقت دستیاب نہیں۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔'

@@ -49,3 +49,8 @@ strings:
   result_widened:  '✨ No encontré nada exacto dentro de tu presupuesto, pero estos {count} son los más cercanos a tu gusto:'
   btn_add:         '🛒 Añadir a la cesta'
   btn_detail:      '📋 Detalles'
+
+  # Edge steps — a short line + taps that move the shopper on (no model speaks here).
+  nothing:         '😔 Ahora mismo no hay nada que encaje con: {brief}. Mira toda la colección, o repite el test con otras respuestas.'
+  btn_shop:        '🛍️ La colección'
+  btn_again:       '🔄 Repetir el test'

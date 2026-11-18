@@ -60,3 +60,11 @@ strings:
   placed_transfer: '🏦 سيصلك رقم الحساب للتحويل، ويُشحن الطلب بعد تأكيد التحويل.'
   placed_footer:   'تقدر تسألني عن حالة طلبك في أي وقت 📦'
   aborted:         'تم إلغاء الطلب — سلتك محفوظة كما هي 🛒'
+
+  # Edge steps — a short line + taps that move the shopper on (no model speaks here).
+  out_of_stock:    '😔 {product} نفد حالياً. اختر من عطور قريبة منه، أو خلّينا نساعدك تلقى عطرك.'
+  order_failed:    '😔 ما قدرنا نسجّل طلبك بسبب خلل من عندنا — سلتك محفوظة كما هي. حاول مرة ثانية بعد قليل.'
+  unavailable:     '😔 السلة غير متاحة حالياً. حاول بعد قليل.'
+  btn_similar:     '✨ عطور مشابهة'
+  btn_cart:        '🧾 سلتي'
+  btn_home:        '🏠 الرئيسية'

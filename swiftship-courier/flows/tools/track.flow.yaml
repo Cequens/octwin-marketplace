@@ -29,7 +29,22 @@ steps:
     # so a perfectly valid waybill is not reported as "not found".
     - assign:
         tn: '$upper($trim($normalize_digits($input.tracking_number)))'
+    # The home menu's "track" row arrives with no number. Ask for it, rather than look up an
+    # empty number and report "no shipment carries ''".
+    - if: '$coalesce($tn, "") == ""'
+      then: [{ goto: no_number }]
     - goto: lookup
+
+  no_number:
+    - render:
+        render_intent: detail_card
+        header: '{$t("track.ask_header")}'
+        body: '{$t("track.ask_body")}'
+        buttons:
+          - { title: '{$t("track.btn_problem")}', on_select: { invoke: claim } }
+          - { title: '{$t("track.btn_home")}',    on_select: { invoke: home } }
+      memory_note: 'Asked the customer for the tracking number; nothing was looked up.'
+    - end: applied
 
   lookup:
     - do: record_get
@@ -61,11 +76,28 @@ steps:
       data: { stage: '$shp.stage' }
     - end: applied
 
+  # Repeat the number back so the customer can check a digit; a query is the way on when
+  # they are sure of it. Never a guessed status.
   unknown:
-    - answer:
-        data: { tracking_number: '$tn' }
-        instructions: 'No shipment carries that number. Say so plainly in one line, repeat the number back so they can check a digit, and offer to raise a query if they are sure it is right. Do NOT guess a status and do NOT say it is "probably in transit".'
+    - render:
+        render_intent: detail_card
+        header: '{$t("track.unknown_header")}'
+        body: '{$t("track.unknown_body", { tn: $tn })}'
+        buttons:
+          - { title: '{$t("track.btn_query")}', on_select: { invoke: claim, with: { tracking_number: '$tn' } } }
+          - { title: '{$t("track.btn_home")}',  on_select: { invoke: home } }
+      data: { tracking_number: '$tn' }
+      memory_note: 'No shipment carries tracking number {$tn}; asked the customer to check it. No status was guessed.'
+    - end: applied
 
+  # Retry with the same number — nothing was asked.
   unavailable:
-    - answer:
-        instructions: 'Tracking is unavailable for a moment. Apologise in one line and offer to try again shortly. Do NOT state a status from memory.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("track.header", { tn: $tn })}'
+        body: '{$t("track.unavailable_body")}'
+        buttons:
+          - { title: '{$t("track.btn_retry")}', on_select: { invoke: track, with: { tracking_number: '$tn' } } }
+          - { title: '{$t("track.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'Tracking was unavailable for {$tn}; no status was stated.'
+    - end: applied

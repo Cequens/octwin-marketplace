@@ -19,9 +19,15 @@ entry:
     goto: load
 
 steps:
+  # No model named: show the whole lineup straight away (an auto-fire, docs/13a auto_collection) —
+  # every card there has its own Details button.
   need_code:
-    - answer:
-        instructions: "Ask which model they're interested in (MONA M03, P7, P7+, G6, G9, or X9), or call browse-models to show the whole lineup."
+    - render:
+        render_intent: auto_collection
+        items: [browse-models]
+        single: { on_select: { invoke: browse-models } }
+      memory_note: 'No model was named — showed the whole lineup to pick from.'
+    - end: applied
 
   load:
     - do: record_get
@@ -72,5 +78,9 @@ steps:
     - end: applied
 
   unknown:
-    - answer:
-        instructions: "That model wasn't found. List the available models (MONA M03, P7, P7+, G6, G9, X9) and offer to show the full lineup via browse-models."
+    - render:
+        render_intent: auto_collection
+        items: [browse-models]
+        single: { on_select: { invoke: browse-models } }
+      memory_note: 'Model {$input.model_code} is not on file — showed the whole lineup instead.'
+    - end: applied

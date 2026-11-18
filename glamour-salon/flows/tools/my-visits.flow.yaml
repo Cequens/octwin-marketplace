@@ -111,8 +111,14 @@ steps:
     - end: applied
 
   too_late:
-    - answer:
-        instructions: 'That appointment can no longer be cancelled from chat. Say so in one line and suggest calling reception.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("my-visits.too_late_body")}'
+        buttons:
+          - { title: '{$t("my-visits.btn_mine")}', on_select: { invoke: my-visits } }
+          - { title: '{$t("my-visits.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'Appointment {$input.visit_id} can no longer be cancelled from chat — it was NOT cancelled; pointed the client to reception.'
+    - end: applied
 
   # ── the rating loop ──────────────────────────────────────────────────────
   do_rate:
@@ -203,9 +209,22 @@ steps:
     - end: applied
 
   none:
-    - answer:
-        instructions: 'This client has no appointment yet. Say so warmly in one line and offer the menu or a booking.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("my-visits.none_body")}'
+        buttons:
+          - { title: '{$t("my-visits.btn_book")}',     on_select: { invoke: book-appointment } }
+          - { title: '{$t("my-visits.btn_services")}', on_select: { invoke: services } }
+          - { title: '{$t("my-visits.btn_home")}',     on_select: { invoke: home } }
+      memory_note: 'This client has no appointment on file — offered to book one.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'That could not be completed right now. Apologise in one line and offer to try again. Do NOT claim a cancellation or a rating was recorded.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("my-visits.unavailable_body")}'
+        buttons:
+          - { title: '{$t("my-visits.btn_mine")}', on_select: { invoke: my-visits } }
+          - { title: '{$t("my-visits.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'That could not be completed right now — NO cancellation or rating was recorded.'
+    - end: applied

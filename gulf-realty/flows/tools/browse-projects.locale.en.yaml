@@ -7,3 +7,10 @@ strings:
   from:         '💰 From {price}'
   btn_detail:   '📋 Details'
   btn_viewing:  '🗓️ Book a viewing'
+
+  # Edge steps — a short line and a way onward.
+  unavailable_body: 'We could not load the projects just now. Please try again in a moment 🙏'
+  none_body:        'No projects are listed right now — new ones are added soon.'
+  btn_retry:        '🔄 Try again'
+  btn_mine:         '📁 My requests'
+  btn_home:         '🏠 Menu'

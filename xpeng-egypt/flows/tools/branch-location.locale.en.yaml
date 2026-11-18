@@ -3,3 +3,4 @@ flow_id: branch-location
 strings:
   hours: '🕒 Open: {hours}'
   phone: '📞 {phone}'
+  no_pin: "ℹ️ This showroom's map pin isn't available right now — here is the address."

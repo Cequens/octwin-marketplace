@@ -20,3 +20,8 @@ strings:
   stage_paid:     '✅ Received'
   stage_failed:   '❌ The payment did not go through'
   stage_refunded: '↩️ Refunded'
+
+  # No donations yet — a warm line and the way to the campaigns.
+  none_body:      'You have no donations on record yet 🌿 You can browse the open campaigns and pick the one that speaks to you.'
+  btn_appeals:    '📋 Open campaigns'
+  btn_home:       '🏠 Home'

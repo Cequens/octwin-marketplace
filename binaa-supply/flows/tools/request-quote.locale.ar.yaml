@@ -37,3 +37,8 @@ strings:
   btn_my_quotes:       '📄 طلباتي'
   btn_more:            '🧱 أصناف ثانية'
   aborted:             'تمام، ألغينا الطلب. تحت أمرك في أي وقت.'
+
+  # Edge steps — a short line + taps that move the customer on (no model speaks here).
+  save_failed:         '😔 ما قدرنا نحفظ طلبك بسبب خلل عندنا، وما تسجّل أي طلب. جرّب بعد شوي.'
+  btn_prices:          '🧱 قائمة الأسعار'
+  btn_home:            '🏠 الرئيسية'

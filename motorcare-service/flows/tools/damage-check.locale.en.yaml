@@ -38,3 +38,8 @@ strings:
 
   btn_book:         '🗓️ Book a visit'
   btn_garage:       '🚗 My cars'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  failed_header:    '⚠️ Job card not opened'
+  failed_body:      'Sorry, we could not open the job card just now, and nothing was recorded. Try again — your plate and description are kept, just send the photo.'
+  btn_retry:        '🔄 Try again'

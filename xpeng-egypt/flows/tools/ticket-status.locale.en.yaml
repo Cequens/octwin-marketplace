@@ -28,3 +28,8 @@ strings:
 
   # Shared error line for a failed action.
   err: 'Sorry — something went wrong on our side. Please try again in a moment.'
+
+  # When there are no tickets.
+  none_body:    'You have no after-sales tickets right now. You can report an issue, or activate your XPeng app account.'
+  btn_support:  '🛠️ Report an issue'
+  btn_activate: '📱 Activate the app'

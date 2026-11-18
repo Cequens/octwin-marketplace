@@ -175,17 +175,37 @@ steps:
       data: { monthly: '$monthly' }
     - end: applied
 
+  # A product mismatch, stated with the product's own published cap. No instalment is quoted.
+  # "Recalculate" keeps the product and asks the price, down payment and term again.
   below_min_down:
-    - answer:
-        data: { min_down_pct: '$p_min_down', product: '$p_label' }
-        instructions: 'Their down payment is below this product''s published minimum. State the minimum percentage plainly in one line, name the product, and offer to try a different product or a higher down payment. Do NOT quote an instalment.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("estimate.below_min_body", { product: $coalesce($p_label, "-"), pct: $p_min_down })}'
+        buttons:
+          - { title: '{$t("estimate.btn_recalc")}',   on_select: { invoke: estimate, with: { product_id: '$state.product_id' } } }
+          - { title: '{$t("estimate.btn_products")}', on_select: { invoke: products } }
+      data: { min_down_pct: '$p_min_down', product: '$p_label' }
+      memory_note: 'The down payment was below {$p_label}''s published minimum of {$p_min_down}% — no instalment was quoted.'
+    - end: applied
 
   over_max_term:
-    - answer:
-        data: { max_years: '$p_max_years', product: '$p_label' }
-        instructions: 'The term they want exceeds this product''s published maximum. State the maximum in one line and offer a shorter term or another product. Do NOT quote an instalment.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("estimate.over_max_body", { product: $coalesce($p_label, "-"), years: $p_max_years })}'
+        buttons:
+          - { title: '{$t("estimate.btn_recalc")}',   on_select: { invoke: estimate, with: { product_id: '$state.product_id' } } }
+          - { title: '{$t("estimate.btn_products")}', on_select: { invoke: products } }
+      data: { max_years: '$p_max_years', product: '$p_label' }
+      memory_note: 'The term was over {$p_label}''s published maximum of {$p_max_years} years — no instalment was quoted.'
+    - end: applied
 
-  # Reached from a picker's `on_empty:` — the list came back empty (e.g. before the catalog is
-  # filled). `aborted`: nothing was done. The AI Agent says it, in the language the customer writes in.
+  # Reached from a picker's `on_empty:` — the product list came back empty (e.g. before the
+  # catalog is filled). `aborted`: nothing was done. The card says so in the pack's own words.
   nothing_to_pick:
-    - end: { status: aborted, instructions: 'There is nothing to choose from for this right now — the list came back empty. Say so in one short line, in the customer''s language, and offer another way to help. Do NOT invent options.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("estimate.nothing_body")}'
+        buttons:
+          - { title: '{$t("estimate.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No finance product is published yet, so there was nothing to choose — nothing was done.'
+    - end: aborted

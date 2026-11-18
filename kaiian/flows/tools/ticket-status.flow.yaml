@@ -1,6 +1,6 @@
 # ticket-status — the user's existing support case(s), presented INTERACTIVELY.
 # Reads natively from casework via `case_list` (scoped to the current contact):
-#   • 0 cases  → `answer:` (the agent warmly offers to open one — nothing to show)
+#   • 0 cases  → a card saying nothing is on file, with a tap to open a complaint
 #   • 1 case   → a detail card directly (skip the one-row list)
 #   • tapped   → the tapped case's detail card (rows re-invoke $self with case_id)
 #   • ≥2 cases → a `list_picker` of tickets (ref + status); tap → detail
@@ -30,15 +30,29 @@ entry:
 
 steps:
   lookup:
-    # Bare bind: `$cases` is the rows array on ok, `[]` on empty. A DB failure is
-    # unexpected and throws → the platform error-net nudges the agent.
+    # `$cases` is the rows array on ok, `[]` on empty. A failure is left to the pack's ONE failure card
+    # (manifest `flow_defaults.outputs.failed`: start again / home) — a bare bind used to crash into the generic
+    # apology, with nothing to tap and no AI to nudge when the AI is off.
     - do: case_list
       bind: cases
+      outputs:
+        ok:    [{ goto: show }]
+        empty: [{ goto: show }]
+
+  show:
     - if: '$length($cases) == 0'
       then:
-        # No cases: brief-only answer — the agent composes the offer to open one.
-        - answer:
-            instructions: 'The user has no support case on file. Tell them nothing is registered yet, warmly and in their language, and offer to open a new complaint (they can just describe the issue).'
+        # No cases: zero is a surface — say so, and offer to open one (a tap, in both modes).
+        # `render:` does not end a flow, so the `end:` below is what stops it here.
+        - render:
+            render_intent: detail_card
+            body: '{$t("ticket-status.none_body")}'
+            buttons:
+              - { title: '{$t("ticket-status.btn_report")}', on_select: { invoke: support } }
+              - { title: '{$t("ticket-status.btn_home")}',   on_select: { invoke: home } }
+          memory_note: 'The user has no support case on file — offered to open a new complaint (they can also just describe the issue).'
+          data: { count: 0 }
+        - end: applied
     # A specific ticket tapped, OR exactly one on file → show its detail directly.
     - assign:
         selected: '$state.case_id != null ? $filter($cases, { id: $state.case_id })[0] : ($length($cases) == 1 ? $cases[0] : null)'

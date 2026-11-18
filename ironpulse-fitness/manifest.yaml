@@ -7,7 +7,7 @@
 # No pack DB, no code — pure YAML.
 
 id:          ironpulse-fitness
-version: '1.12.4'
+version: '1.13.0'
 description: 'Fitness club — class timetable with real seat capacity, personal-trainer sessions, membership enquiries and reminders.'
 
 listing:
@@ -60,6 +60,8 @@ inbound_preprocessing:
 agents:
   - id:                frontdesk
     display_name:      'IronPulse Front Desk'
+    # With the AI switched off (a no-AI project or test chat), a message that matches nothing opens home.
+    when_unsure: [flow: home]
     tools:
       - home
       - classes
@@ -69,3 +71,18 @@ agents:
     include_platform_protocol: true
     instructions:
       - file: prompts/identity.md
+
+# ONE failure card for every flow: it answers any `failed` port a step leaves out (which used to throw into the
+# generic apology). "Start again" re-opens the flow that failed (`$self`) — honestly named, since answers already
+# given are not kept — and home is always there. The same with the AI on or off.
+flow_defaults:
+  outputs:
+    failed:
+      - render:
+          render_intent: detail_card
+          body: '{$t("ironpulse-fitness.failure_body")}'
+          buttons:
+            - { title: '{$t("ironpulse-fitness.failure_start_again")}', on_select: { invoke: $self } }
+            - { title: '{$t("ironpulse-fitness.failure_home")}', on_select: { invoke: home } }
+        memory_note: 'A step failed; offered to start this flow again or go back to the main menu.'
+      - end: failed

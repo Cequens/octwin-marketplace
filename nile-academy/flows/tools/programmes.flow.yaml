@@ -82,10 +82,27 @@ steps:
       memory_note: 'Showed {$page.total} programme(s).'
     - end: applied
 
+  # Only `load_all` reaches here (a filtered miss falls back to the full list), so the catalog
+  # is empty. Offer the visit — the admissions team explains the programmes in person.
   none:
-    - answer:
-        instructions: 'No programme matched. Say so in one line and offer the full list.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("programmes.none_body")}'
+        buttons:
+          - { title: '{$t("programmes.btn_tour")}', on_select: { invoke: book-tour } }
+          - { title: '{$t("programmes.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No programmes are listed yet; offered a campus visit.'
+    - end: applied
 
+  # A read failure — a retry is safe here (nothing is asked or saved). NEVER quote a fee from memory.
   unavailable:
-    - answer:
-        instructions: 'The programme list could not be read. Apologise in one line and offer to try again shortly. NEVER quote a fee from memory.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("programmes.unavailable_body")}'
+        buttons:
+          - { title: '{$t("programmes.btn_retry")}', on_select: { invoke: programmes } }
+          - { title: '{$t("programmes.btn_tour")}',  on_select: { invoke: book-tour } }
+          - { title: '{$t("programmes.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The programme list could not be read; offered to retry, a campus visit or the home menu.'
+      data: { reason: '$page.reason' }
+    - end: applied

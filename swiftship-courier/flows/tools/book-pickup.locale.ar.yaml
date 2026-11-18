@@ -65,3 +65,7 @@ strings:
   done_next:      '🚚 الكابتن بيتواصل معاك قبل الوصول.'
   btn_home:       '🏠 القائمة الرئيسية'
   aborted:        'تم إلغاء الطلب. تحت أمرك في أي وقت 📦'
+
+  # The pickup did not save — no "try again" (it would restart the form).
+  failed_header:  '⚠️ طلب الاستلام ما اتسجلش'
+  failed_body:    'معلش، ما قدرناش نسجّل طلب الاستلام، ومفيش كابتن جاي. جرّب تاني بعد دقايق.'

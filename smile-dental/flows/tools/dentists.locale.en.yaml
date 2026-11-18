@@ -10,3 +10,9 @@ strings:
   sp.endodontics:     '🔬 Root canal'
   sp.pediatric:       '🧒 Children'
   sp.cosmetic:        '✨ Cosmetic dentistry'
+
+  none_body:          '👩‍⚕️ Our dentist list is not published yet. Browse the treatments and prices, or go back to the main menu.'
+  unavailable_body:   '😔 We could not load the dentist list just now. Please try again in a moment.'
+  btn_treatments:     '🦷 Treatments'
+  btn_retry:          '🔄 Try again'
+  btn_home:           '🏠 Main menu'

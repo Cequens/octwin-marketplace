@@ -5,3 +5,11 @@ strings:
   from:        '💰 {price} per person'
   btn_detail:  '📋 Details'
   btn_book:    '📝 Book'
+
+  # Edge steps — a short line + taps that move the pilgrim on (no model speaks here).
+  none:          'No packages are published right now 🌙 Tell our team what you need, and we will contact you with the right package.'
+  unavailable:   '😔 We cannot show the packages right now. Please try again in a little while.'
+  team_question: 'I am looking for an Umrah package — please contact me.'
+  btn_team:      '💬 Message our team'
+  btn_retry:     '🔄 Try again'
+  btn_home:      '🏠 Main menu'

@@ -64,10 +64,24 @@ steps:
       memory_note: 'Showed {$length($page.rows)} dentist(s){$input.specialty != null ? " in " + $input.specialty : ""}.'
     - end: applied
 
+  # Reached only when the whole team list is empty (an unmatched specialty falls back to
+  # load_all). Zero is a surface: say so, and offer the next move — in both modes.
   none:
-    - answer:
-        instructions: 'No dentist matched. Say so in one line and offer to show the whole team.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("dentists.none_body")}'
+        buttons:
+          - { title: '{$t("dentists.btn_treatments")}', on_select: { invoke: treatments } }
+          - { title: '{$t("dentists.btn_home")}',       on_select: { invoke: home } }
+      memory_note: 'No dentist is listed yet — offered the treatments and the main menu.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The dentist list could not be read. Apologise in one line and offer to try again shortly.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("dentists.unavailable_body")}'
+        buttons:
+          - { title: '{$t("dentists.btn_retry")}', on_select: { invoke: dentists } }
+          - { title: '{$t("dentists.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The dentist list could not be read — offered a retry and the main menu.'
+    - end: applied

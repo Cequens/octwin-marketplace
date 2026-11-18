@@ -4,3 +4,10 @@ strings:
   intro:        '🔧 خدماتنا — اسحب لاستعراضها. الأسعار تشمل المعاينة فقط:'
   from:         '💰 المعاينة تبدأ من {price}'
   btn_request:  '🛠️ اطلب فني'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'مفيش خدمات معروضة دلوقتي. هنضيفها قريب 🛠️'
+  unavailable_body: 'معلش، مش قادرين نعرض الخدمات دلوقتي. جرّب كمان شوية.'
+  btn_mine:         '📋 طلباتي'
+  btn_retry:        '🔄 جرّب تاني'
+  btn_home:         '🏠 الرئيسية'

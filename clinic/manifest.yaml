@@ -10,7 +10,7 @@
 # keys are rejected. Required: id, version (string), description.
 
 id:          clinic
-version: '2.10.4'
+version: '2.11.0'
 description: 'Outpatient appointment reservation for clinics & hospital outpatient clinics — Arabic-first, WhatsApp + web.'
 
 # Marketplace presentation — how this pack appears in the console catalog a
@@ -104,3 +104,18 @@ agents:
     instructions:
       - file: prompts/identity.md
       - file: prompts/current-date.md   # {{date.*}} — substituted PER TURN. The DATE only: a clock changes the prompt every minute and breaks the provider's prompt cache
+
+# ONE failure card for every flow: it answers any `failed` port a step leaves out (which used to throw into the
+# generic apology). "Start again" re-opens the flow that failed (`$self`) — honestly named, since answers already
+# given are not kept — and home is always there. The same with the AI on or off.
+flow_defaults:
+  outputs:
+    failed:
+      - render:
+          render_intent: detail_card
+          body: '{$t("clinic.failure_body")}'
+          buttons:
+            - { title: '{$t("clinic.failure_start_again")}', on_select: { invoke: $self } }
+            - { title: '{$t("clinic.failure_home")}', on_select: { invoke: clinic-home } }
+        memory_note: 'A step failed; offered to start this flow again or go back to the main menu.'
+      - end: failed

@@ -18,11 +18,25 @@ entry:
 steps:
   load:
     # Live, contact-scoped state (bare binds — the kaiian home pattern).
+    # The home must open even when a list fails to load (found by the platform's forced-failure walk,
+    # 2026-11-18): a bare `bind:` let a failed list crash the menu itself, and with it every way in.
     - do: case_list
       bind: cases
+      outputs:
+        ok:     [{ goto: load_bookings }]
+        empty:  [{ goto: load_bookings }]
+        failed: [{ assign: { cases: [] } }, { goto: load_bookings }]
+
+  load_bookings:
     - do: record_list
       args: { entity: booking, active_only: true, sort_by: { field: slot_start, dir: asc } }
       bind: bk
+      outputs:
+        ok:     [{ goto: build_menu }]
+        empty:  [{ goto: build_menu }]
+        failed: [{ assign: { bk: { rows: [] } } }, { goto: build_menu }]
+
+  build_menu:
     - assign:
         open_count:    '$length($cases) - $length($filter($cases, { status: "resolved" })) - $length($filter($cases, { status: "closed" }))'
         booking_count: '$length($bk.rows)'

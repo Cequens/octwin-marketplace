@@ -52,3 +52,8 @@ strings:
   btn_viewing:       '🗓️ ملاقات طے کریں'
   btn_browse:        '🏙️ دیگر منصوبے'
   lead_note:         'فنانس کی درخواست: {pct}% پیشگی، {years} سال — تخمینی قسط {monthly}۔'
+
+  # Edge step — no project to estimate for.
+  nothing_body:      'اس وقت قسط کا اندازہ لگانے کے لیے کوئی منصوبہ دستیاب نہیں — جلد نئے منصوبے شامل کیے جائیں گے۔'
+  btn_mine:          '📁 میری درخواستیں'
+  btn_home:          '🏠 مینو'

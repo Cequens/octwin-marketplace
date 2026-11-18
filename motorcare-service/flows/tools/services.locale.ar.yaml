@@ -6,3 +6,9 @@ strings:
   duration:   '⏱️ حوالي {min} دقيقة'
   btn_book:   '🗓️ احجز'
   btn_check:  '📸 افحص بالصورة'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'لا توجد باقات صيانة معروضة حالياً. أرسل صورة للمشكلة ومركز الخدمة يتواصل معك.'
+  unavailable_body: 'للأسف لا نستطيع عرض باقات الصيانة الآن. حاول مرة أخرى بعد قليل.'
+  btn_retry:        '🔄 حاول مرة أخرى'
+  btn_home:         '🏠 الرئيسية'

@@ -9,3 +9,13 @@ strings:
   footer:       'الحالة محدّثة من نظام الشحن لحظة بلحظة.'
   btn_problem:  '⚠️ في مشكلة'
   btn_pickup:   '🚚 اطلب استلام'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  unknown_header:   '🔍 مش لاقيين الشحنة'
+  unknown_body:     'مفيش شحنة بالرقم {tn}. راجع الأرقام وابعته تاني، ولو متأكد منه ابعتلنا استفسار.'
+  unavailable_body: 'معلش، التتبّع مش متاح دلوقتي. جرّب كمان شوية.'
+  btn_query:        '⚠️ ابعت استفسار'
+  btn_retry:        '🔄 جرّب تاني'
+  btn_home:         '🏠 القائمة الرئيسية'
+  ask_header:       '🔍 تتبّع شحنة'
+  ask_body:         'ابعت رقم التتبع اللي على الإيصال أو في رسالة المتجر، وأقولك شحنتك فين بالظبط.'

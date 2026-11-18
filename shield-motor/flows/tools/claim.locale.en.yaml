@@ -57,3 +57,14 @@ strings:
   done_injury:        '🚑 If anyone is injured, call an ambulance and the police immediately, before anything else.'
   done_footer:        'The assessor may ask for more documents through this chat.'
   done_no_case:       '⚠️ The report is saved, but we could not open the claim automatically — call the claims line and we will follow it up right away.'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:          'You have no claim on file right now. If something happened, report it here.'
+  invalid_header:     '✏️ One detail to fix'
+  invalid_body:       'One of the details was not accepted, so the report is not filed yet. Open the form again and check your answers.'
+  btn_fix:            '✏️ Check details'
+  failed_header:      '⚠️ Report not filed'
+  failed_body:        'We could not file the report just now, so it has not reached the claims team yet. Please try again in a few minutes.'
+  unavailable_header: '⏳ Claims system unavailable'
+  unavailable_body:   'We cannot show your claim status at the moment. Try again shortly, or call the 24-hour claims line.'
+  btn_retry:          '🔄 Try again'

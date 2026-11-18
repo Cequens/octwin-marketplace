@@ -241,7 +241,6 @@ steps:
         full:         [{ goto: slot_taken }]
         invalid_slot: [{ goto: slot_taken }]
         invalid:      [{ end: failed }]   # a field the booking refused — ours, not the patient's
-        failed:       [{ end: failed }]
 
   booked:
     # Journey: the appointment was reserved → booked stage + appointment_booked
@@ -280,4 +279,11 @@ steps:
 
   # Reached from the doctor picker's `on_empty:` — no doctor records exist yet.
   no_doctors:
-    - end: { status: aborted, body: '{$t("book-appointment.no_doctors")}' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("book-appointment.no_doctors")}'
+        buttons:
+          - { title: '{$t("book-appointment.button.branches")}', on_select: { invoke: branches } }
+          - { title: '{$t("book-appointment.button.home")}',     on_select: { invoke: clinic-home } }
+      memory_note: 'Booking — no doctors exist to book with yet'
+    - end: aborted

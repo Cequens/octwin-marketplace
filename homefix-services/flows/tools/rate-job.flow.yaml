@@ -74,5 +74,11 @@ steps:
   not_saved:
     # NOT the thanks copy. Telling someone their rating is recorded when it is not is
     # worse than admitting it failed — they gave up a tap for nothing either way.
-    - answer:
-        instructions: 'The rating did not save. Apologise in one line and say we will ask again later. Do NOT claim it was recorded, and do not ask them to rate again now.'
+    # No "rate again" button: we ask again later, not now.
+    - render:
+        render_intent: detail_card
+        body: '{$t("rate-job.not_saved")}'
+        buttons:
+          - { title: '{$t("rate-job.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'The rating for work order {$input.job_id} did NOT save; told the customer we will ask again later.'
+    - end: applied

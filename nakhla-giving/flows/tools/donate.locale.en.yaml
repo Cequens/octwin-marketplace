@@ -40,3 +40,9 @@ strings:
 
   not_configured:  'Sorry, our payment gateway needs setting up by the team. We have noted your interest and will be in touch shortly 🌿'
   save_failed:     'Something went wrong on our side and we could not record the donation. Please try again in a moment.'
+
+  # Edge steps — a short warm line and a way back.
+  none_live:       'There are no campaigns open for donations right now 🌿 New ones are coming soon.'
+  cancelled:       'Donation cancelled — no problem at all 🌿 You are welcome any time.'
+  btn_mine:        '🧾 My donations'
+  btn_home:        '🏠 Home'

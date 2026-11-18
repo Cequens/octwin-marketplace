@@ -66,3 +66,11 @@ strings:
   placed_card:      '💳 The driver will have a card machine with them.'
   placed_no_case:   '⚠️ Your order is saved, but we could not send it to the packing desk automatically — the pharmacy is following it up by hand.'
   order_aborted:    'The order is cancelled — your basket is untouched 🧾'
+
+  btn_home:           '🏠 Main menu'
+  order_invalid_body: "One of the order details wasn't right, so the order was not placed. Complete the order again and check the delivery details — your basket is unchanged."
+  order_failed_body:  "Sorry, something went wrong on our side and the order was not placed. Your basket is saved — come back and complete it in a moment."
+  needs_rx_body:      '“{item}” is sold with a prescription only. Send a photo of the prescription and the pharmacist will review it.'
+  out_of_stock_body:  '“{item}” is out of stock right now.'
+  none_body:          'Nothing is available without a prescription right now. You can send a prescription for the pharmacist to review.'
+  unavailable_body:   "Sorry, we can't open the shelf right now. Please try again in a moment."

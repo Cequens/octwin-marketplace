@@ -186,10 +186,21 @@ steps:
         - goto: below_minimum
     - goto: gather
 
+  # The shortfall is a number the customer can act on: say it, and offer the two sections
+  # that close a small gap (sides, drinks). It used to be an `answer:` — with no model to
+  # phrase it, the customer got an apology and nothing to tap.
   below_minimum:
-    - answer:
-        data: { subtotal: '$subtotal', minimum: '$minimum' }
-        instructions: 'The basket is under the delivery minimum. Say the shortfall warmly in one line, name the minimum, and suggest a side or a drink to reach it. Do NOT place the order.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("basket.header")}'
+        body: '{$t("basket.short_body", { shortfall: $format_money($minimum - $subtotal, "EGP"), minimum: $format_money($minimum, "EGP") })}'
+        buttons:
+          - { title: '{$t("basket.btn_sides")}',  on_select: { invoke: menu, with: { category: sides } } }
+          - { title: '{$t("basket.btn_drinks")}', on_select: { invoke: menu, with: { category: drinks } } }
+          - { title: '{$t("basket.btn_basket")}', on_select: { invoke: basket, with: { action: view } } }
+      memory_note: 'Order NOT placed — the basket ({$format_money($subtotal, "EGP")}) is under the delivery minimum of {$format_money($minimum, "EGP")}; offered sides and drinks.'
+      data: { subtotal: '$subtotal', minimum: '$minimum' }
+    - end: applied
 
   gather:
     - collect:
@@ -369,21 +380,49 @@ steps:
 
   # ── outcomes that are NOT errors ─────────────────────────────────────────
   sold_out:
-    - answer:
-        data: { dish: '$dish.fields.name' }
-        instructions: 'That dish is off the menu right now. Say so in one line, name it, and suggest something from the same section. Do NOT add it to the basket.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("basket.sold_out", { dish: $dish.fields.name })}'
+        buttons:
+          # The same section the dish came from — `menu` falls back to the full menu when it is empty.
+          - { title: '{$t("basket.btn_similar")}', on_select: { invoke: menu, with: { category: '$dish.fields.category' } } }
+          - { title: '{$t("basket.btn_basket")}',  on_select: { invoke: basket, with: { action: view } } }
+      memory_note: '{$dish.fields.name} is sold out — NOT added to the basket; offered the same menu section.'
+      data: { dish: '$dish.fields.name' }
+    - end: applied
 
+  # A stale or mistyped code: nothing to explain, so show the live menu straight away.
+  # A one-item `auto_collection` whose `single` is an `on_select` FIRES it instead of
+  # rendering (docs/13a §auto_collection) — the menu IS the reply.
   unknown_dish:
-    - answer:
-        instructions: 'That dish code is not on the menu. Do NOT apologise for a system error — call menu so the customer can tap a real dish.'
+    - render:
+        render_intent: auto_collection
+        items: [menu]
+        single: { on_select: { invoke: menu } }
+      memory_note: 'Dish code {$input.dish_code} is not on the menu — showed the live menu instead.'
+    - end: applied
 
   aborted:
     - end: { status: aborted, body: '{$t("basket.aborted")}' }
 
+  # The save failed AFTER the whole delivery form — no "try again" here, it would ask every
+  # question again. The basket lines are untouched (they retire only once an order is placed).
   place_failed:
-    - answer:
-        instructions: 'The order could not be saved. Say so plainly in one line and offer to try again. Do NOT claim an order was placed.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("basket.place_failed")}'
+        buttons:
+          - { title: '{$t("basket.btn_basket")}',   on_select: { invoke: basket, with: { action: view } } }
+          - { title: '{$t("basket.btn_branches")}', on_select: { invoke: branches } }
+      memory_note: 'The order could NOT be saved — nothing was placed; the basket is unchanged.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The basket is unavailable for a moment. Apologise in one line and offer to try again shortly. Do NOT claim anything was added or ordered.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("basket.unavailable")}'
+        buttons:
+          - { title: '{$t("basket.btn_menu")}', on_select: { invoke: menu } }
+          - { title: '{$t("basket.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'The basket could not be read or written — nothing was added or ordered.'
+    - end: applied

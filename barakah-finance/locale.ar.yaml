@@ -6,6 +6,10 @@
 # so it can be relayed to a customer without a reason the desk did not give.
 pack_id: barakah-finance
 strings:
+  # The pack's ONE failure card (manifest `flow_defaults.outputs.failed`).
+  failure_body: 'عذراً، حدث خلل لدينا ولم نتمكن من الإكمال. يمكنك البدء من جديد أو العودة إلى القائمة الرئيسية.'
+  failure_start_again: '🔁 ابدأ من جديد'
+  failure_home: '🏠 القائمة الرئيسية'
   field_picker_footer: 'اختر من القائمة 👆'
 
   cases.finance_application: 'طلب تمويل'

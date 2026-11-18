@@ -7,3 +7,9 @@ strings:
   btn_check:     '📸 Photo check'
   btn_book:      '🗓️ Book a visit'
   btn_services:  '🔧 Service packages'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'You have no car or job card on file yet 🚗 Send a photo of the problem and we will check it, or browse the service packages.'
+  unavailable_body: 'Sorry, we cannot show your cars just now. Please try again shortly.'
+  btn_retry:        '🔄 Try again'
+  btn_home:         '🏠 Home'

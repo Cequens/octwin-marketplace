@@ -4,3 +4,9 @@ strings:
   header:      '🧾 حجوزاتك'
   btn_rooms:   '🛏️ الغرف'
   btn_book:    '📅 حجز جديد'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'لا يوجد لديك حجز حتى الآن 🌊 تصفّح الغرف واحجز إقامتك في دقائق.'
+  unavailable_body: 'معلش، لا نستطيع عرض حجوزاتك الآن. جرّب مرة أخرى بعد قليل.'
+  btn_retry:        '🔄 حاول مرة أخرى'
+  btn_home:         '🏠 الرئيسية'

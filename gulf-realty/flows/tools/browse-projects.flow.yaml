@@ -80,14 +80,29 @@ steps:
       data: { total: '$page.total' }
     - end: applied
 
-  # A record_list `failed` is a system fault, not a domain outcome — hand the
-  # reason to the agent so it can nudge instead of rendering a dead-end card.
+  # A record_list `failed` is a system fault, not a domain outcome. A read is safe to retry,
+  # so the card offers that first — never a dead end, and never an invented project.
   diag:
-    - answer:
-        data: { reason: '$page.reason' }
-        instructions: 'The catalog read failed. Apologise in one line and offer to try again shortly. Do NOT invent projects.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("browse-projects.unavailable_body")}'
+        buttons:
+          - { title: '{$t("browse-projects.btn_retry")}', on_select: { invoke: browse-projects } }
+          - { title: '{$t("browse-projects.btn_mine")}',  on_select: { invoke: my-requests } }
+          - { title: '{$t("browse-projects.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The project catalog could not be read; offered to retry.'
+      data: { reason: '$page.reason' }
+    - end: applied
 
+  # Only `load_all` reaches here (a filtered miss falls back to the full list), so the
+  # catalog itself is empty.
   none:
-    - answer:
-        data: { city: '$input.city' }
-        instructions: 'No development matched that filter. Say so briefly in the buyer''s language, then offer to show every project instead (they can just say yes) or to note their requirement.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("browse-projects.none_body")}'
+        buttons:
+          - { title: '{$t("browse-projects.btn_mine")}', on_select: { invoke: my-requests } }
+          - { title: '{$t("browse-projects.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No developments are listed yet.'
+      data: { city: '$input.city' }
+    - end: applied

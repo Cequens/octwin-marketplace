@@ -6,6 +6,10 @@
 # workbook — the visible end of the inbound seam.
 pack_id: binaa-supply
 strings:
+  # The pack's ONE failure card (manifest `flow_defaults.outputs.failed`).
+  failure_body: 'المعذرة، صار خلل عندنا وما قدرنا نكمّل. تقدر تبدأ من جديد أو ترجع للقائمة الرئيسية.'
+  failure_start_again: '🔁 ابدأ من جديد'
+  failure_home: '🏠 القائمة الرئيسية'
   field_picker_footer: 'اختر من القائمة 👆'
 
   stage.new:       'جديد'

@@ -282,9 +282,14 @@ steps:
   aborted:
     - end: { status: aborted, body: '{$t("request-quote.aborted")}' }
 
+  # The save failed AFTER the whole form — no "try again" here, it would ask every
+  # question again. Say nothing was filed, and offer the way back.
   save_failed:
-    - answer:
-        instructions: >-
-          The RFQ could not be saved. Say so plainly in one line, in the language the customer writes in (Saudi dialect when they write Arabic) and
-          offer to try again. Do NOT claim a quote was filed and do NOT invent a
-          reference number.
+    - render:
+        render_intent: detail_card
+        body: '{$t("request-quote.save_failed")}'
+        buttons:
+          - { title: '{$t("request-quote.btn_prices")}', on_select: { invoke: price-list } }
+          - { title: '{$t("request-quote.btn_home")}',   on_select: { invoke: home } }
+      memory_note: 'The RFQ could NOT be saved — nothing was filed and there is no reference number.'
+    - end: applied

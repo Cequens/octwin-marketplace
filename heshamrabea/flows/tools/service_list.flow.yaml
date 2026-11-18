@@ -33,7 +33,6 @@ steps:
       outputs:
         ok:     [{ goto: show }]
         empty:  [{ goto: none }]
-        failed: [{ end: failed }]
   show:
     - render:
         render_intent: list_picker
@@ -49,6 +48,22 @@ steps:
       memory_note: 'Listed services in a category ({$page.total}).'
     - end: applied
   none:
-    - answer: { instructions: 'No services were found in that category. Offer the other categories, or the phone 01093333755.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("service_list.none_body")}'
+        buttons:
+          - { title: '{$t("service_list.btn_categories")}', on_select: { invoke: services } }
+          - { title: '{$t("service_list.btn_call")}',       on_select: { invoke: contact } }
+          - { title: '{$t("service_list.btn_home")}',       on_select: { invoke: home } }
+      memory_note: 'No services in category {$input.category} — offered the other categories or the phone.'
+    - end: applied
+  # No category: nothing to explain — show the category menu straight away. A one-item
+  # `auto_collection` whose `single` is an `on_select` FIRES it instead of rendering
+  # (docs/13a §auto_collection), so the menu IS the reply, in both modes.
   no_category:
-    - answer: { instructions: 'No category was given. Call the services tool to show the service categories.' }
+    - render:
+        render_intent: auto_collection
+        items: [services]
+        single: { on_select: { invoke: services } }
+      memory_note: 'No category was given — showed the service categories instead.'
+    - end: applied

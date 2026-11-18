@@ -44,7 +44,6 @@ steps:
       outputs:
         ok:     [{ goto: render_list }]
         empty:  [{ goto: no_appts }]
-        failed: [{ end: failed }]
 
   render_list:
     - render:
@@ -62,10 +61,15 @@ steps:
       memory_note: 'Listed {$length($appts.rows)} appointment(s)'
     - end: applied
 
+  # The copy asks "would you like to book?" — so the two taps ARE the answers.
   no_appts:
     - render:
-        render_intent: text_card
+        render_intent: detail_card
         body: '{$t("manage-appointments.none")}'
+        buttons:
+          - { title: '{$t("manage-appointments.button.yes_book")}', on_select: { invoke: book-appointment } }
+          - { title: '{$t("manage-appointments.button.no_home")}',  on_select: { invoke: clinic-home } }
+      memory_note: 'The patient has no appointments — offered to book one'
     - end: applied
 
   # ── Detail card with actions ──────────────────────────────────────────────
@@ -76,7 +80,6 @@ steps:
       outputs:
         ok:        [{ goto: render_detail }]
         not_found: [{ goto: not_found }]
-        failed:    [{ end: failed }]
 
   render_detail:
     - render:
@@ -103,7 +106,6 @@ steps:
         ok:          [{ goto: confirmed_done }]
         not_allowed: [{ goto: confirmed_done }]
         not_found:   [{ goto: not_found }]
-        failed:      [{ end: failed }]
 
   confirmed_done:
     # Journey: the patient confirmed the appointment → confirmed stage.
@@ -122,7 +124,6 @@ steps:
       outputs:
         ok:        [{ goto: confirm_cancel }]
         not_found: [{ goto: not_found }]
-        failed:    [{ end: failed }]
 
   confirm_cancel:
     - use: approve_apply
@@ -144,7 +145,6 @@ steps:
       outputs:
         ok:              [{ goto: cancel_done }]
         not_cancellable: [{ goto: cancel_done }]
-        failed:          [{ end: failed }]
 
   cancel_done:
     # Its reminders stop with it — they are `remind:` rules in automation.yaml.
@@ -185,7 +185,6 @@ steps:
       outputs:
         ok:        [{ goto: submit_rating }]
         not_found: [{ goto: not_found }]
-        failed:    [{ end: failed }]
 
   submit_rating:
     # ONE write does all of it.
@@ -208,7 +207,6 @@ steps:
         fields:      { doctor: '$rated_appt.fields.resource_id' }
       outputs:
         ok:     [{ goto: rating_thanks }]
-        failed: [{ end: failed }]
 
   rating_thanks:
     # Journey: the patient rated the visit → attended stage + visit_completed goal (terminal).
@@ -241,7 +239,6 @@ steps:
       outputs:
         ok:     [{ goto: submit_comment }]
         empty:  [{ goto: rate_first }]
-        failed: [{ end: failed }]
 
   submit_comment:
     - do: survey_submit
@@ -252,7 +249,6 @@ steps:
           comment: '$input.comment'
       outputs:
         ok:     [{ goto: comment_saved }]
-        failed: [{ end: failed }]
 
   comment_saved:
     - render:
@@ -282,7 +278,6 @@ steps:
           - assign: { state: '$merge($state, { resource_id: $appt.fields.resource_id, from_slot: $format_date($appt.fields.slot_start, "day_time", null, "Africa/Cairo") })' }
           - goto: pick_new_slot
         not_found: [{ goto: not_found }]
-        failed:    [{ end: failed }]
 
   # The same picker as book-appointment's slot field. A week of slots is far more than
   # one list holds (36 for one doctor; a channel shows 10 and cuts the rest where
@@ -334,7 +329,6 @@ steps:
       outputs:
         ok:     [{ goto: move_booking }]
         empty:  [{ goto: reschedule_failed }]   # nothing free any more — the chosen time went too
-        failed: [{ end: failed }]
 
   move_booking:
     - assign: { hit: '$filter($chosen, { slot_start: $state.new_slot_start })[0]' }
@@ -353,8 +347,7 @@ steps:
         full:         [{ goto: reschedule_failed }]
         invalid_slot: [{ goto: reschedule_failed }]
         invalid:      [{ end: failed }]   # a field the booking refused — ours, not the patient's
-        failed:       [{ end: failed }]
-        not_movable: [{ end: { status: aborted, instructions: 'This booking can no longer be moved — it is already completed, cancelled or in the past. Say so in one short line, in the customer''s language, and offer to book a new time.' } }]
+        not_movable:  [{ goto: not_movable }]
 
   reschedule_done:
     # Its reminders moved with it, the new time in their words (scheduling.yaml).
@@ -368,4 +361,16 @@ steps:
     - render:
         render_intent: text_card
         body: '{$t("manage-appointments.reschedule_failed")}'
+    - end: aborted
+
+  # Already completed, cancelled or in the past — nothing to move. Offer a NEW booking with the
+  # same doctor (`resource_id` is the doctor's record id), or the list again.
+  not_movable:
+    - render:
+        render_intent: detail_card
+        body: '{$t("manage-appointments.not_movable")}'
+        buttons:
+          - { title: '{$t("manage-appointments.button.book_new")}', on_select: { invoke: book-appointment, with: { doctor_id: '$state.resource_id' } } }
+          - { title: '{$t("manage-appointments.button.my_list")}',  on_select: { invoke: manage-appointments } }
+      memory_note: 'Appointment {$state.appointment_id} can no longer be moved (completed, cancelled or past) — nothing was changed.'
     - end: aborted

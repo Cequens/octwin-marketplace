@@ -6,3 +6,9 @@ strings:
   duration:   '⏱️ About {min} minutes'
   btn_book:   '🗓️ Book'
   btn_check:  '📸 Photo check'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'No service package is listed right now. Send a photo of the problem and the service desk will call you.'
+  unavailable_body: 'Sorry, we cannot show the service packages just now. Please try again shortly.'
+  btn_retry:        '🔄 Try again'
+  btn_home:         '🏠 Home'

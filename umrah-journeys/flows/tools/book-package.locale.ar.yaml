@@ -84,3 +84,10 @@ strings:
   aborted:       'تم إلغاء الحجز. تحت أمرك في أي وقت 🌙'
   btn_packages:  '🕋 شاهد الباقات'
   btn_home:      '🏠 القائمة الرئيسية'
+
+  # Edge steps — a short line + taps that move the pilgrim on (no model speaks here).
+  reserve_failed:  '😔 ما قدرنا نثبّت الحجز بسبب خلل عندنا، ولم يُسجَّل أي حجز. راسل فريقنا ونكمل معك الحجز.'
+  nothing_to_pick: 'لا توجد باقات متاحة للحجز حالياً 🌙 راسل فريقنا ونبلّغك أول ما تتوفر باقة تناسبك.'
+  btn_team:        '💬 راسل فريقنا'
+  team_question:   'تعذّر تثبيت حجزي — أرجو المساعدة.'
+  empty_question:  'أرغب في حجز باقة — أرجو التواصل معي.'

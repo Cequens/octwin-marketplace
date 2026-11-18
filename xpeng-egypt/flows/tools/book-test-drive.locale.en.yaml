@@ -47,3 +47,9 @@ strings:
   any_model:      'To choose at the showroom'
   reminder_note:  "We'll remind you 24 hours and 2 hours before."
   photo_caption:  '{branch} — see you there 👇'
+
+  btn_other_time:   '📅 Pick another time'
+  btn_other_branch: '🏢 Another showroom'
+  slot_taken_body:  'Sorry — that time was taken just before we could confirm it. Pick another time and we will book it for you.'
+  no_slots_body:    'There are no open test-drive times at {branch} right now. Try another showroom, or leave your details and our sales team will arrange a time with you.'
+  no_branches_body: "Sorry, we can't show the showrooms right now. Leave your details and our sales team will contact you to arrange the test drive."

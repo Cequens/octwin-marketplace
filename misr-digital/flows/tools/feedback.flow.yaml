@@ -58,7 +58,6 @@ steps:
       outputs:
         ok:     [{ goto: ask_rating }]
         empty:  [{ goto: no_context }]
-        failed: [{ end: failed }]
 
   ask_rating:
     - assign: { svc: '$page.rows[0]' }
@@ -83,7 +82,6 @@ steps:
       outputs:
         ok:     [{ goto: submit }]
         empty:  [{ goto: no_context }]
-        failed: [{ end: failed }]
 
   submit:
     - assign: { svc: '$page.rows[0]' }
@@ -144,7 +142,6 @@ steps:
       outputs:
         ok:     [{ goto: submit_comment }]
         empty:  [{ goto: no_context }]
-        failed: [{ end: failed }]
 
   submit_comment:
     # Same (survey_key, subject_ref) → when a rating DID come first this UPDATES that
@@ -188,6 +185,14 @@ steps:
     - end: applied
 
 
+  # The tap named no service (or one the catalog no longer has). There is nothing to attach a
+  # rating to — thank the citizen and offer the way to a service, never a dead end.
   no_context:
-    - answer:
-        instructions: 'The feedback tap arrived without a service to attach it to. Thank the citizen briefly for the feedback and offer to help find a service. Reply in FORMAL Arabic (فصحى) — this is a government service. Do not ask them to rate anything again.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("feedback.no_context")}'
+        buttons:
+          - { title: '{$t("feedback.btn_services")}', on_select: { invoke: services } }
+          - { title: '{$t("feedback.btn_home")}',     on_select: { invoke: home } }
+      memory_note: 'A feedback tap arrived without a service to attach it to; offered the services menu.'
+    - end: applied

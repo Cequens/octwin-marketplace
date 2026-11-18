@@ -11,6 +11,10 @@
 # and every Latin message goes to the model — which is already how English was detected.
 pack_id: redsea-resorts
 strings:
+  # The pack's ONE failure card (manifest `flow_defaults.outputs.failed`).
+  failure_body: 'Lo siento, algo salió mal de nuestro lado y no pudimos terminar. Puedes empezar de nuevo o volver al menú principal.'
+  failure_start_again: '🔁 Empezar de nuevo'
+  failure_home: '🏠 Menú principal'
   field_picker_footer: 'Elige de la lista 👆'
 
   status.requested:  'Pendiente de confirmación'

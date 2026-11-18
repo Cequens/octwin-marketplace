@@ -8,3 +8,10 @@ strings:
   agency:     'Agency repair'
   workshop:   'Approved workshops'
   excess:     'Excess {excess}'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'No plan is published right now. We will add them soon.'
+  unavailable_body: 'We could not show the plans just now. Try again shortly.'
+  btn_claim:        '🚨 Report accident'
+  btn_retry:        '🔄 Try again'
+  btn_home:         '🏠 Main menu'

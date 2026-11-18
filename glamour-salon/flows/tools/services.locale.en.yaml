@@ -4,3 +4,9 @@ strings:
   intro:      '💅 Our services — swipe to browse:'
   duration:   '⏱️ Takes about {min} minutes'
   btn_book:   '📅 Book'
+
+  none_body:        '💅 Our service menu is not published yet. Meet our team, or go back to the main menu.'
+  unavailable_body: '😔 We could not load the service menu just now. Please try again in a moment.'
+  btn_stylists:     '👩‍🎨 Our team'
+  btn_retry:        '🔄 Try again'
+  btn_home:         '🏠 Main menu'

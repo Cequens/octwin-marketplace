@@ -43,5 +43,11 @@ steps:
     - end: applied
 
   none:
-    - answer:
-        instructions: "The lineup could not be loaded right now. Apologize briefly in the customer's language and offer to take their name and phone via capture-lead so sales can help."
+    - render:
+        render_intent: detail_card
+        body: '{$t("browse-models.none_body")}'
+        buttons:
+          - { title: '{$t("xpeng-egypt.cta_leave_details")}', on_select: { invoke: capture-lead, with: { interest_type: info } } }
+          - { title: '{$t("xpeng-egypt.cta_branches")}',      on_select: { invoke: list-branches } }
+      memory_note: 'The lineup could not be shown — offered a sales callback or the showrooms.'
+    - end: applied

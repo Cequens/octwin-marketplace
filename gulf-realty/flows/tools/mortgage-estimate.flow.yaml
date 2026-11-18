@@ -202,7 +202,14 @@ steps:
       data: { monthly: '$monthly', currency: '$dev_currency' }
     - end: applied
 
-  # Reached from a picker's `on_empty:` — the list came back empty (e.g. before the catalog is
-  # filled). `aborted`: nothing was done. The AI Agent says it, in the customer's language.
+  # Reached from a picker's `on_empty:` — no project to estimate for (e.g. before the catalog
+  # is filled). `aborted`: nothing was done.
   nothing_to_pick:
-    - end: { status: aborted, instructions: 'There is nothing to choose from for this right now — the list came back empty. Say so in one short line, in the customer''s language, and offer another way to help. Do NOT invent options.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("mortgage-estimate.nothing_body")}'
+        buttons:
+          - { title: '{$t("mortgage-estimate.btn_mine")}', on_select: { invoke: my-requests } }
+          - { title: '{$t("mortgage-estimate.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No project is listed to estimate an instalment for right now.'
+    - end: aborted

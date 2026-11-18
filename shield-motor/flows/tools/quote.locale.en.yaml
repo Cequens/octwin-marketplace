@@ -46,3 +46,6 @@ strings:
   footer:          'Underwriting sets the final premium after checking papers.'
   btn_plans:       '📋 Other plans'
   btn_home:        '🏠 Main menu'
+
+  # Reached when the plan list is empty.
+  nothing_body:    'No plan is available to quote on right now. Please try later.'

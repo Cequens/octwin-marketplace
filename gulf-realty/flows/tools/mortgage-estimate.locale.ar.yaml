@@ -53,3 +53,8 @@ strings:
   btn_viewing:       '🗓️ احجز معاينة'
   btn_browse:        '🏙️ مشاريع أخرى'
   lead_note:         'طلب تمويل: دفعة {pct}% على {years} سنة — قسط تقديري {monthly}.'
+
+  # Edge step — no project to estimate for.
+  nothing_body:      'لا توجد مشاريع متاحة لحساب القسط حالياً — نضيف مشاريع جديدة قريباً.'
+  btn_mine:          '📁 طلباتي'
+  btn_home:          '🏠 القائمة'

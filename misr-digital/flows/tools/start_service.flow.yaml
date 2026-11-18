@@ -48,7 +48,6 @@ steps:
       outputs:
         ok:     [{ goto: show }]
         empty:  [{ goto: no_code }]
-        failed: [{ end: failed }]
 
   show:
     - assign: { svc: '$page.rows[0]' }
@@ -80,6 +79,13 @@ steps:
       memory_note: 'Start requested for {$svc.title}, which is not on the portal yet.'
     - end: applied
 
+  # No service named (or one the catalog no longer has): there is nothing to start, so show the
+  # category menu straight away — the citizen picks the service there, and its card carries 🚀.
+  # An auto-fire (docs/13a auto_collection), not a card that only says "tap here".
   no_code:
-    - answer:
-        instructions: 'The start request arrived without naming a service. Ask the citizen which service they want to start, and offer to search for it. Reply in FORMAL Arabic (فصحى) — this is a government service.'
+    - render:
+        render_intent: auto_collection
+        items: '$compact(["services"])'
+        single: { on_select: { invoke: services } }
+      memory_note: 'The start request named no known service; opened the services menu.'
+    - end: applied

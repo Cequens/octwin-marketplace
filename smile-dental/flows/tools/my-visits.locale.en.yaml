@@ -35,3 +35,9 @@ strings:
   thanks_body:    'We saved your rating ({stars} out of 5) and it genuinely affects how our dentists are ranked.'
   thanks_footer:  'Send a note now and we will add it to your rating.'
   comment_thanks: '🙏 Your note arrived and has been added to your rating — thank you for your time.'
+
+  none_body:        '📋 You have no appointment yet. Book one in a minute.'
+  too_late_body:    '⏰ This appointment can no longer be cancelled from chat — it is too close, or the visit already happened. Please contact reception for any change.'
+  unavailable_body: '😔 We could not complete that just now, and nothing was changed. Please try again in a moment.'
+  btn_treatments:   '🦷 Treatments'
+  btn_home:         '🏠 Main menu'

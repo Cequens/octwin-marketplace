@@ -65,10 +65,24 @@ steps:
       data: { total: '$page.total' }
     - end: applied
 
+  # No package is published yet. The team tap opens a query case, so the desk calls the
+  # pilgrim back with what fits.
   none:
-    - answer:
-        instructions: 'The package catalog is empty. Say so in one line and offer to take the pilgrim''s requirements so the desk can call them.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("packages.none")}'
+        buttons:
+          - { title: '{$t("packages.btn_team")}', on_select: { invoke: visa-file, with: { intent: query, question: '{$t("packages.team_question")}' } } }
+          - { title: '{$t("packages.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'The package catalog is empty — offered the team.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The catalog read failed. Apologise in one line and offer to try again shortly. Do NOT invent a package or a price.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("packages.unavailable")}'
+        buttons:
+          - { title: '{$t("packages.btn_retry")}', on_select: { invoke: packages } }
+          - { title: '{$t("packages.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The catalog read failed — no package or price was named.'
+    - end: applied

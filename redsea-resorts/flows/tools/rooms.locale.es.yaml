@@ -4,3 +4,10 @@ strings:
   intro:      '🛏️ Nuestras habitaciones disponibles — desliza para verlas:'
   from:       '💰 Desde {price} por noche (alojamiento y desayuno)'
   btn_book:   '📅 Reservar'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'Ahora no hay habitaciones publicadas. Las añadiremos pronto 🌊'
+  unavailable_body: 'Lo sentimos, ahora no podemos mostrar las habitaciones. Inténtalo de nuevo en un rato.'
+  btn_mine:         '🧾 Mis reservas'
+  btn_retry:        '🔄 Reintentar'
+  btn_home:         '🏠 Inicio'

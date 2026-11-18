@@ -34,3 +34,8 @@ strings:
 
   btn_book:         '🗓️ احجز موعد'
   btn_garage:       '🚗 سياراتي'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  failed_header:    '⚠️ لم تُفتح بطاقة العمل'
+  failed_body:      'للأسف تعذّر فتح بطاقة العمل الآن، ولم يُسجَّل أي طلب. حاول مرة أخرى — رقم اللوحة والوصف محفوظان، أرسل الصورة فقط.'
+  btn_retry:        '🔄 حاول مرة أخرى'

@@ -60,10 +60,24 @@ steps:
       memory_note: 'Showed {$length($page.rows)} treatment(s).'
     - end: applied
 
+  # Reached only when the whole menu is empty (an unmatched category falls back to load_all).
+  # Zero is a surface: say so, and offer the next move — in both modes.
   none:
-    - answer:
-        instructions: 'No treatment matched. Say so in one line and offer the full menu.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("services.none_body")}'
+        buttons:
+          - { title: '{$t("services.btn_stylists")}', on_select: { invoke: stylists } }
+          - { title: '{$t("services.btn_home")}',     on_select: { invoke: home } }
+      memory_note: 'The service menu is empty — no price was quoted; offered the team and the main menu.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The menu could not be read. Apologise in one line and offer to try again shortly. NEVER quote a price from memory.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("services.unavailable_body")}'
+        buttons:
+          - { title: '{$t("services.btn_retry")}', on_select: { invoke: services } }
+          - { title: '{$t("services.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The service menu could not be read — no price was quoted; offered a retry and the main menu.'
+    - end: applied

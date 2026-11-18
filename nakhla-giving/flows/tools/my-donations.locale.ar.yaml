@@ -20,3 +20,8 @@ strings:
   stage_paid:     '✅ مستلم'
   stage_failed:   '❌ ما تمّت العملية'
   stage_refunded: '↩️ مسترجع'
+
+  # No donations yet — a warm line and the way to the campaigns.
+  none_body:      'ما عندك تبرّعات مسجّلة للحين 🌿 تقدر تشوف الحملات المفتوحة وتختار اللي يلمس قلبك.'
+  btn_appeals:    '📋 الحملات المتاحة'
+  btn_home:       '🏠 الرئيسية'

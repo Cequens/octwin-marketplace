@@ -8,3 +8,8 @@ strings:
   body:            'هذه أقرب الخدمات إلى طلبك. اختر خدمة للاطّلاع على تفاصيلها والمستندات المطلوبة.'
   choose:          'اختر خدمة'
   tap_for_details: 'اضغط لعرض التفاصيل والمستندات'
+  # Nothing matched — echo the words searched, then offer the way onward.
+  none_body:       'لم نعثر على خدمة تطابق «{query}». يمكنك تصفّح الخدمات حسب الفئة، أو فتح بوابة مصر الرقمية.'
+  btn_services:    '📂 فئات الخدمات'
+  btn_portal:      '🌐 البوابة الرسمية'
+  btn_home:        '🗂️ القائمة الرئيسية'

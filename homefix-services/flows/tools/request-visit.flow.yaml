@@ -356,11 +356,26 @@ steps:
   aborted:
     - end: { status: aborted, body: '{$t("request-visit.aborted")}' }
 
+  # Not "try again": that would restart the whole form. The dispatch line is the way forward.
   raise_failed:
-    - answer:
-        instructions: 'The work order could not be raised. Say so plainly in one line and give the customer the dispatch line to call. Do NOT claim a technician is coming.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("request-visit.failed_header")}'
+        body: '{$t("request-visit.failed_body")}'
+        buttons:
+          - { title: '{$t("request-visit.btn_mine")}', on_select: { invoke: my-requests } }
+          - { title: '{$t("request-visit.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'The work order could NOT be raised (save failed); told the customer to call the dispatch line. No technician is coming.'
+    - end: applied
 
   # Reached from a picker's `on_empty:` — the list came back empty (e.g. before the catalog is
-  # filled). `aborted`: nothing was done. The AI Agent says it, in the customer's language.
+  # filled). `aborted`: nothing was done. Say so, and offer the menu.
   nothing_to_pick:
-    - end: { status: aborted, instructions: 'There is nothing to choose from for this right now — the list came back empty. Say so in one short line, in the customer''s language, and offer another way to help. Do NOT invent options.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("request-visit.nothing_body")}'
+        buttons:
+          - { title: '{$t("request-visit.btn_mine")}', on_select: { invoke: my-requests } }
+          - { title: '{$t("request-visit.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No service was available to choose (the list came back empty); no work order was raised.'
+    - end: aborted

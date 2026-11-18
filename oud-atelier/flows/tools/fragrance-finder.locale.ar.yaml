@@ -49,3 +49,8 @@ strings:
   result_widened:  '✨ لم أجد ضمن ميزانيتك بالضبط، لكن هذه {count} الأقرب لذوقك:'
   btn_add:         '🛒 أضف للسلة'
   btn_detail:      '📋 التفاصيل'
+
+  # Edge steps — a short line + taps that move the shopper on (no model speaks here).
+  nothing:         '😔 ما وجدنا حالياً ما يطابق طلبك: {brief}. تصفّح المجموعة كاملة، أو أعد الاختبار باختيارات أخرى.'
+  btn_shop:        '🛍️ كل المجموعة'
+  btn_again:       '🔄 أعد الاختبار'

@@ -4,3 +4,8 @@ strings:
   intro:       '🌯 On the menu ({total}) — swipe and pick:'
   btn_add:     '🛒 Add to basket'
   btn_basket:  '🧾 My basket'
+  none:          '😔 No dishes are available to order right now. See the full menu or your nearest branch.'
+  unavailable:   '😔 We cannot open the menu right now. Please try again in a little while.'
+  btn_menu_file: '📋 Full menu'
+  btn_branches:  '📍 Our branches'
+  btn_retry:     '🔄 Try again'

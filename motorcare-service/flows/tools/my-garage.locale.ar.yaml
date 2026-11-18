@@ -7,3 +7,8 @@ strings:
   btn_check:     '📸 افحص بالصورة'
   btn_book:      '🗓️ احجز موعد'
   btn_services:  '🔧 باقات الصيانة'
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'لا توجد لديك سيارة أو بطاقة عمل مسجّلة بعد 🚗 أرسل صورة للمشكلة ونفحصها لك، أو تصفّح باقات الصيانة.'
+  unavailable_body: 'للأسف لا نستطيع عرض سياراتك الآن. حاول مرة أخرى بعد قليل.'
+  btn_retry:        '🔄 حاول مرة أخرى'
+  btn_home:         '🏠 الرئيسية'

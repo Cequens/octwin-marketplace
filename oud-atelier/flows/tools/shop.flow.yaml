@@ -74,11 +74,35 @@ steps:
       data: { count: '$length($page.rows)' }
     - end: applied
 
+  # Nothing matched what the shopper asked for: offer the quiz, or the whole collection.
+  # With no query and no category the CATALOGUE itself is empty — "browse everything"
+  # would land here again, so that case offers the home menu instead.
   none:
-    - answer:
-        data: { query: '$input.query', category: '$input.category' }
-        instructions: 'Nothing matched. Say so in one warm line, then offer the fragrance quiz (fragrance-finder) or a broader browse. Never invent a product.'
+    - if: '$coalesce($input.query, $input.category, "") == ""'
+      then:
+        - render:
+            render_intent: detail_card
+            body: '{$t("shop.empty")}'
+            buttons:
+              - { title: '{$t("shop.btn_home")}', on_select: { invoke: home } }
+          memory_note: 'The catalogue has no products to show right now.'
+        - end: applied
+    - render:
+        render_intent: detail_card
+        body: '{$t("shop.none")}'
+        buttons:
+          - { title: '{$t("shop.btn_quiz")}', on_select: { invoke: fragrance-finder } }
+          - { title: '{$t("shop.btn_all")}',  on_select: { invoke: shop } }
+      memory_note: 'Nothing matched query "{$coalesce($input.query, "")}" / category "{$coalesce($input.category, "")}" — offered the quiz and the full collection.'
+      data: { query: '$input.query', category: '$input.category' }
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The catalog is unavailable for a moment. Apologise in one line and offer to try again shortly.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("shop.unavailable")}'
+        buttons:
+          - { title: '{$t("shop.btn_retry")}', on_select: { invoke: shop } }
+          - { title: '{$t("shop.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The catalog could not be read — no product was named.'
+    - end: applied

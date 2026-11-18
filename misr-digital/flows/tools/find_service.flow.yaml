@@ -19,25 +19,27 @@ entry:
 
 steps:
   ask:
-    - render:
-        render_intent: text_card
-        body: '{$t("find_service.ask")}'
-      memory_note: 'Asked the user what service to search for.'
-    - end: applied
+    # A waiting QUESTION, not a card that ends the flow: the typed service name is captured as the answer
+    # in both modes. As a card, a name typed with the AI off fell to the home menu — nothing caught it
+    # (found by the platform's no-AI walk, 2026-11-18).
+    - collect:
+        fields:
+          - field: query
+            label: '$t("find_service.ask")'
+        complete: [{ goto: search }]
   search:
     - do: record_search
       args:
         entity: service
-        query:  '$input.query'
+        query:  '$coalesce($input.query, $state.query)'
         limit:  20
       bind: page
       outputs:
         ok:     [{ goto: show }]
         empty:  [{ goto: none }]
-        failed: [{ end: failed }]
   show:
     # Journey: a search that returned something.
-    - track: { event: searched, metadata: { query: '$input.query', results: '$length($page.rows)' } }
+    - track: { event: searched, metadata: { query: '$coalesce($input.query, $state.query)', results: '$length($page.rows)' } }
     - render:
         render_intent: list_picker
         header: '{$t("find_service.header")}'
@@ -68,6 +70,15 @@ steps:
     # `octwin chat --json`, so picking one now would be a guess — and a guess that is
     # too high tells citizens "nothing found" for services we DO have, which is worse
     # than the current over-eagerness. Logged in FEEDBACK.md.
-    - track: { event: search_missed, metadata: { query: '$input.query' } }
-    - answer:
-        instructions: 'No service matched the search. Apologize briefly, suggest rephrasing, or offer to browse categories via the services menu. Reply in FORMAL Arabic (فصحى) — this is a government service.'
+    - track: { event: search_missed, metadata: { query: '$coalesce($input.query, $state.query)' } }
+    # Zero is a surface: say what was searched, then offer the category menu and the portal.
+    - render:
+        render_intent: detail_card
+        body: '{$t("find_service.none_body", { query: $coalesce($input.query, $state.query) })}'
+        buttons:
+          - { title: '{$t("find_service.btn_services")}', on_select: { invoke: services } }
+          - { title: '{$t("find_service.btn_portal")}',   on_select: { invoke: portal } }
+          - { title: '{$t("find_service.btn_home")}',     on_select: { invoke: home } }
+      memory_note: 'No service matched the search "{$coalesce($input.query, $state.query)}"; offered the category menu and the portal.'
+      data: { query: '$coalesce($input.query, $state.query)' }
+    - end: applied

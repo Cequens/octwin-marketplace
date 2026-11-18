@@ -4,6 +4,7 @@ strings:
   detail_body:    'Doctor details 👇'
   results_body:   'We found {count} matching doctor(s) 👇 Pick one to book.'
   empty:          'No doctors match that search right now. Try another specialty or branch.'
+  no_doctors:     'Sorry, there are no doctors listed yet. Please try again later.'
   not_found:      'We cannot find that doctor. Could you pick one from the search results?'
 
   # Carousel card lines
@@ -12,3 +13,6 @@ strings:
   card.no_tpas:   '🩺 No contracted insurance — payment in cash'
 
   button.book:    'Book 📅'
+  button.all_doctors: '🔎 All doctors'
+  button.branches:    '📍 Our branches'
+  button.home:        '🏠 Main menu'

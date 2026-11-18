@@ -62,7 +62,7 @@ steps:
                }))'
     - assign: { hits: '$filter($rows, "_hit")' }
     - if: '$length($hits) == 0'
-      then: [{ goto: none_live }]
+      then: [{ goto: none_in_category }]
       else: [{ goto: show }]
 
   show:
@@ -107,10 +107,36 @@ steps:
       data: { total: '$length($items)' }
     - end: applied
 
+  # No live appeal at all — the charity is between campaigns. Never invent one; offer the
+  # donor's own history and the home menu.
   none_live:
-    - answer:
-        data: { asked_for: '$input.category' }
-        instructions: >-
-          There are no live appeals matching that right now. Say so in ONE short
-          line, in the language the customer writes in (Saudi dialect when they write Arabic), warmly, and offer to take a general donation
-          instead. Never invent a campaign.
+    - render:
+        render_intent: detail_card
+        body: '{$t("campaigns.none_body")}'
+        buttons:
+          - { title: '{$t("campaigns.btn_mine")}', on_select: { invoke: my-donations } }
+          - { title: '{$t("campaigns.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No live appeals right now; offered the donor their donations and the home menu.'
+      data: { asked_for: '$input.category' }
+    - end: applied
+
+  # Live appeals exist, just none for the cause the donor named — echo the cause and offer
+  # the rest (every live appeal), which is the "general donation" the old brief asked for.
+  none_in_category:
+    - assign:
+        cause: '$enum_lookup($input.category, {
+                  food:      $t("campaigns.cat.food"),
+                  health:    $t("campaigns.cat.health"),
+                  education: $t("campaigns.cat.education"),
+                  shelter:   $t("campaigns.cat.shelter"),
+                  water:     $t("campaigns.cat.water")
+                }, $input.category)'
+    - render:
+        render_intent: detail_card
+        body: '{$t("campaigns.none_cat_body", { cause: $cause })}'
+        buttons:
+          - { title: '{$t("campaigns.btn_all")}',  on_select: { invoke: campaigns } }
+          - { title: '{$t("campaigns.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No live appeal for the cause "{$input.category}"; offered every live appeal instead.'
+      data: { asked_for: '$input.category' }
+    - end: applied

@@ -7,3 +7,9 @@ strings:
   cta:         'Treatments'
   min_suffix:  ' minutes'
   covered:     'Covered by insurance ✅'
+
+  none_body:        '🦷 Our treatment and price list is not published yet. Meet our dentists, or go back to the main menu.'
+  unavailable_body: '😔 We could not load the price list just now. Please try again in a moment.'
+  btn_dentists:     '👩‍⚕️ Our dentists'
+  btn_retry:        '🔄 Try again'
+  btn_home:         '🏠 Main menu'

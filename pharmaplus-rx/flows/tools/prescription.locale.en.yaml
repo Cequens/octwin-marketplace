@@ -48,3 +48,10 @@ strings:
   done_no_advice:   'ℹ️ We cannot comment on the medicine or the dose — the pharmacist is the one who reviews and decides, and their decision reaches you here.'
   done_footer:      'The pharmacist will ask here if anything needs clarifying.'
   done_no_case:     '⚠️ Your order is saved, but we could not send it to the pharmacist automatically — call the branch and we will follow it up right away.'
+
+  btn_resend:       '📄 Send it again'
+  btn_retry:        '🔄 Try again'
+  none_body:        'You have no prescription under review right now. Send a photo of one and the pharmacist will review it.'
+  invalid_body:     "One of the details wasn't right, so the prescription did not reach the pharmacist. Send it again and check the delivery details."
+  save_failed_body: 'Sorry, something went wrong and the prescription did not reach the pharmacist. Send it again in a moment, or call the branch on the number you have for us.'
+  unavailable_body: "Sorry, we can't show your prescription status right now. Please try again in a moment."

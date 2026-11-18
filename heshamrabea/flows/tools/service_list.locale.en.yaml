@@ -5,3 +5,8 @@ strings:
   body:        'Prices are in Egyptian pounds. Tap a service to book an appointment:'
   book:        'Book'
   tap_to_book: 'Tap to book 🗓️'
+
+  none_body:      'Sorry, there are no services in this section right now 🙏 Have a look at the other sections, or call us on 01093333755.'
+  btn_categories: '✂️ Other sections'
+  btn_call:       '📞 Call us'
+  btn_home:       '🏠 Main menu'

@@ -64,10 +64,24 @@ steps:
       memory_note: 'Showed {$page.total} published product(s).'
     - end: applied
 
+  # Zero is a surface: no product is described from memory.
   none:
-    - answer:
-        instructions: 'No product is published right now. Say so in one line and offer to have an advisor call. Do NOT describe a product from memory.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("products.header")}'
+        body:   '{$t("products.none_body")}'
+        buttons:
+          - { title: '{$t("products.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No finance product is published right now.'
+    - end: applied
 
+  # A read failure, not a form — trying again just reads the list again. No rate is stated.
   unavailable:
-    - answer:
-        instructions: 'The product list could not be read. Apologise in one line and offer to try again shortly. NEVER state a rate from memory.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("products.unavailable_body")}'
+        buttons:
+          - { title: '{$t("products.btn_retry")}', on_select: { invoke: products } }
+          - { title: '{$t("products.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The product list could not be read — no rate was stated.'
+    - end: applied

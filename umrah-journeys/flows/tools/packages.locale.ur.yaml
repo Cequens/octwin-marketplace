@@ -5,3 +5,11 @@ strings:
   from:        '💰 فی کس {price}'
   btn_detail:  '📋 تفصیلات'
   btn_book:    '📝 بک کریں'
+
+  # Edge steps — a short line + taps that move the pilgrim on (no model speaks here).
+  none:          'اس وقت کوئی پیکج شائع نہیں 🌙 ہماری ٹیم کو اپنی ضرورت بتائیں، ہم مناسب پیکج کے ساتھ آپ سے رابطہ کریں گے۔'
+  unavailable:   '😔 اس وقت پیکجز نہیں دکھا سکتے۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔'
+  team_question: 'مجھے عمرہ پیکج چاہیے — براہ کرم مجھ سے رابطہ کریں۔'
+  btn_team:      '💬 ٹیم سے رابطہ'
+  btn_retry:     '🔄 دوبارہ کوشش'
+  btn_home:      '🏠 مرکزی مینو'

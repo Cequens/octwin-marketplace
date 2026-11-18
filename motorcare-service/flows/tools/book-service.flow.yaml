@@ -189,7 +189,6 @@ steps:
         ok:           [{ goto: save_car }]
         full:         [{ goto: slot_taken }]
         invalid_slot: [{ goto: slot_taken }]
-        failed:       [{ end: failed }]
         invalid: []
 
   save_car:
@@ -274,6 +273,13 @@ steps:
     - end: { status: aborted, body: '{$t("book-service.no_slots")}' }
 
   # Reached from a picker's `on_empty:` — the list came back empty (e.g. before the catalog is
-  # filled). `aborted`: nothing was done. The AI Agent says it, in the customer's language.
+  # filled). `aborted`: nothing was done. Say so, and offer the photo check.
   nothing_to_pick:
-    - end: { status: aborted, instructions: 'There is nothing to choose from for this right now — the list came back empty. Say so in one short line, in the customer''s language, and offer another way to help. Do NOT invent options.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("book-service.nothing_body")}'
+        buttons:
+          - { title: '{$t("book-service.btn_check")}',  on_select: { invoke: damage-check } }
+          - { title: '{$t("book-service.btn_garage")}', on_select: { invoke: my-garage } }
+      memory_note: 'Nothing was available to choose (the list came back empty); nothing was booked.'
+    - end: aborted

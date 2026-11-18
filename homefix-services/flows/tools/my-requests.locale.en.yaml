@@ -5,3 +5,9 @@ strings:
   btn_new:       '🛠️ New request'
   btn_services:  '🔧 Services'
   btn_rate:      '⭐ Rate the visit'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'You have no request yet 🛠️ Ask for a technician and we will send your area team.'
+  unavailable_body: 'Sorry, we cannot show your requests just now. Please try again shortly.'
+  btn_retry:        '🔄 Try again'
+  btn_home:         '🏠 Home'

@@ -8,3 +8,15 @@ strings:
   card_title:    '**{title}**'
   card_progress: '🎯 جمعنا {raised} من {goal}'
   btn_give:      '🌱 تبرّع لهذي'
+
+  # Edge steps — no live appeal (at all, or for the cause asked). Never invent a campaign.
+  none_body:     'ما فيه حملات مفتوحة حالياً 🌿 حملاتنا الجاية قريب بإذن الله، وتقدر تشوف تبرّعاتك السابقة من هنا.'
+  none_cat_body: 'ما فيه حملة مفتوحة لـ«{cause}» حالياً 🌿 شوف باقي الحملات المفتوحة — كلها توصل للمحتاج.'
+  cat.food:      'الطعام'
+  cat.health:    'الصحة'
+  cat.education: 'التعليم'
+  cat.shelter:   'المأوى'
+  cat.water:     'الماء'
+  btn_all:       '📋 كل الحملات'
+  btn_mine:      '🧾 تبرّعاتي'
+  btn_home:      '🏠 الرئيسية'

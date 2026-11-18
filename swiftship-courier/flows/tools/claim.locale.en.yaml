@@ -41,3 +41,11 @@ strings:
   opened_sla:         '⏱️ Our team will reply within {hours} hours'
   opened_no_promise:  'ℹ️ The complaints team reviews the parcel and the paperwork, and any compensation is decided by them — not from here.'
   opened_footer:      'Their reply will reach you here in the chat.'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:               'You have no open ticket right now 👌 If a parcel has a problem, report it here.'
+  status_unavailable_body: 'Sorry, the ticket system is not available just now. Please try again shortly.'
+  failed_header:           '⚠️ Complaint not filed'
+  failed_body:             'Sorry, the system is not available just now and no ticket was opened. Try again — the tracking number and problem type are kept — or call customer support.'
+  btn_retry:               '🔄 Try again'
+  btn_home:                '🏠 Main menu'

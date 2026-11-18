@@ -4,3 +4,10 @@ strings:
   intro:        '🔧 Our services — swipe to browse. Prices cover the call-out only:'
   from:         '💰 Call-out from {price}'
   btn_request:  '🛠️ Get a technician'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'No service is listed right now. We will add them soon 🛠️'
+  unavailable_body: 'Sorry, we cannot show the services just now. Please try again shortly.'
+  btn_mine:         '📋 My requests'
+  btn_retry:        '🔄 Try again'
+  btn_home:         '🏠 Home'

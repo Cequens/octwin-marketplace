@@ -6,6 +6,8 @@ strings:
   total:          'الإجمالي: {total}'
   empty:          'سلتك فارغة. تصفّح المنتجات لتضيف شيئًا!'
   empty_checkout: 'سلتك فارغة — لا يوجد ما تدفعه بعد.'
+  btn_browse:     '🔎 تصفّح المنتجات'
+  btn_home:       '🏠 القائمة الرئيسية'
   btn_checkout:   'إتمام الشراء'
   btn_shop:       'متابعة التسوّق'
   btn_confirm:    'تأكيد الطلب'

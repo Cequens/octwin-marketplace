@@ -14,3 +14,8 @@ strings:
   list.header: 'Your applications 🚗'
   list.body:   'You have {count} applications on file — pick one to see its status:'
   list.cta:    'Choose application'
+
+  # No application on file
+  none_body:  '🚗 You have no captain application on file yet. You can start one now — it takes a few minutes.'
+  btn_apply:  '🚗 Become a captain'
+  btn_home:   '🏠 Main menu'

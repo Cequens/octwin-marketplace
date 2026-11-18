@@ -27,7 +27,6 @@ steps:
       outputs:
         ok:     [{ goto: show }]
         empty:  [{ goto: none }]
-        failed: [{ end: failed }]
   show:
     - assign:
         svc: '$page.rows[0]'
@@ -103,6 +102,14 @@ steps:
           - { title: '{$t("service_detail.btn_related")}', on_select: { invoke: related_services, with: { code: '$svc.fields.code' } } }
       memory_note: 'Showed service detail for {$svc.title} — not on the portal yet, no start link.'
     - end: applied
+  # A stale or mistyped code. Offer the category menu instead of an apology with nothing to tap.
   none:
-    - answer:
-        instructions: 'That service was not found. Apologize briefly and offer to browse categories via the services menu or search again. Reply in FORMAL Arabic (فصحى) — this is a government service.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("service_detail.none_body")}'
+        buttons:
+          - { title: '{$t("service_detail.btn_services")}', on_select: { invoke: services } }
+          - { title: '{$t("service_detail.btn_home")}',     on_select: { invoke: home } }
+      memory_note: 'The requested service was not found in the catalog; offered the category menu.'
+      data: { code: '$input.code' }
+    - end: applied

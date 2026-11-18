@@ -143,7 +143,6 @@ steps:
         ok:           [{ goto: advance_funnel }]
         full:         [{ goto: tour_full }]
         invalid_slot: [{ goto: tour_full }]
-        failed:       [{ end: failed }]
         invalid: []
 
   # Advance the guardian's EXISTING application if they have one, else create the enquiry
@@ -228,10 +227,28 @@ steps:
   # Reached from the slot picker's on_empty: when there is nothing free to
   # offer. aborted, not applied - nothing was booked, and the terminal drives
   # the envelope, thread memory and analytics.
+  # Its copy used to ASK ("another campus, or later?") with nothing to tap — with no AI reading
+  # the reply, the question had no answer. The taps are the answer now. Only one field was asked
+  # so far (the campus), so reopening book-tour costs the guardian one tap.
   no_slots:
-    - end: { status: aborted, body: '{$t("book-tour.no_slots")}' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("book-tour.no_slots")}'
+        buttons:
+          - { title: '{$t("book-tour.btn_other_campus")}', on_select: { invoke: book-tour } }
+          - { title: '{$t("book-tour.btn_progs")}',        on_select: { invoke: programmes } }
+          - { title: '{$t("book-tour.btn_home")}',         on_select: { invoke: home } }
+      memory_note: 'No free tour slots at {$coalesce($campus_label, "that campus")}; offered another campus or the programmes.'
+    - end: aborted
 
-  # Reached from a picker's `on_empty:` — the list came back empty (e.g. before the catalog is
-  # filled). `aborted`: nothing was done. The AI Agent says it, in the language the customer writes in.
+  # Reached from a picker's `on_empty:` — no campus is listed yet. `aborted`: nothing was done.
   nothing_to_pick:
-    - end: { status: aborted, instructions: 'There is nothing to choose from for this right now — the list came back empty. Say so in one short line, in the customer''s language, and offer another way to help. Do NOT invent options.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("book-tour.nothing_body")}'
+        buttons:
+          - { title: '{$t("book-tour.btn_progs")}', on_select: { invoke: programmes } }
+          - { title: '{$t("book-tour.btn_apply")}', on_select: { invoke: apply } }
+          - { title: '{$t("book-tour.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'No campus is listed for a visit right now; offered the programmes or an application.'
+    - end: aborted

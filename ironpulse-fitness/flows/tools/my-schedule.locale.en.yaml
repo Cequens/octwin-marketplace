@@ -24,3 +24,9 @@ strings:
 
   btn_book:       '📅 Book a class'
   btn_mine:       '🗓️ My classes'
+
+  too_late_body:    '⏰ This class can no longer be cancelled from chat — it starts too soon. Please speak to the front desk for any change.'
+  none_body:        '🗓️ You have no class booked right now. Pick a class and book your place.'
+  unavailable_body: '😔 We could not reach your bookings just now, and nothing was cancelled. Please try again in a moment.'
+  btn_classes:      '🏋️ Class schedule'
+  btn_home:         '🏠 Main menu'

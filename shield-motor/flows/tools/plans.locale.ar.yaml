@@ -8,3 +8,10 @@ strings:
   agency:     'إصلاح بالوكالة'
   workshop:   'ورش معتمدة'
   excess:     'التحمّل {excess}'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'لا توجد باقات منشورة حالياً. نضيفها قريباً.'
+  unavailable_body: 'تعذّر عرض الباقات في هذه اللحظة. حاول بعد قليل.'
+  btn_claim:        '🚨 إبلاغ عن حادث'
+  btn_retry:        '🔄 حاول مرة أخرى'
+  btn_home:         '🏠 القائمة الرئيسية'

@@ -177,5 +177,12 @@ steps:
     - end: applied
 
   none:
-    - answer:
-        instructions: "The customer has no after-sales tickets on file. Say so briefly in their language and offer to open one — an issue via open-support, or XPeng App owner activation via activate-app."
+    - render:
+        render_intent: detail_card
+        header: '{$t("ticket-status.intro_header")}'
+        body: '{$t("ticket-status.none_body")}'
+        buttons:
+          - { title: '{$t("ticket-status.btn_support")}',  on_select: { invoke: open-support } }
+          - { title: '{$t("ticket-status.btn_activate")}', on_select: { invoke: activate-app } }
+      memory_note: 'The customer has no after-sales tickets on file.'
+    - end: applied

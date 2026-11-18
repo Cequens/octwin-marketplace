@@ -11,3 +11,8 @@ strings:
   none_header:   '🧾 لا يوجد حجز بعد'
   none_body:     'ما سجّلنا لك حجزاً حتى الآن. تحب تشوف الباقات المتاحة ونثبّت لك واحدة؟'
   btn_book:      '📝 احجز باقة'
+
+  # Edge steps — a short line + taps that move the pilgrim on (no model speaks here).
+  unavailable:   '😔 تعذّر عرض حجزك حالياً. حاول مرة ثانية بعد قليل.'
+  btn_retry:     '🔄 حاول مرة ثانية'
+  btn_home:      '🏠 القائمة الرئيسية'

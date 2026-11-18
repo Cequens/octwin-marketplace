@@ -223,6 +223,13 @@ steps:
   aborted:
     - end: { status: aborted, body: '{$t("book-pickup.aborted")}' }
 
+  # Not "try again": that would restart the whole form. The support line is the way forward.
   failed_save:
-    - answer:
-        instructions: 'The pickup could not be saved. Say so plainly in one line and give the customer the support line. Do NOT claim a courier is coming.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("book-pickup.failed_header")}'
+        body: '{$t("book-pickup.failed_body")}'
+        buttons:
+          - { title: '{$t("book-pickup.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'The pickup could NOT be saved; told the customer to call the support line. No courier is coming.'
+    - end: applied

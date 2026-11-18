@@ -49,10 +49,25 @@ steps:
       memory_note: 'Showed {$length($page.rows)} prescription request(s); latest stage {$latest.stage}.'
     - end: applied
 
+  # Zero is a surface: say there is nothing yet, and offer the two ways to start.
   none:
-    - answer:
-        instructions: 'This patient has no prescription request yet. Say so in one line and offer to take a photo of one, or to shop the shelf.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("my-orders.header")}'
+        body:   '{$t("my-orders.none_body")}'
+        buttons:
+          - { title: '{$t("my-orders.btn_rx")}',  on_select: { invoke: prescription } }
+          - { title: '{$t("my-orders.btn_otc")}', on_select: { invoke: otc } }
+      memory_note: 'This patient has no prescription request yet.'
+    - end: applied
 
+  # A read failure, not a form — trying again just reads the list again. No stage is stated.
   unavailable:
-    - answer:
-        instructions: 'The lookup failed. Apologise in one line and offer to try again shortly. Do NOT invent a branch name, number or phone — this pack holds none. Do NOT state a stage from memory.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("my-orders.unavailable_body")}'
+        buttons:
+          - { title: '{$t("my-orders.btn_retry")}', on_select: { invoke: my-orders } }
+          - { title: '{$t("my-orders.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The orders lookup failed — no stage was stated.'
+    - end: applied

@@ -47,4 +47,7 @@ strings:
   full:           '⚠️ This tour filled up moments ago. Pick another time and we will book it for you.'
   aborted:        'The booking is cancelled. We are here whenever you need us 🎓'
   enquiry_note:   'Enquiry with a booked visit to {campus} — {slot}.'
-  no_slots:   'Sorry, this campus has no tour times available right now. Would you like to try another campus, or shall I look again later?'
+  no_slots:   'Sorry, this campus has no tour times available right now. Try another campus, or browse the programmes until new times open.'
+  nothing_body:     'Sorry, no campus is open for visits right now. You can browse the programmes or apply.'
+  btn_other_campus: '🏫 Another campus'
+  btn_home:         '🏠 Menu'

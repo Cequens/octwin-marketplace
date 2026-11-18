@@ -188,6 +188,14 @@ steps:
       data: { job_number: '$job.record_number', work_area: '$area' }
     - end: applied
 
+  # The retry carries what the customer already typed, so only the photo is asked again.
   job_failed:
-    - answer:
-        instructions: 'The job card could not be opened. Say so plainly in one line and offer to try again or to have the service desk call them. Do NOT claim a job was created, and do NOT estimate a price.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("damage-check.failed_header")}'
+        body: '{$t("damage-check.failed_body")}'
+        buttons:
+          - { title: '{$t("damage-check.btn_retry")}',  on_select: { invoke: damage-check, with: { plate: '$state.plate', complaint: '$state.complaint', work_area: '$area' } } }
+          - { title: '{$t("damage-check.btn_garage")}', on_select: { invoke: my-garage } }
+      memory_note: 'The job card could NOT be opened (save failed) — no job exists and no price was given. Offered a retry with the plate and complaint kept.'
+    - end: applied

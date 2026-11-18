@@ -21,3 +21,9 @@ strings:
 
   pay.cash:         'Cash on delivery'
   pay.transfer:     'Bank transfer'
+
+  # Edge steps — a short line + taps that move the shopper on (no model speaks here).
+  none:             'You have no orders yet ✨ Browse our collection, or let us help you choose your scent.'
+  unavailable:      '😔 We cannot show your orders right now. Please try again in a little while.'
+  btn_quiz:         '🔎 Find your scent'
+  btn_retry:        '🔄 Try again'

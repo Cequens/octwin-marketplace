@@ -65,10 +65,23 @@ steps:
       data: { total: '$page.total' }
     - end: applied
 
+  # The whole price list is empty (an unmatched category falls back to load_all).
   none:
-    - answer:
-        instructions: 'The treatment list is empty. Say so in one line and offer to take the patient''s complaint so reception can call them.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("treatments.none_body")}'
+        buttons:
+          - { title: '{$t("treatments.btn_dentists")}', on_select: { invoke: dentists } }
+          - { title: '{$t("treatments.btn_home")}',     on_select: { invoke: home } }
+      memory_note: 'The treatment list is empty — no price was quoted; offered the dentists and the main menu.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The price list could not be read. Apologise in one line and offer to try again shortly. NEVER quote a price from memory.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("treatments.unavailable_body")}'
+        buttons:
+          - { title: '{$t("treatments.btn_retry")}', on_select: { invoke: treatments } }
+          - { title: '{$t("treatments.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The price list could not be read — no price was quoted; offered a retry and the main menu.'
+    - end: applied

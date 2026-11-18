@@ -51,7 +51,7 @@ steps:
       outputs:
         ok:     [{ goto: show_cases }]
         empty:  [{ goto: no_cases }]
-        failed: [{ goto: unavailable }]
+        failed: [{ goto: status_unavailable }]
 
   show_cases:
     # `case_list` rows key the id as `id` and the type as `type`.
@@ -73,8 +73,27 @@ steps:
     - end: applied
 
   no_cases:
-    - answer:
-        instructions: 'This customer has no ticket open. Say so in one line and offer to raise one, or to track a shipment.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("claim.status_header")}'
+        body: '{$t("claim.none_body")}'
+        buttons:
+          - { title: '{$t("claim.btn_new")}',  on_select: { invoke: claim } }
+          - { title: '{$t("claim.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'This customer has no ticket open; offered to raise one.'
+    - end: applied
+
+  # The status lookup failed — nothing was asked, so a retry costs nothing.
+  status_unavailable:
+    - render:
+        render_intent: detail_card
+        header: '{$t("claim.status_header")}'
+        body: '{$t("claim.status_unavailable_body")}'
+        buttons:
+          - { title: '{$t("claim.btn_retry")}', on_select: { invoke: claim, with: { mode: status } } }
+          - { title: '{$t("claim.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The ticket system was unavailable; no ticket status was shown.'
+    - end: applied
 
   # ── open ─────────────────────────────────────────────────────────────────
   # READ THE DOCUMENT FIRST, so nothing printed on it is asked for.
@@ -188,6 +207,15 @@ steps:
       data: { case_number: '$tk.case_number' }
     - end: applied
 
+  # The ticket did not open after the form. The retry carries the number and the problem type,
+  # so only the details are asked again; the support line is the other way on.
   unavailable:
-    - answer:
-        instructions: 'The ticket system is unavailable for a moment. Apologise in one line, give the customer the support line, and offer to try again. Do NOT claim a ticket was opened.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("claim.failed_header")}'
+        body: '{$t("claim.failed_body")}'
+        buttons:
+          - { title: '{$t("claim.btn_retry")}', on_select: { invoke: claim, with: { tracking_number: '$state.tracking_number', case_type: '$state.case_type' } } }
+          - { title: '{$t("claim.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The ticket system was unavailable — NO ticket was opened. Offered a retry (number and problem type kept) and the support line.'
+    - end: applied

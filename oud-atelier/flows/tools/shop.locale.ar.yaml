@@ -4,3 +4,12 @@ strings:
   intro:      '🛍️ اخترت لك {count} من مجموعتنا — اسحب للاستعراض:'
   btn_add:    '🛒 أضف للسلة'
   btn_detail: '📋 التفاصيل'
+
+  # Edge steps — a short line + taps that move the shopper on (no model speaks here).
+  empty:       'لا توجد منتجات معروضة حالياً ✨ عُد لنا قريباً.'
+  none:        '😔 ما وجدنا ما يطابق طلبك حالياً. جرّب اختبار العطر، أو تصفّح المجموعة كاملة.'
+  unavailable: '😔 تعذّر فتح المجموعة حالياً. حاول بعد قليل.'
+  btn_home:    '🏠 الرئيسية'
+  btn_quiz:    '🔎 اعرف عطرك'
+  btn_all:     '🛍️ كل المجموعة'
+  btn_retry:   '🔄 حاول مرة ثانية'

@@ -74,3 +74,10 @@ strings:
   sold_out:      '⚠️ Sorry, the last room of this type on that date went moments ago. Pick another date and we will book you in.'
   aborted:       'The booking is cancelled. We are here whenever you need us 🌊'
   no_slots:   'Sorry, this room has no dates available right now. Would you like to try another room type, or shall I look again later?'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  too_many_header: '👥 The room is too small'
+  too_many_body:   '🛏️ {room} takes {max} adults at most, so we did not book it. Pick a larger room from the rooms list.'
+  btn_bigger:      '🛏️ A larger room'
+  nothing_body:    'No room is open for booking right now. Please try again shortly 🌊'
+  btn_home:        '🏠 Home'

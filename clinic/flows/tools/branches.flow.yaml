@@ -24,7 +24,6 @@ steps:
       outputs:
         ok:     [{ goto: render }]
         empty:  [{ goto: none }]
-        failed: [{ end: failed }]
 
   render:
     # Journey: the patient browsed branch locations → discovery stage.
@@ -46,7 +45,10 @@ steps:
 
   none:
     - render:
-        render_intent: text_card
+        render_intent: detail_card
         body: '{$t("branches.empty")}'
-      memory_note: 'No branches to list'
+        buttons:
+          - { title: '{$t("branches.button.doctors")}', on_select: { invoke: doctor-search } }
+          - { title: '{$t("branches.button.home")}',    on_select: { invoke: clinic-home } }
+      memory_note: 'No branches to list — offered doctor search and home'
     - end: applied

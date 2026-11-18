@@ -147,6 +147,10 @@ steps:
             label:    '$t("apply.label.guardian")'
             describe: "The guardian's full name."
           - field: guardian_phone
+            # Typed: an untyped field saved whatever was written ("abc" became the guardian's phone when no model
+            # was reading the turn — found by the platform's no-AI collect walk, 2026-11-18).
+            type:      phone
+            dial_code: '20'
             label:    '$t("apply.label.phone")'
             describe: "The guardian's mobile number."
           - field: previous_school
@@ -210,16 +214,42 @@ steps:
   # `invalid` is the AGENT-CORRECTABLE port: its `reason` names the field the platform
   # rejected, and handing that to the agent with no render lets it fix its own argument
   # and retry, instead of showing the guardian a dead end.
+  # With no AI reading the turn, nobody can fix the field — so the card says one detail was not
+  # accepted and its tap reopens the form WITH what it already holds (programme + student), so
+  # the guardian re-enters only the rest.
   save_invalid:
     - answer:
         data: { reason: '$app.reason' }
         instructions: 'The application was rejected for the reason in `data.reason`. Fix that one field and call apply again. Do NOT tell the guardian it failed unless you cannot fix it.'
+        without_ai:
+          render_intent: detail_card
+          body: '{$t("apply.invalid_body")}'
+          buttons:
+            - { title: '{$t("apply.btn_retry_form")}', on_select: { invoke: apply, with: { programme_id: '$state.programme_id', student_name: '$state.student_name' } } }
+            - { title: '{$t("apply.btn_tour")}',       on_select: { invoke: book-tour } }
 
+  # A failed save in a flow that asks questions: no "try again" (it would restart the whole form).
+  # Offer the campus visit — the admissions team completes the application in person — or home.
   save_failed:
-    - answer:
-        instructions: 'The application could not be saved. Say so plainly in one line and give the admissions office number. Do NOT claim an application exists.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("apply.failed_body")}'
+        buttons:
+          - { title: '{$t("apply.btn_tour")}', on_select: { invoke: book-tour } }
+          - { title: '{$t("apply.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'The application could not be saved (a system fault) — no application exists. Offered a campus visit or the home menu.'
+      data: { reason: '$app.reason' }
+    - end: applied
 
-  # Reached from a picker's `on_empty:` — the list came back empty (e.g. before the catalog is
-  # filled). `aborted`: nothing was done. The AI Agent says it, in the language the customer writes in.
+  # Reached from a picker's `on_empty:` — no programme has a seat left (or the catalog is not
+  # filled yet). `aborted`: nothing was done. Offer the visit and the full programme list.
   nothing_to_pick:
-    - end: { status: aborted, instructions: 'There is nothing to choose from for this right now — the list came back empty. Say so in one short line, in the customer''s language, and offer another way to help. Do NOT invent options.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("apply.nothing_body")}'
+        buttons:
+          - { title: '{$t("apply.btn_tour")}',  on_select: { invoke: book-tour } }
+          - { title: '{$t("apply.btn_progs")}', on_select: { invoke: programmes } }
+          - { title: '{$t("apply.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'No programme with a free seat to apply for right now; offered a campus visit or the programme list.'
+    - end: aborted

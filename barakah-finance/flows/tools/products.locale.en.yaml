@@ -8,3 +8,7 @@ strings:
   rate:    'Profit rate {rate}%'
   down:    'From {pct}% down'
   term:    'Up to {years} years'
+  btn_home:         '🏠 Main menu'
+  btn_retry:        '🔁 Try again'
+  none_body:        'No finance products are published right now. Please check back later.'
+  unavailable_body: "Sorry, we couldn't show the products right now. Please try again in a moment."

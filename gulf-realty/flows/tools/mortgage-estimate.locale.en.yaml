@@ -53,3 +53,8 @@ strings:
   btn_viewing:       '🗓️ Book a viewing'
   btn_browse:        '🏙️ Other projects'
   lead_note:         'Finance enquiry: {pct}% down over {years} years — estimated instalment {monthly}.'
+
+  # Edge step — no project to estimate for.
+  nothing_body:      'There are no projects to estimate an instalment for right now — new ones are added soon.'
+  btn_mine:          '📁 My requests'
+  btn_home:          '🏠 Menu'

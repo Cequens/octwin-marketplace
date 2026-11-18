@@ -47,3 +47,6 @@ strings:
   slot_expired:  '⚠️ That time is no longer long enough for this service. Please pick another from the available times.'
   aborted:       'The booking is cancelled. We are here whenever you need us 💐'
   no_slots:   'Sorry, this stylist has no times available right now. Would you like to try another stylist, or shall I look again later?'
+
+  nothing_body: '💅 There is nothing to book from chat right now. Go back to the main menu, or check your appointments.'
+  btn_home:     '🏠 Main menu'

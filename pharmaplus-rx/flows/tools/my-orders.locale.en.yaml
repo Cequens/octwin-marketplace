@@ -4,3 +4,7 @@ strings:
   header:   '📦 Your orders'
   btn_rx:   '📄 Send prescription'
   btn_otc:  '🛒 Non-prescription'
+  none_body:        'You have no prescription requests yet. Send a photo of a prescription for the pharmacist to review, or shop the shelf.'
+  unavailable_body: "Sorry, we can't show your orders right now. Please try again in a moment."
+  btn_retry:        '🔄 Try again'
+  btn_home:         '🏠 Main menu'

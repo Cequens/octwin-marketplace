@@ -4,3 +4,6 @@ strings:
   header:      '🛵 Your orders'
   btn_menu:    '🌯 Menu'
   btn_basket:  '🛒 My basket'
+  none:        'You have no orders yet 🌯 Pick from the menu and we will bring it to your door.'
+  unavailable: '😔 We cannot load your orders right now. Please try again in a little while.'
+  btn_retry:   '🔄 Try again'

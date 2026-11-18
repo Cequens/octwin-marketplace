@@ -180,12 +180,16 @@ steps:
       memory_note: 'The campaign reference did not resolve — offered the live list instead.'
     - end: applied
 
+  # Nothing open to give to. Do NOT invent a campaign and do NOT take an amount.
   none_live:
-    - answer:
-        instructions: >-
-          There are no campaigns open for donations right now. Say so in ONE short,
-          warm line, in the language the customer writes in (Saudi dialect when they write Arabic) and offer to let them know when the next one
-          opens. Do NOT invent a campaign and do NOT take an amount.
+    - render:
+        render_intent: detail_card
+        body: '{$t("donate.none_live")}'
+        buttons:
+          - { title: '{$t("donate.btn_mine")}', on_select: { invoke: my-donations } }
+          - { title: '{$t("donate.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No campaign is open for donations right now; took no amount.'
+    - end: applied
 
   confirm:
     - use: approve_apply
@@ -342,13 +346,26 @@ steps:
         body: '{$t("donate.save_failed")}'
     - end: failed
 
+  # The donor cancelled before paying: one warm line, no pressure, no question — the taps are
+  # a way back, not a nudge to give.
   cancelled:
-    - answer:
-        instructions: >-
-          The donor cancelled before paying. Acknowledge warmly in ONE short line, in the language
-          the customer writes in (Saudi dialect when they write Arabic), with no pressure and no follow-up question.
+    - render:
+        render_intent: detail_card
+        body: '{$t("donate.cancelled")}'
+        buttons:
+          - { title: '{$t("donate.btn_appeals")}', on_select: { invoke: campaigns } }
+          - { title: '{$t("donate.btn_home")}',    on_select: { invoke: home } }
+      memory_note: 'The donor cancelled before paying — nothing was saved. No follow-up.'
+    - end: applied
 
-  # Reached from a picker's `on_empty:` — the list came back empty (e.g. before the catalog is
-  # filled). `aborted`: nothing was done. The AI Agent says it, in the language the customer writes in.
+  # Reached from a picker's `on_empty:` — no live appeal (check_live normally catches this
+  # first). `aborted`: nothing was done.
   nothing_to_pick:
-    - end: { status: aborted, instructions: 'There is nothing to choose from for this right now — the list came back empty. Say so in one short line, in the customer''s language, and offer another way to help. Do NOT invent options.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("donate.none_live")}'
+        buttons:
+          - { title: '{$t("donate.btn_mine")}', on_select: { invoke: my-donations } }
+          - { title: '{$t("donate.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No campaign to pick from right now; took no amount.'
+    - end: aborted

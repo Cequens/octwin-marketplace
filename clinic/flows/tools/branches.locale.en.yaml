@@ -6,3 +6,5 @@ strings:
   cta:    'Branches'
   phone:  '☎️ {phone}'
   empty:  'We have no branches available right now.'
+  button.doctors: '🔎 Find a doctor'
+  button.home:    '🏠 Main menu'

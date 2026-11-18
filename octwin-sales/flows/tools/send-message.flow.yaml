@@ -76,7 +76,6 @@ steps:
         invalid:
           - assign: { state.email: null }
           - goto: intake
-        failed: [{ end: failed }]
 
   # On the CONTACT too (craft-outreach rule 2): the reply is sent to it later.
   keep_email:

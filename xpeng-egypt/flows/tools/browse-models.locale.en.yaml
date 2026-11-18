@@ -5,3 +5,4 @@ strings:
   km:    'km'
   from:  'from'
   egp:   'EGP'
+  none_body: "Sorry, we can't show the lineup right now. Leave your details and our sales team will contact you, or visit your nearest showroom."

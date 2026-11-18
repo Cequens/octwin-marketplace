@@ -161,6 +161,13 @@ steps:
     - end: applied
 
   # Reached from a picker's `on_empty:` — the list came back empty (e.g. before the catalog is
-  # filled). `aborted`: nothing was done. The AI Agent says it, in the language the customer writes in.
+  # filled). `aborted`: nothing was done. Say so, and offer the menu.
   nothing_to_pick:
-    - end: { status: aborted, instructions: 'There is nothing to choose from for this right now — the list came back empty. Say so in one short line, in the customer''s language, and offer another way to help. Do NOT invent options.' }
+    - render:
+        render_intent: detail_card
+        header: '{$t("quote.header")}'
+        body: '{$t("quote.nothing_body")}'
+        buttons:
+          - { title: '{$t("quote.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No plan was available to quote on (the list came back empty); nothing was quoted.'
+    - end: aborted

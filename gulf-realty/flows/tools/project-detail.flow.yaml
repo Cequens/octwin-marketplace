@@ -26,7 +26,6 @@ steps:
       outputs:
         ok:        [{ goto: load_units }]
         not_found: [{ goto: missing }]
-        failed:    [{ end: failed }]
 
   load_units:
     - do: record_list
@@ -71,6 +70,12 @@ steps:
       memory_note: 'Showed development {$dev.fields.name} with {$length($coalesce($units.rows, []))} unit type(s).'
     - end: applied
 
+  # A stale or unknown id: show the live list straight away so the buyer picks again —
+  # an auto-fire (docs/13a auto_collection), not a card that only says "tap here".
   missing:
-    - answer:
-        instructions: 'That project id does not resolve. Apologise in one line and call browse-projects so the buyer can pick from the live list.'
+    - render:
+        render_intent: auto_collection
+        items: '$compact(["browse-projects"])'
+        single: { on_select: { invoke: browse-projects } }
+      memory_note: 'The requested development id did not resolve; opened the live project list.'
+    - end: applied

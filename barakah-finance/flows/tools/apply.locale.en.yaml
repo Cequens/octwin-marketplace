@@ -68,3 +68,6 @@ strings:
   btn_products:     '📋 Products'
   btn_home:         '🏠 Main menu'
   aborted:          'The submission is cancelled. We are here whenever you need us 🏡'
+  btn_resend:       '🔁 Send it again'
+  save_failed_body: 'Sorry, we couldn''t save your application because of a fault on our side, so it was not submitted. Send it again in a moment — your details are kept.'
+  nothing_body:     'No finance products are open for applications right now. Please check back later.'

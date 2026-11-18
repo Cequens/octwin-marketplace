@@ -21,3 +21,9 @@ strings:
 
   pay.cash:         'Pago contra entrega'
   pay.transfer:     'Transferencia bancaria'
+
+  # Edge steps — a short line + taps that move the shopper on (no model speaks here).
+  none:             'Aún no tienes pedidos ✨ Explora nuestra colección, o déjanos ayudarte a elegir tu aroma.'
+  unavailable:      '😔 No podemos mostrar tus pedidos ahora mismo. Inténtalo de nuevo en un rato.'
+  btn_quiz:         '🔎 Tu aroma ideal'
+  btn_retry:        '🔄 Reintentar'

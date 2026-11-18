@@ -81,7 +81,13 @@ steps:
   render_cart:
     - if: '$cart.empty'
       then:
-        - render: { render_intent: text_card, body: '{$t("cart.empty")}' }
+        - render:
+            render_intent: detail_card
+            body: '{$t("cart.empty")}'
+            buttons:
+              - { title: '{$t("cart.btn_browse")}', on_select: { invoke: 'shop' } }
+              - { title: '{$t("cart.btn_home")}',   on_select: { invoke: 'home' } }
+          memory_note: 'The cart is empty — offered the catalog.'
         - end: applied
     - render:
         render_intent: detail_card
@@ -117,7 +123,13 @@ steps:
   render_confirm_gate:
     - if: '$cart.empty'
       then:
-        - render: { render_intent: text_card, body: '{$t("cart.empty_checkout")}' }
+        - render:
+            render_intent: detail_card
+            body: '{$t("cart.empty_checkout")}'
+            buttons:
+              - { title: '{$t("cart.btn_browse")}', on_select: { invoke: 'shop' } }
+              - { title: '{$t("cart.btn_home")}',   on_select: { invoke: 'home' } }
+          memory_note: 'Checkout skipped — the cart is empty; offered the catalog.'
         - end: applied
     - render:
         render_intent: detail_card

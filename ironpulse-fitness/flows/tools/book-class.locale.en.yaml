@@ -52,3 +52,6 @@ strings:
   aborted:        'The booking is cancelled. We are here whenever you need us 💪'
   trial_note:     'Trial class: {class} — {slot}.'
   no_slots:   'Sorry, this trainer has no classes available right now. Would you like to try another trainer, or shall I look again later?'
+
+  nothing_body:   '🏋️ There is no class open for booking right now. Go back to the main menu, or check your classes.'
+  btn_home:       '🏠 Main menu'

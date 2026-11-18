@@ -2,7 +2,7 @@
 # INTERACTIVELY. Reads natively from xrm via `record_list` (scoped to the
 # current contact, INCLUDING terminal stages — an approved/rejected applicant
 # asking "what happened?" must still see the outcome):
-#   • 0 records → `answer:` (the agent warmly offers become-captain)
+#   • 0 records → a card saying nothing is on file, with a tap into become-captain
 #   • 1 record  → a detail card directly (the unique `mobile` keeps it to one)
 #   • tapped    → the tapped record's detail (rows re-invoke $self with record_id)
 #   • ≥2        → a `list_picker` fallback
@@ -49,9 +49,16 @@ steps:
     - goto: list
 
   no_application:
-    # No application: brief-only answer — the agent composes the offer.
-    - answer:
-        instructions: 'The user has no captain application on file. Tell them nothing is registered yet, warmly and in their language, and offer to start one (they can just say they want to become a captain — the become-captain tool takes it from there).'
+    # No application: zero is a surface — say so, and offer to start one (a tap, in both modes).
+    - render:
+        render_intent: detail_card
+        body: '{$t("application-status.none_body")}'
+        buttons:
+          - { title: '{$t("application-status.btn_apply")}', on_select: { invoke: become-captain } }
+          - { title: '{$t("application-status.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The user has no captain application on file — offered to start one (become-captain).'
+      data: { count: 0 }
+    - end: applied
 
   # One application's detail card. Stage + explainer are label-mapped, not prose.
   detail:

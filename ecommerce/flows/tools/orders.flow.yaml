@@ -36,9 +36,19 @@ steps:
       args: { contact_id: '$contact.id' }
       bind: ol
       outputs:
-        empty:  [ { render: { render_intent: text_card, body: '{$t("orders.none")}' } }, { end: applied } ]
+        empty:  [ { goto: no_orders } ]
         ok:     [ { goto: render_orders } ]
         failed: [ { render: { render_intent: text_card, body: '{$t("orders.err_list")}' } }, { end: failed } ]
+
+  no_orders:
+    - render:
+        render_intent: detail_card
+        body: '{$t("orders.none")}'
+        buttons:
+          - { title: '{$t("orders.btn_browse")}', on_select: { invoke: shop } }
+          - { title: '{$t("orders.btn_home")}',   on_select: { invoke: home } }
+      memory_note: 'The shopper has no orders yet — offered the catalog.'
+    - end: applied
 
   render_orders:
     - render:

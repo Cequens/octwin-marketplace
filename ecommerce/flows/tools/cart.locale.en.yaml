@@ -6,6 +6,8 @@ strings:
   total:          'Total: {total}'
   empty:          'Your cart is empty. Browse products to add something!'
   empty_checkout: 'Your cart is empty — nothing to check out yet.'
+  btn_browse:     '🔎 Browse products'
+  btn_home:       '🏠 Main menu'
   btn_checkout:   'Checkout'
   btn_shop:       'Keep shopping'
   btn_confirm:    'Confirm order'

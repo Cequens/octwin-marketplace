@@ -4,3 +4,10 @@ strings:
   intro:      '🛏️ Our available rooms — swipe to browse:'
   from:       '💰 From {price} per night (bed and breakfast)'
   btn_book:   '📅 Book'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'No room is listed right now. We will add them soon 🌊'
+  unavailable_body: 'Sorry, we cannot show the rooms just now. Please try again shortly.'
+  btn_mine:         '🧾 My bookings'
+  btn_retry:        '🔄 Try again'
+  btn_home:         '🏠 Home'

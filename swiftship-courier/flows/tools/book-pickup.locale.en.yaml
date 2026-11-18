@@ -65,3 +65,7 @@ strings:
   done_next:      '🚚 The driver will call you before arriving.'
   btn_home:       '🏠 Main menu'
   aborted:        'The request is cancelled. We are here whenever you need us 📦'
+
+  # The pickup did not save — no "try again" (it would restart the form).
+  failed_header:  '⚠️ Pickup not booked'
+  failed_body:    'Sorry, we could not save the pickup request, and no courier is on the way. Please try again in a few minutes.'

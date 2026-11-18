@@ -8,6 +8,10 @@
 # values, byte-identical in `locale.ar.yaml`; only the text is translated.
 pack_id: ecommerce
 strings:
+  # The pack's ONE failure card (manifest `flow_defaults.outputs.failed`).
+  failure_body: 'Sorry, something went wrong on our side and we couldn''t finish. You can start again or go back to the main menu.'
+  failure_start_again: '🔁 Start again'
+  failure_home: '🏠 Main menu'
   order_status.pending:    'Received'
   order_status.processing: 'Being prepared'
   order_status.shipped:    'Shipped'

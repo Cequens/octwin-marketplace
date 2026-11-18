@@ -2,6 +2,8 @@ flow_id: orders
 
 strings:
   none:            'You have no orders yet — browse the shop and place your first one!'
+  btn_browse:      '🔎 Browse products'
+  btn_home:        '🏠 Main menu'
   err_list:        'Could not load your orders right now.'
   header:          '📦 Your orders'
   intro:           'You have {count} order(s). Pick one to see its details.'

@@ -47,4 +47,11 @@ strings:
   success:          "✅ Your viewing with {advisor} is confirmed — {slot}.\nBooking number: {ref}\n⏰ You will get a reminder before the appointment."
   slot_taken:       '⚠️ Sorry, that time was booked moments ago. Pick another one and we will finish the booking.'
   aborted:          'The booking is cancelled. We are here whenever you need us 🌟'
-  no_slots:   'Sorry, this advisor has no viewing times available right now. Would you like to try another advisor, or shall I look again later?'
+  no_slots:   'Sorry, this advisor has no viewing times available right now. Choose another advisor, or browse the other projects.'
+
+  # Edge steps — a short line and a way onward.
+  nothing_body:      'There is nothing available to book a viewing with right now. You can browse the projects or check your requests.'
+  btn_other_advisor: '👤 Another advisor'
+  btn_browse:        '🏙️ Projects'
+  btn_mine:          '📁 My requests'
+  btn_home:          '🏠 Menu'

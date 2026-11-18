@@ -54,9 +54,23 @@ steps:
     - end: applied
 
   none:
-    - answer:
-        instructions: 'This guest has no booking yet. Say so warmly in one line and offer the rooms.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("my-bookings.header")}'
+        body: '{$t("my-bookings.none_body")}'
+        buttons:
+          - { title: '{$t("my-bookings.btn_rooms")}', on_select: { invoke: rooms } }
+          - { title: '{$t("my-bookings.btn_book")}',  on_select: { invoke: book-stay } }
+      memory_note: 'This guest has no booking yet; offered the rooms.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The booking lookup failed. Apologise in one line and offer to try again shortly. Do NOT state a status or a balance from memory.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("my-bookings.header")}'
+        body: '{$t("my-bookings.unavailable_body")}'
+        buttons:
+          - { title: '{$t("my-bookings.btn_retry")}', on_select: { invoke: my-bookings } }
+          - { title: '{$t("my-bookings.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The booking lookup failed; no status or balance was stated.'
+    - end: applied

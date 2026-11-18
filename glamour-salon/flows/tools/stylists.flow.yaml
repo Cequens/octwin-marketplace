@@ -62,10 +62,23 @@ steps:
       memory_note: 'Showed {$length($page.rows)} stylist(s).'
     - end: applied
 
+  # Reached only when the whole team list is empty (an unmatched specialty falls back to load_all).
   none:
-    - answer:
-        instructions: 'No specialist matched. Say so in one line and offer the whole team.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("stylists.none_body")}'
+        buttons:
+          - { title: '{$t("stylists.btn_services")}', on_select: { invoke: services } }
+          - { title: '{$t("stylists.btn_home")}',     on_select: { invoke: home } }
+      memory_note: 'No specialist is listed yet — offered the service menu and the main menu.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The team list could not be read. Apologise in one line and offer to try again shortly.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("stylists.unavailable_body")}'
+        buttons:
+          - { title: '{$t("stylists.btn_retry")}', on_select: { invoke: stylists } }
+          - { title: '{$t("stylists.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The team list could not be read — offered a retry and the main menu.'
+    - end: applied

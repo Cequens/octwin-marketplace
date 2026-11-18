@@ -48,3 +48,10 @@ strings:
   created_footer:      'Any update on the application will reach you here.'
   btn_tour:            '🏫 Book a visit'
   btn_progs:           '📚 Programmes'
+
+  # Edge steps — a short line and a way onward, never a dead end.
+  invalid_body:   '⚠️ One detail in the application was not accepted. Tap «Continue» and we will go over the missing details together.'
+  failed_body:    'Sorry, we could not save the application just now because of a problem on our side. Book a school visit and the admissions team will complete it with you there 🙏'
+  nothing_body:   'There are no places open in our programmes right now. Book a visit to talk to the admissions team, or browse all programmes.'
+  btn_retry_form: '📝 Continue'
+  btn_home:       '🏠 Menu'

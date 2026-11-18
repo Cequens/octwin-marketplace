@@ -19,3 +19,7 @@ strings:
   lead.offer_made:      'پیشکش دی گئی'
   lead.reserved:        'محفوظ کر لیا 🎉'
   lead.lost:            'بند'
+
+  # No viewings or enquiries yet.
+  none_body:        'آپ کی ابھی کوئی ملاقات یا درخواست نہیں ہے۔ منصوبے دیکھ کر یا اپنی قسط کا اندازہ لگا کر شروع کریں۔'
+  btn_mortgage:     '🧮 قسط نکالیں'

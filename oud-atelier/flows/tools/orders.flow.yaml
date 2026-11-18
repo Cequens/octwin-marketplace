@@ -70,9 +70,22 @@ steps:
     - end: applied
 
   none:
-    - answer:
-        instructions: 'This shopper has no orders yet (or that reference does not resolve). Say so warmly in one line and offer to browse the collection. Never invent an order or a status.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("orders.header")}'
+        body: '{$t("orders.none")}'
+        buttons:
+          - { title: '{$t("orders.btn_shop")}', on_select: { invoke: shop } }
+          - { title: '{$t("orders.btn_quiz")}', on_select: { invoke: fragrance-finder } }
+      memory_note: 'No order found for this shopper — offered the collection.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'Order lookup is unavailable for a moment. Apologise in one line and offer to try again shortly.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("orders.unavailable")}'
+        buttons:
+          - { title: '{$t("orders.btn_retry")}', on_select: { invoke: orders } }
+          - { title: '{$t("orders.btn_shop")}',  on_select: { invoke: shop } }
+      memory_note: 'The order lookup failed — no order or status was stated.'
+    - end: applied

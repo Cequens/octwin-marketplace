@@ -48,6 +48,13 @@ steps:
       memory_note: 'Showed package {$pkg.fields.name} ({$pkg.fields.code}).'
     - end: applied
 
+  # An id that does not resolve: show the live packages straight away. A one-item
+  # `auto_collection` whose `single` is an `on_select` FIRES it instead of rendering
+  # (docs/13a §auto_collection) — the list IS the reply.
   missing:
-    - answer:
-        instructions: 'That package id does not resolve. Apologise in one line and call packages so the pilgrim can pick from the live list.'
+    - render:
+        render_intent: auto_collection
+        items: [packages]
+        single: { on_select: { invoke: packages } }
+      memory_note: 'Package {$input.package_id} was not found — showed the live packages instead.'
+    - end: applied

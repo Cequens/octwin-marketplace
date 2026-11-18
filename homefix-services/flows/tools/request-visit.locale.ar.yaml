@@ -81,3 +81,9 @@ strings:
   btn_mine:     '📋 طلباتي'
   btn_services: '🔧 الخدمات'
   aborted:      'تم إلغاء الطلب. تحت أمرك في أي وقت 🛠️'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  failed_header: '⚠️ الطلب ما اتسجلش'
+  failed_body:   'معلش، ما قدرناش نسجّل طلبك، ومفيش فني اتبعت. جرّب تاني بعد دقايق.'
+  nothing_body:  'مفيش خدمات متاحة للحجز دلوقتي. جرّب كمان شوية.'
+  btn_home:      '🏠 الرئيسية'

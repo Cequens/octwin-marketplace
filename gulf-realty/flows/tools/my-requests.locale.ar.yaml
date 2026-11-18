@@ -19,3 +19,7 @@ strings:
   lead.offer_made:      'عرض مقدَّم'
   lead.reserved:        'محجوز 🎉'
   lead.lost:            'مغلق'
+
+  # No viewings or enquiries yet.
+  none_body:        'لا توجد لديك معاينات أو طلبات بعد. ابدأ باستعراض المشاريع أو احسب قسطك التقديري.'
+  btn_mortgage:     '🧮 احسب القسط'

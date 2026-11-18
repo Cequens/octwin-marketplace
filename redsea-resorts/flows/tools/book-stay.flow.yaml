@@ -206,7 +206,6 @@ steps:
         ok:           [{ goto: write_stay }]
         full:         [{ goto: sold_out }]
         invalid_slot: [{ goto: sold_out }]
-        failed:       [{ end: failed }]
         invalid: []
 
   write_stay:
@@ -267,10 +266,18 @@ steps:
       memory_note: 'The last room of that type went before the guest confirmed — offered another date.'
     - end: aborted
 
+  # State the room's own limit, and offer the rooms list to pick a larger one. Nothing is booked.
   too_many_adults:
-    - answer:
-        data: { max_adults: '$max_adults', room: '$room_label' }
-        instructions: 'That room does not take this many adults. State its limit in one line and offer a larger room type or a second room. Do NOT book it.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("book-stay.too_many_header")}'
+        body: '{$t("book-stay.too_many_body", { room: $coalesce($room_label, ""), max: $max_adults })}'
+        buttons:
+          - { title: '{$t("book-stay.btn_bigger")}', on_select: { invoke: rooms } }
+          - { title: '{$t("book-stay.btn_home")}',   on_select: { invoke: home } }
+      data: { max_adults: '$max_adults', room: '$room_label' }
+      memory_note: 'Did NOT book: {$room_label} takes at most {$max_adults} adult(s) and the party has {$state.adults_n}. Offered a larger room type.'
+    - end: applied
 
   aborted:
     - end: { status: aborted, body: '{$t("book-stay.aborted")}' }
@@ -282,6 +289,12 @@ steps:
     - end: { status: aborted, body: '{$t("book-stay.no_slots")}' }
 
   # Reached from a picker's `on_empty:` — the list came back empty (e.g. before the catalog is
-  # filled). `aborted`: nothing was done. The AI Agent says it, in the language the customer writes in.
+  # filled). `aborted`: nothing was done. Say so, and offer the guest's own bookings.
   nothing_to_pick:
-    - end: { status: aborted, instructions: 'There is nothing to choose from for this right now — the list came back empty. Say so in one short line, in the customer''s language, and offer another way to help. Do NOT invent options.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("book-stay.nothing_body")}'
+        buttons:
+          - { title: '{$t("book-stay.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No room type was available to choose (the list came back empty); nothing was booked.'
+    - end: aborted

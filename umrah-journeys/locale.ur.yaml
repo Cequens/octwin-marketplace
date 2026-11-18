@@ -20,6 +20,10 @@
 
 pack_id: umrah-journeys
 strings:
+  # The pack's ONE failure card (manifest `flow_defaults.outputs.failed`).
+  failure_body: 'معذرت، ہماری طرف کچھ خرابی ہو گئی اور ہم مکمل نہیں کر سکے۔ آپ دوبارہ شروع کر سکتے ہیں یا مین مینو پر واپس جا سکتے ہیں۔'
+  failure_start_again: '🔁 دوبارہ شروع کریں'
+  failure_home: '🏠 مین مینو'
   field_picker_footer: 'فہرست میں سے منتخب کریں 👆'
 
   # Case types (category `cases`) — one per worklist.yaml work.case.types id

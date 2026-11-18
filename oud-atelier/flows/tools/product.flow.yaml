@@ -46,6 +46,13 @@ steps:
       memory_note: 'Showed product {$item.fields.name} ({$input.product_id}).'
     - end: applied
 
+  # An id that does not resolve: show the live catalog straight away. A one-item
+  # `auto_collection` whose `single` is an `on_select` FIRES it instead of rendering
+  # (docs/13a §auto_collection) — the catalog IS the reply.
   missing:
-    - answer:
-        instructions: 'That product id does not resolve. Apologise in one line and call shop so the shopper can pick from the live catalog. Never invent a product.'
+    - render:
+        render_intent: auto_collection
+        items: [shop]
+        single: { on_select: { invoke: shop } }
+      memory_note: 'Product {$input.product_id} was not found — showed the live catalog instead.'
+    - end: applied

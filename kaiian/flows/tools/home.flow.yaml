@@ -37,8 +37,16 @@ entry:
 
 steps:
   render_menu:
+    # The home must open even when a list fails to load (found by the platform's forced-failure walk,
+    # 2026-11-18): a bare `bind:` let a failed list crash the menu itself, and with it every way in.
     - do: case_list
       bind: cases
+      outputs:
+        ok:     [{ goto: build_menu }]
+        empty:  [{ goto: build_menu }]
+        failed: [{ assign: { cases: [] } }, { goto: build_menu }]
+
+  build_menu:
     - assign:
         # Open = everything except the two terminal states (equality-filter math;
         # the expr grammar has no "NOT IN").

@@ -6,3 +6,8 @@ strings:
   body:            'These are the services available within this category. Choose one to view its details, the documents required, and to begin it.'
   choose:          'Choose a service'
   tap_for_details: 'Tap to view the details and documents'
+  # An empty category — offer the other categories and the portal.
+  none_body:       'No services are listed in this category yet. You may choose another category, or open the Digital Egypt portal.'
+  btn_services:    '📂 Another category'
+  btn_portal:      '🌐 Official portal'
+  btn_home:        '🗂️ Main menu'

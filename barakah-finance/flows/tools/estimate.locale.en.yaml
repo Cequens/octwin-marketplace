@@ -47,3 +47,9 @@ strings:
   footer:          'The finance committee sets the final amount.'
   btn_apply:       '📝 Apply'
   btn_products:    '📋 Other products'
+
+  btn_recalc:      '🔁 Recalculate'
+  btn_home:        '🏠 Main menu'
+  below_min_body:  'The minimum down payment for {product} is {pct}%. Recalculate with a higher down payment, or pick another product.'
+  over_max_body:   'The longest term for {product} is {years} years. Recalculate with a shorter term, or pick another product.'
+  nothing_body:    'No finance products are published right now to work out an instalment. Please check back later.'

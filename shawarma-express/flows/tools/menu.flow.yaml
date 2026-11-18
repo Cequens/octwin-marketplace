@@ -87,10 +87,24 @@ steps:
       data: { total: '$page.total' }
     - end: applied
 
+  # No dish is available right now. The printed menu and the branches still answer
+  # "what do you have / where are you" — offer those instead of a dead end.
   none:
-    - answer:
-        instructions: 'The menu is empty right now. Say so in one line and offer to take the customer''s number so the branch can call when the kitchen reopens.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("menu.none")}'
+        buttons:
+          - { title: '{$t("menu.btn_menu_file")}', on_select: { invoke: menu-file } }
+          - { title: '{$t("menu.btn_branches")}',  on_select: { invoke: branches } }
+      memory_note: 'No dish is available on the live menu right now — offered the printed menu and the branches.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The menu could not be read. Apologise in one line and offer to try again shortly. NEVER quote a dish or a price from memory.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("menu.unavailable")}'
+        buttons:
+          - { title: '{$t("menu.btn_retry")}',     on_select: { invoke: menu } }
+          - { title: '{$t("menu.btn_menu_file")}', on_select: { invoke: menu-file } }
+      memory_note: 'The menu could not be read — no dish or price was quoted.'
+    - end: applied

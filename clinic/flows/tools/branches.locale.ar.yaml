@@ -6,3 +6,5 @@ strings:
   cta:    'الفروع'
   phone:  '☎️ {phone}'
   empty:  'معندناش فروع متاحة دلوقتي.'
+  button.doctors: '🔎 دوّر على دكتور'
+  button.home:    '🏠 القائمة الرئيسية'

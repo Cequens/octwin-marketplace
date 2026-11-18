@@ -45,3 +45,7 @@ strings:
   btn_packages:      '🕋 شاهد الباقات'
   caption_photo:     'الصورة الشخصية — {name}'
   uploaded_photo:    '🖼️ واستلمنا كذلك الصورة الشخصية.'
+
+  # Edge steps — a short line + taps that move the pilgrim on (no model speaks here).
+  attach_failed:     '⚠️ استلمنا صورة الجواز، لكن ما قدرنا نضيفها لملفك بسبب خلل عندنا. فريق التأشيرات بيتابعها معك.'
+  unavailable:       '😔 نظام الملفات غير متاح حالياً. حاول مرة ثانية بعد قليل.'

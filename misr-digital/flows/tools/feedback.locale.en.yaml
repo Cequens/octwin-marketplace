@@ -14,3 +14,6 @@ strings:
   # Every terminal offers a way onward — no conversation should end on a full stop.
   btn_related:     '🔎 Another service'
   btn_home:        '🗂️ Main menu'
+  # No service on the tap — thank the citizen and point to the services.
+  no_context:      'Thank you 🙏 We could not identify the service concerned. You may browse the service categories to find it.'
+  btn_services:    '📂 Service categories'

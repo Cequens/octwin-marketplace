@@ -84,3 +84,10 @@ strings:
   aborted:       'The booking is cancelled. We are here whenever you need us 🌙'
   btn_packages:  '🕋 See the packages'
   btn_home:      '🏠 Main menu'
+
+  # Edge steps — a short line + taps that move the pilgrim on (no model speaks here).
+  reserve_failed:  '😔 We could not hold the booking because of a problem on our side, and no booking was made. Message our team and we will finish it with you.'
+  nothing_to_pick: 'No packages are open for booking right now 🌙 Message our team and we will tell you as soon as one that suits you opens.'
+  btn_team:        '💬 Message our team'
+  team_question:   'My booking could not be saved — please help.'
+  empty_question:  'I would like to book a package — please contact me.'

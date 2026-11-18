@@ -31,6 +31,11 @@ steps:
   # product before the ranking can see one, and a search the query alone answers comes back
   # empty. Retry once without it. A category that does exist still filters on the first try.
   search_any:
+    # Nothing asked for and nothing found: the catalog itself is empty — "broaden the search"
+    # would be untrue, so say so plainly.
+    - if: '$input.query == null && $input.category == null'
+      then:
+        - goto: catalog_empty
     - if: '$input.category == null'
       then:
         - goto: none
@@ -61,8 +66,25 @@ steps:
       memory_note: 'Showed {$length($results)} products for the search.'
     - end: applied
 
+  # The copy asks "want me to broaden the search?" — the two taps ARE the answers.
   none:
-    - render: { render_intent: text_card, body: '{$t("shop.empty")}' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("shop.empty")}'
+        buttons:
+          - { title: '{$t("shop.btn_broaden")}', on_select: { invoke: shop } }
+          - { title: '{$t("shop.btn_no_home")}', on_select: { invoke: home } }
+      memory_note: 'No product matched "{$coalesce($input.query, $input.category)}" — offered to show the whole catalog.'
+    - end: applied
+
+  catalog_empty:
+    - render:
+        render_intent: detail_card
+        body: '{$t("shop.catalog_empty")}'
+        buttons:
+          - { title: '{$t("shop.btn_orders")}', on_select: { invoke: orders, with: { action: list } } }
+          - { title: '{$t("shop.btn_home")}',   on_select: { invoke: home } }
+      memory_note: 'The catalog has no products to show yet.'
     - end: applied
 
   unavailable:

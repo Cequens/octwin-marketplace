@@ -377,33 +377,78 @@ steps:
   order_aborted:
     - end: { status: aborted, body: '{$t("otc.order_aborted")}' }
 
+  # The AI Agent can name the one field to fix; without it, the card says a detail was wrong and
+  # offers checkout again — the basket is untouched, so only the delivery details are re-asked.
   order_invalid:
     - answer:
         data: { reason: '$order.reason' }
         instructions: 'The order was rejected for the reason in `data.reason`. Fix that one field and call otc with action=checkout again.'
+        without_ai:
+          render_intent: detail_card
+          body: '{$t("otc.order_invalid_body")}'
+          buttons:
+            - { title: '{$t("otc.btn_checkout")}', on_select: { invoke: otc, with: { action: checkout } } }
+            - { title: '{$t("otc.btn_basket")}',   on_select: { invoke: otc, with: { action: view } } }
 
+  # A failed save after a form: no "try again" that restarts it. The basket is kept, so the
+  # customer can return to it when they choose.
   order_failed:
-    - answer:
-        instructions: 'The order could not be saved. Say so plainly in one line and offer to try again. Do NOT claim an order was placed, and do NOT invent a branch name, number or phone.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("otc.order_failed_body")}'
+        buttons:
+          - { title: '{$t("otc.btn_basket")}', on_select: { invoke: otc, with: { action: view } } }
+          - { title: '{$t("otc.btn_home")}',   on_select: { invoke: home } }
+      memory_note: 'The OTC order could NOT be saved — no order was placed. The basket is unchanged.'
+    - end: applied
 
+  # Nothing about the medicine itself — only where it is sold from.
   needs_prescription:
-    - answer:
-        data: { item: '$item.fields.name' }
-        instructions: 'That item is prescription-only. Say so in one line WITHOUT commenting on the medicine itself, and offer to take a photo of the prescription (the prescription tool). Do NOT suggest an alternative medicine — that is a pharmacist''s call.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("otc.needs_rx_body", { item: $item.fields.name })}'
+        buttons:
+          - { title: '{$t("otc.btn_rx")}',     on_select: { invoke: prescription } }
+          - { title: '{$t("otc.btn_browse")}', on_select: { invoke: otc } }
+      data: { item: '$item.fields.name' }
+      memory_note: '{$item.fields.name} is prescription-only — offered the prescription route. No alternative was suggested.'
+    - end: applied
 
+  # No substitute is suggested — that is a pharmacist's call.
   out_of_stock:
-    - answer:
-        data: { item: '$item.fields.name' }
-        instructions: 'That item is out of stock at the moment. Say so in one line and offer to check another branch. Do NOT suggest a substitute medicine.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("otc.out_of_stock_body", { item: $item.fields.name })}'
+        buttons:
+          - { title: '{$t("otc.btn_browse")}', on_select: { invoke: otc } }
+          - { title: '{$t("otc.btn_basket")}', on_select: { invoke: otc, with: { action: view } } }
+      data: { item: '$item.fields.name' }
+      memory_note: '{$item.fields.name} is out of stock. No substitute was suggested.'
+    - end: applied
 
+  # An item code comes from a card, never typed — an unknown one is a stale card. Show the
+  # real shelf straight away instead of asking the customer to tap for it.
   unknown_item:
-    - answer:
-        instructions: 'That item code is not on the shelf list. Call otc so the patient can tap a real product. Do NOT guess what they meant.'
+    - goto: load_all
 
   none:
-    - answer:
-        instructions: 'Nothing matched on the shelf. Say so in one line and offer the full list or the prescription route.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("otc.none_body")}'
+        buttons:
+          - { title: '{$t("otc.btn_rx")}',   on_select: { invoke: prescription } }
+          - { title: '{$t("otc.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'The OTC shelf is empty — nothing is listed without a prescription right now.'
+    - end: applied
 
+  # Reached from a shelf or basket READ (and from adding a line) — never from the checkout save,
+  # so opening the shelf again restarts no form. No price or availability is stated.
   unavailable:
-    - answer:
-        instructions: 'The shelf list could not be read. Apologise in one line and offer to try again in a moment. Do NOT invent a branch name, number or phone — this pack holds none. NEVER quote a price or availability from memory.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("otc.unavailable_body")}'
+        buttons:
+          - { title: '{$t("otc.btn_browse")}', on_select: { invoke: otc } }
+          - { title: '{$t("otc.btn_home")}',   on_select: { invoke: home } }
+      memory_note: 'The shelf or basket could not be read — nothing was quoted.'
+    - end: applied

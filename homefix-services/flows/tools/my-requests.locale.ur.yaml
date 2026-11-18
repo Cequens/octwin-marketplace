@@ -5,3 +5,9 @@ strings:
   btn_new:       '🛠️ نئی درخواست'
   btn_services:  '🔧 خدمات'
   btn_rate:      '⭐ وزٹ کی درجہ بندی'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'آپ کی ابھی کوئی درخواست نہیں 🛠️ کاریگر منگوائیں، ہم آپ کے علاقے کی ٹیم بھیجیں گے۔'
+  unavailable_body: 'معذرت، ابھی آپ کی درخواستیں نہیں دکھا سکتے۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔'
+  btn_retry:        '🔄 دوبارہ کوشش'
+  btn_home:         '🏠 ہوم'

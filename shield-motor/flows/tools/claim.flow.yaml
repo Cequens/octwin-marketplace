@@ -66,9 +66,17 @@ steps:
       memory_note: 'Reported {$length($cases)} claim(s), stating only the recorded decision.'
     - end: applied
 
+  # Zero is a surface: say there is no claim, and offer the two next moves.
   no_cases:
-    - answer:
-        instructions: 'This customer has no claim on file. Say so in one line and offer to file one if they need to.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("claim.status_header")}'
+        body: '{$t("claim.none_body")}'
+        buttons:
+          - { title: '{$t("claim.btn_new")}',  on_select: { invoke: claim } }
+          - { title: '{$t("claim.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'This customer has no claim on file; offered to report an accident.'
+    - end: applied
 
   # READ THE DAMAGE PHOTO FIRST, so the plate is not asked for.
   #
@@ -260,15 +268,39 @@ steps:
       memory_note: 'FNOL #{$fnol.record_number} recorded but the claim case did NOT open — the desk must pick it up manually.'
     - end: applied
 
+  # The AI Agent repairs the one rejected field and calls claim again. With no AI reading the turn,
+  # the customer re-opens the form with the incident type already chosen.
   save_invalid:
     - answer:
         data: { reason: '$fnol.reason' }
         instructions: 'The notification was rejected for the reason in `data.reason`. Fix that one field and call claim again.'
+        without_ai:
+          render_intent: detail_card
+          header: '{$t("claim.invalid_header")}'
+          body: '{$t("claim.invalid_body")}'
+          buttons:
+            - { title: '{$t("claim.btn_fix")}',  on_select: { invoke: claim, with: { incident_type: '$state.incident_type' } } }
+            - { title: '{$t("claim.btn_home")}', on_select: { invoke: home } }
 
+  # Not "try again": that would restart the whole form. The claims line is the way forward.
   save_failed:
-    - answer:
-        instructions: 'The claim could not be filed. Say so plainly in one line and give the 24-hour claims line so the customer is not stranded. Do NOT claim it was filed.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("claim.failed_header")}'
+        body: '{$t("claim.failed_body")}'
+        buttons:
+          - { title: '{$t("claim.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'The claim could NOT be filed (save failed); told the customer to call the 24-hour claims line. Nothing was recorded.'
+    - end: applied
 
+  # Only the status lookup lands here, so a retry asks nothing again.
   unavailable:
-    - answer:
-        instructions: 'The claims system is unavailable for a moment. Apologise in one line, give the 24-hour claims line, and do NOT comment on coverage.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("claim.unavailable_header")}'
+        body: '{$t("claim.unavailable_body")}'
+        buttons:
+          - { title: '{$t("claim.btn_retry")}', on_select: { invoke: claim, with: { mode: status } } }
+          - { title: '{$t("claim.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The claims system was unavailable; no claim status was shown.'
+    - end: applied

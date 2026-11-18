@@ -5,3 +5,11 @@ strings:
   from:        '💰 للفرد {price}'
   btn_detail:  '📋 التفاصيل'
   btn_book:    '📝 احجز'
+
+  # Edge steps — a short line + taps that move the pilgrim on (no model speaks here).
+  none:          'لا توجد باقات منشورة حالياً 🌙 راسل فريقنا بما تحتاجه، ونتواصل معك بالباقة المناسبة.'
+  unavailable:   '😔 تعذّر عرض الباقات حالياً. حاول مرة ثانية بعد قليل.'
+  team_question: 'أبحث عن باقة عمرة — أرجو التواصل معي.'
+  btn_team:      '💬 راسل فريقنا'
+  btn_retry:     '🔄 حاول مرة ثانية'
+  btn_home:      '🏠 القائمة الرئيسية'

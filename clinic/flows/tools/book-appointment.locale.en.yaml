@@ -67,3 +67,5 @@ strings:
   no_slots:   'Sorry, this doctor has no times available right now.'
   button.other_doctor: '🔁 Another doctor'
   no_doctors: 'Sorry, there are no doctors to book with yet. Please try again later.'
+  button.branches: '📍 Our branches'
+  button.home:     '🏠 Main menu'

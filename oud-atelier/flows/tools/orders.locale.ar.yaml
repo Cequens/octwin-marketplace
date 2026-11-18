@@ -21,3 +21,9 @@ strings:
 
   pay.cash:         'الدفع عند الاستلام'
   pay.transfer:     'تحويل بنكي'
+
+  # Edge steps — a short line + taps that move the shopper on (no model speaks here).
+  none:             'لا توجد طلبات باسمك حتى الآن ✨ تصفّح مجموعتنا، أو خلّينا نساعدك تختار عطرك.'
+  unavailable:      '😔 تعذّر عرض طلباتك حالياً. حاول بعد قليل.'
+  btn_quiz:         '🔎 اعرف عطرك'
+  btn_retry:        '🔄 حاول مرة ثانية'

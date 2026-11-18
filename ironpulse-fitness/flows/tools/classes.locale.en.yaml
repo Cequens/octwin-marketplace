@@ -7,3 +7,9 @@ strings:
   int.intermediate:  '🟡 Intermediate'
   int.advanced:      '🔴 Advanced'
   btn_book:          '📅 Book'
+
+  none_body:         '🏋️ Our class schedule is not published yet. Have a look at the memberships, or go back to the main menu.'
+  unavailable_body:  '😔 We could not load the class schedule just now. Please try again in a moment.'
+  btn_membership:    '🎫 Memberships'
+  btn_retry:         '🔄 Try again'
+  btn_home:          '🏠 Main menu'

@@ -19,3 +19,8 @@ strings:
   list.body:   'You have {count} tickets on file — pick one to see its details:'
   list.footer: 'Pick from the list 👆'
   list.cta:    'Choose a ticket'
+
+  # No ticket on file
+  none_body:  '🎫 You have no support request on file yet. If something went wrong, open a new one and our team will follow up.'
+  btn_report: '📝 Report an issue'
+  btn_home:   '🏠 Main menu'

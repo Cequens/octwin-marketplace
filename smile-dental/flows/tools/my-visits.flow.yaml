@@ -85,8 +85,15 @@ steps:
     - end: applied
 
   none:
-    - answer:
-        instructions: 'This patient has no appointment yet. Say so warmly in one line and offer to show the treatments or book a visit.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("my-visits.none_body")}'
+        buttons:
+          - { title: '{$t("my-visits.btn_rebook")}',     on_select: { invoke: book-visit } }
+          - { title: '{$t("my-visits.btn_treatments")}', on_select: { invoke: treatments } }
+          - { title: '{$t("my-visits.btn_home")}',       on_select: { invoke: home } }
+      memory_note: 'This patient has no appointment on file — offered to book one.'
+    - end: applied
 
   # ── cancel ───────────────────────────────────────────────────────────────
   load_visit:
@@ -130,8 +137,14 @@ steps:
     - end: applied
 
   not_cancellable:
-    - answer:
-        instructions: 'That appointment can no longer be cancelled from chat (it is too close or already done). Say so in one line and offer to have reception call them.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("my-visits.too_late_body")}'
+        buttons:
+          - { title: '{$t("my-visits.btn_mine")}', on_select: { invoke: my-visits } }
+          - { title: '{$t("my-visits.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'Visit {$input.visit_id} can no longer be cancelled from chat (too close, or already done) — it was NOT cancelled; pointed the patient to reception.'
+    - end: applied
 
   # ── rate ─────────────────────────────────────────────────────────────────
   do_rate:
@@ -225,5 +238,11 @@ steps:
     - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'That could not be completed right now. Apologise in one line and offer to try again shortly. Do NOT claim a cancellation or a rating was recorded.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("my-visits.unavailable_body")}'
+        buttons:
+          - { title: '{$t("my-visits.btn_mine")}', on_select: { invoke: my-visits } }
+          - { title: '{$t("my-visits.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'That could not be completed right now — NO cancellation or rating was recorded.'
+    - end: applied

@@ -20,3 +20,9 @@ strings:
   down_header:       '⚠️ Prices are unavailable right now'
   down_body:         'We could not reach the price system at this moment. You can still file your request and we will come back with the approved price.'
   btn_rfq_anyway:    '📝 File the request'
+
+  # Edge steps — a short line + taps that move the customer on (no model speaks here).
+  no_match:          '🔍 We could not find "{asked}" in the price list. File a quote request and we will source it, or browse all items.'
+  empty:             '📭 The price list is empty right now. File your request and we will come back with the approved price.'
+  btn_all:           '🧱 All items'
+  btn_home:          '🏠 Home'

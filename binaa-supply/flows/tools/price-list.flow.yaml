@@ -158,14 +158,32 @@ steps:
       data: { sku: '$m.sku', price: '$m.price', unit: '$m.unit' }
     - end: applied
 
-  # A miss is a normal domain outcome, not an error — agent-voiced, no card.
+  # A miss is a normal domain outcome, not an error. Name what they asked for and offer
+  # the two real moves: an RFQ (the yard sources what the sheet does not list) or the
+  # whole sheet. Nothing asked for means the SHEET itself is empty — then "all items"
+  # would land here again, so only the RFQ is offered.
   no_match:
-    - answer:
-        data: { asked_for: '$coalesce($input.material, $input.sku, $input.category)' }
-        instructions: >-
-          Nothing in the live price sheet matched. Say so in ONE short line, in the language the customer writes in
-          (Saudi dialect when they write Arabic), name what they asked for, and offer the nearest section (أسمنت /
-          حديد / بلوك / رمل / سيراميك / سباكة). Never invent or estimate a price.
+    - assign:
+        asked: '$coalesce($input.material, $input.sku, $input.category != null ? $enum_label($input.category, "category") : null)'
+    - if: '$asked == null'
+      then:
+        - render:
+            render_intent: detail_card
+            body: '{$t("price-list.empty")}'
+            buttons:
+              - { title: '{$t("price-list.btn_rfq")}',  on_select: { invoke: request-quote } }
+              - { title: '{$t("price-list.btn_home")}', on_select: { invoke: home } }
+          memory_note: 'The live price sheet has no rows — no price was quoted; offered an RFQ.'
+        - end: applied
+    - render:
+        render_intent: detail_card
+        body: '{$t("price-list.no_match", { asked: $asked })}'
+        buttons:
+          - { title: '{$t("price-list.btn_rfq")}', on_select: { invoke: request-quote, with: { material: '$asked' } } }
+          - { title: '{$t("price-list.btn_all")}', on_select: { invoke: '$self' } }
+      memory_note: 'Nothing in the live price sheet matched "{$asked}" — no price was quoted; offered an RFQ and the full list.'
+      data: { asked_for: '$asked' }
+    - end: applied
 
   # `denied` means the OPERATOR has not finished setup — the Google authorization
   # was never granted, or it was revoked. Nothing the customer can do, so the card is

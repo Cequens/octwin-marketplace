@@ -37,3 +37,8 @@ strings:
   btn_my_quotes:       '📄 میری درخواستیں'
   btn_more:            '🧱 دیگر اشیاء'
   aborted:             'کوئی بات نہیں، درخواست منسوخ کر دی گئی۔ جب ضرورت ہو ہم حاضر ہیں۔'
+
+  # Edge steps — a short line + taps that move the customer on (no model speaks here).
+  save_failed:         '😔 ہماری طرف کی خرابی کی وجہ سے آپ کی درخواست محفوظ نہیں ہو سکی، اور کچھ درج نہیں ہوا۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔'
+  btn_prices:          '🧱 قیمتوں کی فہرست'
+  btn_home:            '🏠 مرکزی مینو'

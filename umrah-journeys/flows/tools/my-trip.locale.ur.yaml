@@ -11,3 +11,8 @@ strings:
   none_header:   '🧾 ابھی کوئی بکنگ نہیں'
   none_body:     'ہمارے پاس ابھی آپ کی کوئی بکنگ درج نہیں۔ کیا آپ دستیاب پیکجز دیکھنا چاہیں گے تاکہ ہم ایک محفوظ کر دیں؟'
   btn_book:      '📝 پیکج بک کریں'
+
+  # Edge steps — a short line + taps that move the pilgrim on (no model speaks here).
+  unavailable:   '😔 اس وقت آپ کی بکنگ نہیں دکھا سکتے۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔'
+  btn_retry:     '🔄 دوبارہ کوشش'
+  btn_home:      '🏠 مرکزی مینو'

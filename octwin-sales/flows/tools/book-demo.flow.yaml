@@ -49,7 +49,6 @@ steps:
           - assign: { state.calendar_id: '$cal.rows[0].id' }
           - goto: load_slots
         empty:  [{ goto: no_slots }]
-        failed: [{ end: failed }]
 
   # Read again after a lost race (`taken`): the form then asks only the day and the time.
   load_slots:
@@ -65,7 +64,6 @@ steps:
               state.slot_start: null
           - goto: intake
         empty:  [{ goto: no_slots }]
-        failed: [{ end: failed }]
 
   intake:
     - collect:
@@ -164,7 +162,6 @@ steps:
           - assign: { state.taken: true }
           - goto: load_slots
         invalid: [{ goto: intake }]
-        failed:  [{ end: failed }]
 
   save:
     - track: { journey: demo, stage_enter: requested }

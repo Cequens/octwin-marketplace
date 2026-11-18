@@ -40,10 +40,23 @@ steps:
       memory_note: 'Showed {$length($page.rows)} branch(es), each with a directions link.'
     - end: applied
 
+  # No contact flow in this pack, so the card promises no call — it offers the menu or home.
   none:
-    - render: { render_intent: text_card, body: '{$t("branches.none")}' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("branches.none")}'
+        buttons:
+          - { title: '{$t("branches.btn_menu")}', on_select: { invoke: menu } }
+          - { title: '{$t("branches.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No branch is listed yet — offered the menu and home.'
     - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The branch list could not be read. Apologise in one line and offer to try again shortly. Do NOT invent an address.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("branches.unavailable")}'
+        buttons:
+          - { title: '{$t("branches.btn_retry")}', on_select: { invoke: branches } }
+          - { title: '{$t("branches.btn_menu")}',  on_select: { invoke: menu } }
+      memory_note: 'The branch list could not be read — no address was given.'
+    - end: applied

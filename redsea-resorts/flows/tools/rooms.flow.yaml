@@ -121,10 +121,23 @@ steps:
       memory_note: 'Showed {$length($page.rows)} room type(s).'
     - end: applied
 
+  # Only the FULL list lands here (every filter falls back to it), so there is no "show all" to offer.
   none:
-    - answer:
-        instructions: 'No room matched. Say so in one line and offer the full list.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("rooms.none_body")}'
+        buttons:
+          - { title: '{$t("rooms.btn_mine")}', on_select: { invoke: my-bookings } }
+          - { title: '{$t("rooms.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No room type is listed right now; no rate was quoted.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The room list could not be read. Apologise in one line and offer to try again shortly. NEVER quote a rate from memory.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("rooms.unavailable_body")}'
+        buttons:
+          - { title: '{$t("rooms.btn_retry")}', on_select: { invoke: rooms } }
+          - { title: '{$t("rooms.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The room list could not be read; no rate was quoted.'
+    - end: applied

@@ -5,3 +5,9 @@ strings:
   btn_new:       '🛠️ طلب جديد'
   btn_services:  '🔧 الخدمات'
   btn_rate:      '⭐ قيّم الزيارة'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'لسه ما عندكش أي طلب 🛠️ اطلب فني ونوصّلك بفريق منطقتك.'
+  unavailable_body: 'معلش، مش قادرين نعرض طلباتك دلوقتي. جرّب كمان شوية.'
+  btn_retry:        '🔄 جرّب تاني'
+  btn_home:         '🏠 الرئيسية'

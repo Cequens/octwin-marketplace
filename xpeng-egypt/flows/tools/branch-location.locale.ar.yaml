@@ -3,3 +3,4 @@ flow_id: branch-location
 strings:
   hours: '🕒 مواعيد العمل: {hours}'
   phone: '📞 {phone}'
+  no_pin: 'ℹ️ موقع الفرع على الخريطة مش متاح حالياً — العنوان أهو.'

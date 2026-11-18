@@ -125,10 +125,24 @@ steps:
       memory_note: 'Showed {$page.total} plan(s) and logged enquiry {$lead.record_number} (goal {$state.goal}).'
     - end: applied
 
+  # The questions are already answered here, so neither card offers "try again" — it would
+  # ask them all over. No price is quoted from memory: the card says the list is not there.
   no_plans:
-    - answer:
-        instructions: 'No plans are published yet. Say so in one line and offer to have the front desk call them. Do NOT invent a price.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("membership.none_body")}'
+        buttons:
+          - { title: '{$t("membership.btn_classes")}', on_select: { invoke: classes } }
+          - { title: '{$t("membership.btn_home")}',    on_select: { invoke: home } }
+      memory_note: 'No membership plans are published yet — no price was quoted (goal {$state.goal}); offered the class schedule.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The plan list could not be read. Apologise in one line and offer to try again shortly. NEVER quote a price from memory.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("membership.unavailable_body")}'
+        buttons:
+          - { title: '{$t("membership.btn_classes")}', on_select: { invoke: classes } }
+          - { title: '{$t("membership.btn_home")}',    on_select: { invoke: home } }
+      memory_note: 'The plan list could not be read — no price was quoted (goal {$state.goal}); offered the class schedule and the main menu.'
+    - end: applied

@@ -39,7 +39,6 @@ steps:
       outputs:
         ok:        [{ goto: render_detail }]
         not_found: [{ goto: not_found }]
-        failed:    [{ end: failed }]
 
   render_detail:
     # Journey: the patient viewed one doctor's detail → consideration stage.
@@ -57,10 +56,15 @@ steps:
       memory_note: 'Doctor detail: {$doc.fields.name} (accepts: {$coalesce($doc.fields.accepted_tpas, "-")})'
     - end: applied
 
+  # The copy asks the patient to pick from the results — the tap opens them.
   not_found:
     - render:
-        render_intent: text_card
+        render_intent: detail_card
         body: '{$t("doctor-search.not_found")}'
+        buttons:
+          - { title: '{$t("doctor-search.button.all_doctors")}', on_select: { invoke: doctor-search } }
+          - { title: '{$t("doctor-search.button.home")}',        on_select: { invoke: clinic-home } }
+      memory_note: 'Doctor {$input.doctor_id} was not found — offered the doctor list'
     - end: applied
 
   # ── Fuzzy search → carousel ─────────────────────────────────────────────
@@ -80,7 +84,6 @@ steps:
       outputs:
         ok:     [{ goto: render_results }]
         empty:  [{ goto: no_results }]
-        failed: [{ end: failed }]
 
   render_results:
     # Journey: the patient searched for a doctor → consideration stage.
@@ -99,9 +102,30 @@ steps:
       memory_note: 'Doctor search showed: {$join_with($map($map($ds.rows, { s: $item.fields.name + " (doctor_id " + $item.id + ")" }), "s"), ", ")}'
     - end: applied
 
+  # Zero is a surface: the copy says "try another specialty or branch", so the taps
+  # ARE those moves — browse every doctor, pick a branch, or go home.
   no_results:
+    # Nothing asked for and nothing found: there are no doctors at all — "try another
+    # specialty" (and an "all doctors" tap that lands here again) would be untrue.
+    - if: '$input.query == null && $input.branch == null && $input.tpa == null'
+      then:
+        - goto: no_doctors
     - render:
-        render_intent: text_card
+        render_intent: detail_card
         body: '{$t("doctor-search.empty")}'
-      memory_note: 'Doctor search: no results'
+        buttons:
+          - { title: '{$t("doctor-search.button.all_doctors")}', on_select: { invoke: doctor-search } }
+          - { title: '{$t("doctor-search.button.branches")}',    on_select: { invoke: branches } }
+          - { title: '{$t("doctor-search.button.home")}',        on_select: { invoke: clinic-home } }
+      memory_note: 'Doctor search: no results — offered all doctors, branches and home'
+    - end: applied
+
+  no_doctors:
+    - render:
+        render_intent: detail_card
+        body: '{$t("doctor-search.no_doctors")}'
+        buttons:
+          - { title: '{$t("doctor-search.button.branches")}', on_select: { invoke: branches } }
+          - { title: '{$t("doctor-search.button.home")}',     on_select: { invoke: clinic-home } }
+      memory_note: 'Doctor search: no doctors are listed yet'
     - end: applied

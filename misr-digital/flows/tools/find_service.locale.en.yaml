@@ -8,3 +8,8 @@ strings:
   body:            'These are the services closest to your request. Choose one to view its details and the documents required.'
   choose:          'Choose a service'
   tap_for_details: 'Tap to view the details and documents'
+  # Nothing matched — echo the words searched, then offer the way onward.
+  none_body:       'We found no service matching "{query}". You may browse the services by category, or open the Digital Egypt portal.'
+  btn_services:    '📂 Service categories'
+  btn_portal:      '🌐 Official portal'
+  btn_home:        '🗂️ Main menu'

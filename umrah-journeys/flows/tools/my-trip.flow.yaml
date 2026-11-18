@@ -63,5 +63,11 @@ steps:
     - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The booking lookup failed. Apologise in one line and offer to try again shortly. Do NOT state a stage from memory.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("my-trip.unavailable")}'
+        buttons:
+          - { title: '{$t("my-trip.btn_retry")}', on_select: { invoke: my-trip } }
+          - { title: '{$t("my-trip.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The booking lookup failed — no stage was stated.'
+    - end: applied

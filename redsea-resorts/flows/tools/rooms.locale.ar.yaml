@@ -4,3 +4,10 @@ strings:
   intro:      '🛏️ غرفنا المتاحة — اسحب لاستعراضها:'
   from:       '💰 الليلة من {price} (إفطار)'
   btn_book:   '📅 احجز'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'لا توجد غرف معروضة حالياً. نضيفها قريباً 🌊'
+  unavailable_body: 'معلش، لا نستطيع عرض الغرف الآن. جرّب مرة أخرى بعد قليل.'
+  btn_mine:         '🧾 حجوزاتي'
+  btn_retry:        '🔄 حاول مرة أخرى'
+  btn_home:         '🏠 الرئيسية'

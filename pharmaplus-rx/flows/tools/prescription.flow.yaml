@@ -80,8 +80,15 @@ steps:
     - end: applied
 
   no_cases:
-    - answer:
-        instructions: 'This patient has no prescription under review. Say so in one line and offer to take a photo of one.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("prescription.status_header")}'
+        body:   '{$t("prescription.none_body")}'
+        buttons:
+          - { title: '{$t("prescription.btn_new")}', on_select: { invoke: prescription } }
+          - { title: '{$t("prescription.btn_otc")}', on_select: { invoke: otc } }
+      memory_note: 'This patient has no prescription under review.'
+    - end: applied
 
   gather:
     - collect:
@@ -261,15 +268,39 @@ steps:
       memory_note: 'rx_request #{$rx.record_number} saved but the pharmacist review did NOT open — the branch must pick it up manually.'
     - end: applied
 
+  # The AI Agent can name the one field to fix. Without it, the tap starts the request again
+  # CARRYING the photo and the names it already has (a `with:` folds into the form's state, and
+  # the photo's `on_collect` reads the page again) — only the delivery details are re-asked.
   save_invalid:
     - answer:
         data: { reason: '$rx.reason' }
         instructions: 'The request was rejected for the reason in `data.reason`. Fix that one field and call prescription again.'
+        without_ai:
+          render_intent: detail_card
+          body: '{$t("prescription.invalid_body")}'
+          buttons:
+            - { title: '{$t("prescription.btn_resend")}', on_select: { invoke: prescription, with: { rx_photo: '$state.rx_photo', patient_name: '$state.patient_name' } } }
+            - { title: '{$t("prescription.btn_home")}',   on_select: { invoke: home } }
 
+  # A failed save after a form. "Send again" carries the photo and names, so it does not restart
+  # the whole form. The pack holds no branch number, so the copy points at the one they have.
   save_failed:
-    - answer:
-        instructions: 'The prescription could not be submitted. Say so plainly in one line and tell the patient to call the pharmacy directly using the number they already have for us, or to try again in a moment. Do NOT invent a branch name, number or phone — this pack holds none. Do NOT claim it was sent.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("prescription.save_failed_body")}'
+        buttons:
+          - { title: '{$t("prescription.btn_resend")}', on_select: { invoke: prescription, with: { rx_photo: '$state.rx_photo', patient_name: '$state.patient_name' } } }
+          - { title: '{$t("prescription.btn_home")}',   on_select: { invoke: home } }
+      memory_note: 'The prescription could NOT be submitted — nothing reached the pharmacist.'
+    - end: applied
 
+  # Reached only from the status read — trying again reads it again.
   unavailable:
-    - answer:
-        instructions: 'The review system is unavailable for a moment. Apologise in one line and offer to try again shortly. Do NOT invent a branch name, number or phone — this pack holds none. Do NOT answer any clinical question yourself.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("prescription.unavailable_body")}'
+        buttons:
+          - { title: '{$t("prescription.btn_retry")}', on_select: { invoke: prescription, with: { mode: status } } }
+          - { title: '{$t("prescription.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The review status could not be read — no decision was stated.'
+    - end: applied

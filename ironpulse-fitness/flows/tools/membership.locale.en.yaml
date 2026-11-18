@@ -29,3 +29,8 @@ strings:
   cta:          'Plans'
   classes_in:   'Classes included ✅'
   saved_goal:   '🎯 Saved to your profile — your goal: {goal}'
+
+  none_body:        '🎫 Our membership plans are not published yet. Browse the class schedule, or ask the front desk about prices.'
+  unavailable_body: '😔 We could not load the membership plans just now. Please try again in a moment from the main menu.'
+  btn_classes:      '🏋️ Class schedule'
+  btn_home:         '🏠 Main menu'

@@ -238,9 +238,16 @@ steps:
       memory_note: 'Attached {$state.traveller_name}''s passport to case #{$first_case.case_number}.'
     - end: applied
 
+  # The upload form is done, so no "try again" (it would ask every question again).
   attach_failed:
-    - answer:
-        instructions: 'The passport was received but could not be filed against the case. Say so honestly in one line and tell the pilgrim the desk will follow up — do NOT claim it was filed.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("visa-file.attach_failed")}'
+        buttons:
+          - { title: '{$t("visa-file.btn_status")}', on_select: { invoke: visa-file, with: { intent: status } } }
+          - { title: '{$t("visa-file.btn_home")}',   on_select: { invoke: home } }
+      memory_note: 'The passport was received but NOT filed against the case — the desk will follow up.'
+    - end: applied
 
   # ── query ────────────────────────────────────────────────────────────────
   open_query:
@@ -268,5 +275,11 @@ steps:
     - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The case system is unavailable for a moment. Apologise in one line and offer to try again shortly. Do NOT answer a visa-rule question yourself.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("visa-file.unavailable")}'
+        buttons:
+          - { title: '{$t("visa-file.btn_trip")}', on_select: { invoke: my-trip } }
+          - { title: '{$t("visa-file.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'The case system was unavailable — nothing was filed or opened.'
+    - end: applied

@@ -17,3 +17,7 @@ strings:
   btn_start:        '🚀 Begin service'
   btn_rate:         '⭐ Rate the info'
   btn_related:      '🔎 Another service'
+  # The code did not resolve — offer the category menu.
+  none_body:        'We apologise, this service could not be found. You may browse the services by category to find what you need.'
+  btn_services:     '📂 Service categories'
+  btn_home:         '🗂️ Main menu'

@@ -9,5 +9,9 @@
 
 pack_id: heshamrabea
 strings:
+  # The pack's ONE failure card (manifest `flow_defaults.outputs.failed`).
+  failure_body: 'معلش، حصلت مشكلة عندنا ومقدرناش نكمّل. تقدر تبدأ من جديد أو ترجع للقائمة الرئيسية.'
+  failure_start_again: '🔁 ابدأ من جديد'
+  failure_home: '🏠 القائمة الرئيسية'
   # Example pack-level string — reference as `$t("heshamrabea.greeting")`.
   greeting: 'أهلاً! إزاي أقدر أساعدك؟'

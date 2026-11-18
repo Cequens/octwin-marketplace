@@ -7,6 +7,10 @@
 # `$enum_label`, so no flow hardcodes a status sentence.
 pack_id: swiftship-courier
 strings:
+  # The pack's ONE failure card (manifest `flow_defaults.outputs.failed`).
+  failure_body: 'معلش، حصلت مشكلة عندنا ومقدرناش نكمّل. تقدر تبدأ من جديد أو ترجع للقائمة الرئيسية.'
+  failure_start_again: '🔁 ابدأ من جديد'
+  failure_home: '🏠 القائمة الرئيسية'
   field_picker_footer: 'اختار من القائمة 👆'
 
   # Case types (one per worklist.yaml work.case.types id)

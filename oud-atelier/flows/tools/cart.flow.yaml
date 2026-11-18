@@ -345,22 +345,50 @@ steps:
 
   # ── outcomes that are NOT errors ─────────────────────────────────────────
   out_of_stock:
-    - answer:
-        data: { product: '$prod.fields.name' }
-        instructions: 'That item is out of stock right now. Say so in one line, name it, and offer something similar via shop. Do NOT add it to the cart.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("cart.out_of_stock", { product: $prod.fields.name })}'
+        buttons:
+          # The same category the item came from — `shop` falls back to the whole catalog when it is empty.
+          - { title: '{$t("cart.btn_similar")}', on_select: { invoke: shop, with: { category: '$prod.fields.category' } } }
+          - { title: '{$t("cart.btn_quiz")}',    on_select: { invoke: fragrance-finder } }
+      memory_note: '{$prod.fields.name} is out of stock — NOT added to the cart; offered similar items and the quiz.'
+      data: { product: '$prod.fields.name' }
+    - end: applied
 
+  # A stale or mistyped SKU: nothing to explain, so show the live catalog straight away.
+  # A one-item `auto_collection` whose `single` is an `on_select` FIRES it instead of
+  # rendering (docs/13a §auto_collection) — the catalog IS the reply.
   unknown_sku:
-    - answer:
-        data: { product_id: '$input.product_id' }
-        instructions: 'That SKU does not exist in the catalog. Do NOT apologise for a system error — call shop so the shopper can tap a real product.'
+    - render:
+        render_intent: auto_collection
+        items: [shop]
+        single: { on_select: { invoke: shop } }
+      memory_note: 'SKU {$input.product_id} is not in the catalog — showed the live catalog instead.'
+      data: { product_id: '$input.product_id' }
+    - end: applied
 
   aborted:
     - end: { status: aborted, body: '{$t("cart.aborted")}' }
 
+  # The save failed AFTER the delivery form — no "try again" here, it would ask every
+  # question again. The cart lines are untouched (they retire only once an order is placed).
   order_failed:
-    - answer:
-        instructions: 'The order could not be written. Say so plainly in one line and offer to try again. Do NOT claim an order was placed.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("cart.order_failed")}'
+        buttons:
+          - { title: '{$t("cart.btn_cart")}', on_select: { invoke: cart, with: { action: view } } }
+          - { title: '{$t("cart.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'The order could NOT be saved — nothing was placed; the cart is unchanged.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The cart is unavailable for a moment. Apologise in one line and offer to try again shortly. Do NOT claim anything was added or ordered.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("cart.unavailable")}'
+        buttons:
+          - { title: '{$t("cart.btn_shop")}', on_select: { invoke: shop } }
+          - { title: '{$t("cart.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'The cart could not be read or written — nothing was added or ordered.'
+    - end: applied

@@ -62,10 +62,23 @@ steps:
       memory_note: 'Showed {$page.total} service package(s).'
     - end: applied
 
+  # The photo check takes the customer's complaint into a job card, so the desk calls them.
   none:
-    - answer:
-        instructions: 'The service menu is empty. Say so in one line and offer to take the customer''s complaint so the desk can call them.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("services.none_body")}'
+        buttons:
+          - { title: '{$t("services.btn_check")}', on_select: { invoke: damage-check } }
+          - { title: '{$t("services.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The service menu is empty; offered the photo check so the desk can follow up. No price was quoted.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The service menu could not be read. Apologise in one line and offer to try again shortly. NEVER quote a price from memory.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("services.unavailable_body")}'
+        buttons:
+          - { title: '{$t("services.btn_retry")}', on_select: { invoke: services } }
+          - { title: '{$t("services.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The service menu could not be read; no price was quoted.'
+    - end: applied

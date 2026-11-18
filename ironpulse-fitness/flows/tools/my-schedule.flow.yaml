@@ -141,13 +141,32 @@ steps:
     - end: applied
 
   too_late:
-    - answer:
-        instructions: 'That class can no longer be cancelled from chat (it is too close to starting). Say so in one line and suggest speaking to the front desk. Do NOT claim it was cancelled.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("my-schedule.too_late_body")}'
+        buttons:
+          - { title: '{$t("my-schedule.btn_mine")}', on_select: { invoke: my-schedule } }
+          - { title: '{$t("my-schedule.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'Booking {$state.booking_id} is too close to start to cancel from chat — it was NOT cancelled; pointed the member to the front desk.'
+    - end: applied
 
   none:
-    - answer:
-        instructions: 'This member has no booked class. Say so warmly in one line and offer the timetable.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("my-schedule.none_body")}'
+        buttons:
+          - { title: '{$t("my-schedule.btn_book")}',    on_select: { invoke: book-class } }
+          - { title: '{$t("my-schedule.btn_classes")}', on_select: { invoke: classes } }
+          - { title: '{$t("my-schedule.btn_home")}',    on_select: { invoke: home } }
+      memory_note: 'This member has no booked class — offered the booking and the class schedule.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The schedule lookup failed. Apologise in one line and offer to try again shortly. Do NOT claim a cancellation happened.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("my-schedule.unavailable_body")}'
+        buttons:
+          - { title: '{$t("my-schedule.btn_mine")}', on_select: { invoke: my-schedule } }
+          - { title: '{$t("my-schedule.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'The schedule lookup failed — NO booking was cancelled.'
+    - end: applied

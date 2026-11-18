@@ -10,7 +10,7 @@
 # No pack DB, no code — pure YAML.
 
 id:          oud-atelier
-version: '2.5.7'
+version: '2.6.0'
 description: 'Luxury oud & perfume boutique — fragrance quiz, product carousel, cart and checkout on WhatsApp, Arabic-first for the Gulf.'
 
 listing:
@@ -86,3 +86,18 @@ agents:
     include_platform_protocol: true
     instructions:
       - file: prompts/identity.md
+
+# ONE failure card for every flow: it answers any `failed` port a step leaves out (which used to throw into the
+# generic apology). "Start again" re-opens the flow that failed (`$self`) — honestly named, since answers already
+# given are not kept — and home is always there. The same with the AI on or off.
+flow_defaults:
+  outputs:
+    failed:
+      - render:
+          render_intent: detail_card
+          body: '{$t("oud-atelier.failure_body")}'
+          buttons:
+            - { title: '{$t("oud-atelier.failure_start_again")}', on_select: { invoke: $self } }
+            - { title: '{$t("oud-atelier.failure_home")}', on_select: { invoke: home } }
+        memory_note: 'A step failed; offered to start this flow again or go back to the main menu.'
+      - end: failed

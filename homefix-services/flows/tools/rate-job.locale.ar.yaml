@@ -6,3 +6,5 @@ strings:
   cta:      'قيّم'
   thanks:   '🙏 شكراً لك — تقييمك بيساعد اللي بعدك يختار صح.'
   btn_home: '🏠 الرئيسية'
+  # The rating did not save — no "rate again" now.
+  not_saved: 'معلش، تقييمك ما اتسجلش المرة دي 🙏 هنسألك تاني بعدين.'

@@ -25,7 +25,6 @@ steps:
       outputs:
         ok:     [{ goto: show }]
         empty:  [{ goto: none }]
-        failed: [{ end: failed }]
 
   show:
     - assign:

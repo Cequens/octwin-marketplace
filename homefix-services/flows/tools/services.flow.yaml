@@ -59,10 +59,24 @@ steps:
       memory_note: 'Showed {$length($page.rows)} service(s).'
     - end: applied
 
+  # Only the FULL list lands here (a trade with no match falls back to it), so there is no
+  # "show all" to offer — a request needs a service, so the menu is the way on.
   none:
-    - answer:
-        instructions: 'No service matched. Say so in one line and offer the full list.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("services.none_body")}'
+        buttons:
+          - { title: '{$t("services.btn_mine")}', on_select: { invoke: my-requests } }
+          - { title: '{$t("services.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No service is listed right now; no price was quoted.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The service list could not be read. Apologise in one line and offer to try again shortly. NEVER quote a price from memory.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("services.unavailable_body")}'
+        buttons:
+          - { title: '{$t("services.btn_retry")}', on_select: { invoke: services } }
+          - { title: '{$t("services.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The service list could not be read; no price was quoted.'
+    - end: applied

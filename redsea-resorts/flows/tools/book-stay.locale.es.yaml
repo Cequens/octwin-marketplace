@@ -74,3 +74,10 @@ strings:
   sold_out:      '⚠️ Lo sentimos, la última habitación de este tipo en esa fecha se reservó hace un momento. Elige otra fecha y te reservamos.'
   aborted:       'La reserva está cancelada. Estamos aquí cuando nos necesites 🌊'
   no_slots:   'Lo sentimos, esta habitación no tiene fechas disponibles en este momento. ¿Quiere probar otro tipo de habitación, o vuelvo a mirar más tarde?'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  too_many_header: '👥 La habitación es pequeña'
+  too_many_body:   '🛏️ {room} admite {max} adultos como máximo, así que no la reservamos. Elige una habitación más grande de la lista.'
+  btn_bigger:      '🛏️ Una más grande'
+  nothing_body:    'No hay habitaciones disponibles para reservar ahora. Inténtalo de nuevo en un rato 🌊'
+  btn_home:        '🏠 Inicio'

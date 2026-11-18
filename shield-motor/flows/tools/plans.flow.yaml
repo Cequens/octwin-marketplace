@@ -65,9 +65,23 @@ steps:
     - end: applied
 
   none:
-    - answer:
-        instructions: 'No plan is published right now. Say so in one line and offer to have an advisor call. Do NOT describe cover from memory.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("plans.header")}'
+        body: '{$t("plans.none_body")}'
+        buttons:
+          - { title: '{$t("plans.btn_claim")}', on_select: { invoke: claim } }
+          - { title: '{$t("plans.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'No plan is published right now; no cover was described.'
+    - end: applied
 
   unavailable:
-    - answer:
-        instructions: 'The plan list could not be read. Apologise in one line and offer to try again shortly. NEVER describe cover or quote a premium from memory.'
+    - render:
+        render_intent: detail_card
+        header: '{$t("plans.header")}'
+        body: '{$t("plans.unavailable_body")}'
+        buttons:
+          - { title: '{$t("plans.btn_retry")}', on_select: { invoke: plans } }
+          - { title: '{$t("plans.btn_home")}',  on_select: { invoke: home } }
+      memory_note: 'The plan list could not be read; no cover or premium was stated.'
+    - end: applied

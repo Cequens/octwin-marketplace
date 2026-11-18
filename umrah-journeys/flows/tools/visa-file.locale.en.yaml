@@ -45,3 +45,7 @@ strings:
   btn_packages:      '🕋 See the packages'
   caption_photo:     'Personal photo — {name}'
   uploaded_photo:    '🖼️ We received the personal photo as well.'
+
+  # Edge steps — a short line + taps that move the pilgrim on (no model speaks here).
+  attach_failed:     '⚠️ We received the passport photo, but could not add it to your file because of a problem on our side. The visa team will follow it up with you.'
+  unavailable:       '😔 The file system is not available right now. Please try again in a little while.'

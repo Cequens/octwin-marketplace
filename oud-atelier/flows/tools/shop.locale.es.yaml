@@ -4,3 +4,12 @@ strings:
   intro:      '🛍️ He elegido {count} de nuestra colección para ti — desliza para verlos:'
   btn_add:    '🛒 Añadir a la cesta'
   btn_detail: '📋 Detalles'
+
+  # Edge steps — a short line + taps that move the shopper on (no model speaks here).
+  empty:       'No hay productos a la vista ahora mismo ✨ Vuelve pronto.'
+  none:        '😔 Ahora mismo nada coincide con lo que buscas. Prueba el test de aromas, o mira toda la colección.'
+  unavailable: '😔 No podemos abrir la colección ahora mismo. Inténtalo de nuevo en un rato.'
+  btn_home:    '🏠 Inicio'
+  btn_quiz:    '🔎 Tu aroma ideal'
+  btn_all:     '🛍️ La colección'
+  btn_retry:   '🔄 Reintentar'

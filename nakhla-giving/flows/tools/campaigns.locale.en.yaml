@@ -8,3 +8,15 @@ strings:
   card_title:    '**{title}**'
   card_progress: '🎯 {raised} raised of {goal}'
   btn_give:      '🌱 Give to this'
+
+  # Edge steps — no live appeal (at all, or for the cause asked). Never invent a campaign.
+  none_body:     'There are no open campaigns right now 🌿 New ones are coming soon — meanwhile you can see your past donations here.'
+  none_cat_body: 'There is no open campaign for «{cause}» right now 🌿 Have a look at the other open campaigns — every one reaches people in need.'
+  cat.food:      'food'
+  cat.health:    'health'
+  cat.education: 'education'
+  cat.shelter:   'shelter'
+  cat.water:     'water'
+  btn_all:       '📋 All campaigns'
+  btn_mine:      '🧾 My donations'
+  btn_home:      '🏠 Home'

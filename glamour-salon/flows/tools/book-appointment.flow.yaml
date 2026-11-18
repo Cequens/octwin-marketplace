@@ -199,7 +199,6 @@ steps:
         ok:           [{ goto: booked }]
         full:         [{ goto: slot_taken }]
         invalid_slot: [{ goto: slot_expired }]
-        failed:       [{ end: failed }]
         invalid: []
 
   booked:
@@ -245,6 +244,13 @@ steps:
     - end: { status: aborted, body: '{$t("book-appointment.no_slots")}' }
 
   # Reached from a picker's `on_empty:` — the list came back empty (e.g. before the catalog is
-  # filled). `aborted`: nothing was done. The AI Agent says it, in the customer's language.
+  # filled). `aborted`: nothing was done. A card in the salon's voice, with a way back — in both modes.
   nothing_to_pick:
-    - end: { status: aborted, instructions: 'There is nothing to choose from for this right now — the list came back empty. Say so in one short line, in the customer''s language, and offer another way to help. Do NOT invent options.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("book-appointment.nothing_body")}'
+        buttons:
+          - { title: '{$t("book-appointment.btn_mine")}', on_select: { invoke: my-visits } }
+          - { title: '{$t("book-appointment.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'Nothing to choose from — the list came back empty, so no appointment was booked.'
+    - end: aborted

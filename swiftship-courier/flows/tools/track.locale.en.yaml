@@ -9,3 +9,13 @@ strings:
   footer:       'The status comes live from the shipping system.'
   btn_problem:  '⚠️ Report a problem'
   btn_pickup:   '🚚 Book a collection'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  unknown_header:   '🔍 Shipment not found'
+  unknown_body:     'No shipment has the number {tn}. Check the digits and send it again, or raise a query if you are sure it is right.'
+  unavailable_body: 'Sorry, tracking is not available just now. Please try again shortly.'
+  btn_query:        '⚠️ Raise a query'
+  btn_retry:        '🔄 Try again'
+  btn_home:         '🏠 Main menu'
+  ask_header:       '🔍 Track a parcel'
+  ask_body:         'Send the tracking number from your receipt or the shop message, and we will tell you exactly where your parcel is.'

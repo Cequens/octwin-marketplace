@@ -55,7 +55,6 @@ steps:
       outputs:
         ok:     [{ goto: pick_branch }]
         empty:  [{ goto: none_branch }]
-        failed: [{ end: failed }]
   # PAGED like the times (see `pick_slot`): 16 branches in the demo, and the last six could not be
   # booked at (walked 2026-11-06).
   pick_branch:
@@ -107,7 +106,6 @@ steps:
       outputs:
         ok:     [{ goto: pick_pro }]
         empty:  [{ goto: none_pro }]
-        failed: [{ end: failed }]
   # PAGED like the times (see `pick_slot`): a branch's barbers ran past a list's 10 rows (16 in
   # the demo, walked 2026-11-06) and the rest could not be booked.
   pick_pro:
@@ -148,7 +146,6 @@ steps:
       outputs:
         ok:     [{ goto: pick_service }]
         empty:  [{ goto: none_service }]
-        failed: [{ end: failed }]
   # PAGED too: the service menu is 23 rows in the demo, and everything after the tenth was out of reach.
   pick_service:
     - assign:
@@ -188,7 +185,6 @@ steps:
       outputs:
         ok:     [{ goto: pick_slot }]
         empty:  [{ goto: none_slot }]
-        failed: [{ end: failed }]
   # A week of a barber's times is ~190 slots and a list shows 10: rendered whole, everything after
   # the first ten was out of reach (walked on WhatsApp 2026-11-06). So the DAY comes first when the
   # week does not fit one list, and a day that still does not fit is PAGED with a "More" row —
@@ -352,7 +348,6 @@ steps:
         ok:           [{ goto: booked }]
         full:         [{ goto: slot_taken }]
         invalid_slot: [{ goto: slot_taken }]
-        failed:       [{ end: failed }]
         invalid: []
   booked:
     # The 2-hour reminder is a `remind:` rule in automation.yaml — the platform sends it, and
@@ -373,11 +368,44 @@ steps:
     - render: { render_intent: text_card, body: '{$t("book.slot_taken")}' }
       memory_note: 'Chosen slot was no longer available.'
     - end: applied
+  # Empty pickers: a card in the shop's voice + the next move, in both modes. "Another barber" /
+  # "another branch" re-enter this invoke-chain with what is already chosen (an absent value
+  # drops out of the tap), so nothing the customer picked is asked again.
   none_branch:
-    - answer: { instructions: 'No branches are available right now. Apologize briefly and give the phone number 01093333755.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("book.none_branch")}'
+        buttons:
+          - { title: '{$t("book.btn_call")}', on_select: { invoke: contact } }
+          - { title: '{$t("book.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No branch is open for booking right now — gave the phone 01093333755.'
+    - end: applied
   none_pro:
-    - answer: { instructions: 'No barbers are listed for this branch yet. Apologize, and suggest calling 01093333755 or choosing another branch.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("book.none_pro")}'
+        buttons:
+          - { title: '{$t("book.btn_other_branch")}', on_select: { invoke: book, with: { service_id: '$input.service_id' } } }
+          - { title: '{$t("book.btn_call")}',         on_select: { invoke: contact } }
+          - { title: '{$t("book.btn_home")}',         on_select: { invoke: home } }
+      memory_note: 'No barber is listed at branch {$input.branch_code} yet — offered another branch or the phone.'
+    - end: applied
   none_service:
-    - answer: { instructions: 'No services are available right now. Apologize and give the phone 01093333755.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("book.none_service")}'
+        buttons:
+          - { title: '{$t("book.btn_call")}', on_select: { invoke: contact } }
+          - { title: '{$t("book.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No service is open for booking right now — gave the phone 01093333755.'
+    - end: applied
   none_slot:
-    - answer: { instructions: 'No free time slots in the coming days for this barber. Suggest another barber or branch, or calling 01093333755.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("book.none_slot")}'
+        buttons:
+          - { title: '{$t("book.btn_other_pro")}',    on_select: { invoke: book, with: { branch_code: '$input.branch_code', service_id: '$input.service_id' } } }
+          - { title: '{$t("book.btn_other_branch")}', on_select: { invoke: book, with: { service_id: '$input.service_id' } } }
+          - { title: '{$t("book.btn_call")}',         on_select: { invoke: contact } }
+      memory_note: 'Barber {$input.pro_id} has no free time in the next 7 days — offered another barber, another branch, or the phone.'
+    - end: applied

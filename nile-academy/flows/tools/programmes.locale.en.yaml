@@ -6,3 +6,7 @@ strings:
   full:        '⚠️ Fully booked'
   btn_apply:   '📝 Apply'
   btn_tour:    '🏫 Book a visit'
+  none_body:        'Our programmes are not listed here yet. Book a school visit and the admissions team will walk you through every programme and its fees.'
+  unavailable_body: 'Sorry, we could not show the programmes just now. Try again in a moment, or book a school visit.'
+  btn_retry:        '🔄 Try again'
+  btn_home:         '🏠 Menu'

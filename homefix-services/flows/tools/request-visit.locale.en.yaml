@@ -84,3 +84,9 @@ strings:
   btn_mine:     '📋 My requests'
   btn_services: '🔧 Services'
   aborted:      'The request is cancelled. We are here whenever you need us 🛠️'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  failed_header: '⚠️ Request not raised'
+  failed_body:   'Sorry, we could not raise your request, and no technician is on the way. Please try again in a few minutes.'
+  nothing_body:  'No service is open for booking right now. Please try again shortly.'
+  btn_home:      '🏠 Home'

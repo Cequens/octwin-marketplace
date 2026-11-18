@@ -73,11 +73,29 @@ steps:
       memory_note: 'Sent the map pin for {$loc($b.fields.name)} plus its hours and phone.'
     - end: applied
 
+  # No pin on file: give the address in words — never a made-up map link.
   no_pin:
-    - answer:
-        data: { address: '$loc($b.fields.address)', name: '$loc($b.fields.name)', hours: '$loc($b.fields.hours)' }
-        instructions: 'This showroom has no map pin on file. Give the customer its address, area and opening hours in words, and offer to book a test drive. Do NOT invent coordinates or a map link.'
+    - render:
+        render_intent: detail_card
+        header: '🏢 {$loc($b.fields.name)}'
+        body: '$lines($compact([
+                 "📍 " + $loc($b.fields.address),
+                 $t("branch-location.hours", { hours: $loc($b.fields.hours) }),
+                 $b.fields.phone != null ? $t("branch-location.phone", { phone: $b.fields.phone }) : null,
+                 $t("branch-location.no_pin")
+               ]), "\n")'
+        buttons:
+          - { title: '{$t("xpeng-egypt.cta_test_drive")}', on_select: { invoke: book-test-drive, with: { branch_code: '$input.branch_code' } } }
+          - { title: '{$t("xpeng-egypt.cta_branches")}',   on_select: { invoke: list-branches, with: { mode: all } } }
+      data: { address: '$loc($b.fields.address)', name: '$loc($b.fields.name)', hours: '$loc($b.fields.hours)' }
+      memory_note: '{$loc($b.fields.name)} has no map pin on file — gave its address and hours in words.'
+    - end: applied
 
+  # Not one of ours: show the real showrooms straight away (an auto-fire, docs/13a auto_collection).
   unknown:
-    - answer:
-        instructions: 'That showroom code is not one of ours. Call list-branches to show the three real showrooms instead.'
+    - render:
+        render_intent: auto_collection
+        items: [list-branches]
+        single: { on_select: { invoke: list-branches, with: { mode: all } } }
+      memory_note: 'Showroom code {$input.branch_code} is not on file — showed the real showrooms instead.'
+    - end: applied

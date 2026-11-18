@@ -17,3 +17,7 @@ strings:
   btn_start:        '🚀 ابدأ الخدمة'
   btn_rate:         '⭐ قيّم المعلومات'
   btn_related:      '🔎 خدمة أخرى'
+  # The code did not resolve — offer the category menu.
+  none_body:        'نعتذر، لم نعثر على هذه الخدمة. يمكنك تصفّح الخدمات حسب الفئة للوصول إلى ما تحتاج إليه.'
+  btn_services:     '📂 فئات الخدمات'
+  btn_home:         '🗂️ القائمة الرئيسية'

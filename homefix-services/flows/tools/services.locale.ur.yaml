@@ -4,3 +4,10 @@ strings:
   intro:        '🔧 ہماری خدمات — دیکھنے کے لیے سلائیڈ کریں۔ قیمتیں صرف معائنے کی ہیں:'
   from:         '💰 معائنہ {price} سے'
   btn_request:  '🛠️ کاریگر منگوائیں'
+
+  # Edge steps — a card with a way forward instead of a dead end.
+  none_body:        'ابھی کوئی خدمت درج نہیں۔ ہم جلد شامل کریں گے 🛠️'
+  unavailable_body: 'معذرت، ابھی خدمات نہیں دکھا سکتے۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔'
+  btn_mine:         '📋 میری درخواستیں'
+  btn_retry:        '🔄 دوبارہ کوشش'
+  btn_home:         '🏠 ہوم'

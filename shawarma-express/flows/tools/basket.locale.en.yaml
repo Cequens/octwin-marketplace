@@ -68,3 +68,15 @@ strings:
   placed_branch:    '🏠 Branch: {branch}'
   placed_eta:       '🛵 The kitchen has started — we will tell you as soon as it goes out with the driver.'
   aborted:          'The order is cancelled — your basket is untouched 🛒'
+
+  # Edge steps — a short line + taps that move the customer on (no model speaks here).
+  short_body:       '⚠️ You are {shortfall} short of the delivery minimum ({minimum}). Add a side or a drink and we can carry on.'
+  sold_out:         '😔 {dish} is sold out today. Have a look at something else from the same section.'
+  place_failed:     '😔 The order did not go through because of a problem on our side — your basket is saved as it is. Try again in a little while, or call your nearest branch.'
+  unavailable:      '😔 The basket is not available right now. Please try again in a little while.'
+  btn_sides:        '🍟 Sides'
+  btn_drinks:       '🥤 Drinks'
+  btn_basket:       '🛒 My basket'
+  btn_similar:      '🌯 Similar dishes'
+  btn_branches:     '📍 Our branches'
+  btn_home:         '🏠 Home'

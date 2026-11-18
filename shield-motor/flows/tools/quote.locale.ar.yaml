@@ -46,3 +46,6 @@ strings:
   footer:          'القسط النهائي من الاكتتاب بعد مراجعة الملكية والرخصة.'
   btn_plans:       '📋 باقات أخرى'
   btn_home:        '🏠 القائمة الرئيسية'
+
+  # Reached when the plan list is empty.
+  nothing_body:    'لا توجد باقة متاحة لحساب القسط الآن. حاول لاحقاً.'

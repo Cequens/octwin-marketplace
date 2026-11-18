@@ -19,3 +19,7 @@ strings:
   lead.offer_made:      'Offer made'
   lead.reserved:        'Reserved 🎉'
   lead.lost:            'Closed'
+
+  # No viewings or enquiries yet.
+  none_body:        'You have no viewings or enquiries yet. Start by browsing the projects or estimating your instalment.'
+  btn_mortgage:     '🧮 Instalment'

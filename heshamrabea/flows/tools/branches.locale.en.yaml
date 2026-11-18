@@ -5,3 +5,7 @@ strings:
   body:        'Every branch opens daily from 10am to 12 midnight. Tap a branch to book there:'
   book:        'Book'
   tap_to_book: 'Tap to book 🗓️'
+
+  none_body:   'Sorry, no branches are listed right now 🙏 Call us on 01093333755 and we will help.'
+  btn_call:    '📞 Call us'
+  btn_home:    '🏠 Main menu'

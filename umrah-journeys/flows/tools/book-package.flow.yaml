@@ -252,11 +252,26 @@ steps:
       memory_note: 'The pilgrim cancelled at the confirm step — nothing was reserved.'
     - end: aborted
 
+  # The save failed AFTER the whole form — no "try again" here, it would ask every question
+  # again. The team tap opens a query case, so a person picks the booking up from here.
   reserve_failed:
-    - answer:
-        instructions: 'The reservation could not be written. Say so plainly in one line and offer to try again. Do NOT claim a booking exists.'
+    - render:
+        render_intent: detail_card
+        body: '{$t("book-package.reserve_failed")}'
+        buttons:
+          - { title: '{$t("book-package.btn_team")}', on_select: { invoke: visa-file, with: { intent: query, question: '{$t("book-package.team_question")}' } } }
+          - { title: '{$t("book-package.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'The reservation could NOT be saved — no booking exists; offered the team.'
+    - end: applied
 
-  # Reached from a picker's `on_empty:` — the list came back empty (e.g. before the catalog is
-  # filled). `aborted`: nothing was done. The AI Agent says it, in the language the customer writes in.
+  # Reached from a picker's `on_empty:` — the package list came back empty (e.g. before the
+  # catalog is filled). `aborted`: nothing was done. Offer the team instead of a dead end.
   nothing_to_pick:
-    - end: { status: aborted, instructions: 'There is nothing to choose from for this right now — the list came back empty. Say so in one short line, in the customer''s language, and offer another way to help. Do NOT invent options.' }
+    - render:
+        render_intent: detail_card
+        body: '{$t("book-package.nothing_to_pick")}'
+        buttons:
+          - { title: '{$t("book-package.btn_team")}', on_select: { invoke: visa-file, with: { intent: query, question: '{$t("book-package.empty_question")}' } } }
+          - { title: '{$t("book-package.btn_home")}', on_select: { invoke: home } }
+      memory_note: 'No package is open for booking right now — nothing was reserved; offered the team.'
+    - end: aborted

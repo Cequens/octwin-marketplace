@@ -4,3 +4,12 @@ strings:
   intro:      '🛍️ I have picked {count} from our collection for you — swipe to browse:'
   btn_add:    '🛒 Add to basket'
   btn_detail: '📋 Details'
+
+  # Edge steps — a short line + taps that move the shopper on (no model speaks here).
+  empty:       'There are no products on show right now ✨ Please check back soon.'
+  none:        '😔 Nothing matches what you asked for right now. Try the scent quiz, or browse the whole collection.'
+  unavailable: '😔 We cannot open the collection right now. Please try again in a little while.'
+  btn_home:    '🏠 Home'
+  btn_quiz:    '🔎 Find your scent'
+  btn_all:     '🛍️ Full collection'
+  btn_retry:   '🔄 Try again'
