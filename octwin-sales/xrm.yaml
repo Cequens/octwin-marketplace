@@ -15,6 +15,7 @@ entities:
     pipeline:
       stages:   [new, contacted, demo_booked, won, lost]
       terminal: [won, lost]
+      outcomes: { won: won, lost: lost }
 
   # A quotation request from the website's Pricing page — what the price depends on, so the team can build the
   # quotation. Each choice field stores the pack's enum key (locale `<field>.<key>` labels it).
@@ -36,6 +37,7 @@ entities:
     pipeline:
       stages:   [new, in_review, quote_sent, accepted, declined]
       terminal: [accepted, declined]
+      outcomes: { accepted: won, declined: lost }
 
   # A message from the website's Contact page form ("Write to us"). The team replies by email within one
   # working day (the visitor's confirmation email says so). `topic` stores the pack's enum key.
