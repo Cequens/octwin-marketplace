@@ -151,7 +151,7 @@ octwin deploy --seed
 ```
 
 Seeds **five active appeals**, one per declared category (food · health · education ·
-shelter · water), each with a goal, a running total and a generated photo. Re-seeding is
+shelter · water), each with a goal, an opening amount and a generated photo. Re-seeding is
 idempotent — `title_field: title_ar` is what makes the seeder find and update the
 existing row instead of inserting a sixth campaign every deploy — and it REUSES any
 image it already generated, so repeating `--seed` is cheap.
@@ -167,6 +167,17 @@ version: a seeded gift has no linked contact so no donor could ever see it, fabr
 thing this bot's own instructions forbid. Earn them by talking to it.
 
 The charity's team owns these records afterwards; the bot only reads them.
+
+**What "raised" is made of.** An appeal shows donors `Total raised` = `Raised elsewhere` (typed by the team:
+cash, bank transfers, gifts from before) + `Paid donations` (kept by the platform from the donation records in
+stage `paid`; a refunded or archived gift leaves it). Do not type a gift that already has a donation record —
+it would count twice.
+
+**Upgrading from 0.13:** no re-seed is needed. Until an old appeal is saved or gets a new gift, donors see the amount
+your team typed, and `Total raised` is empty in the console list. The first new gift to an appeal counts ALL its paid
+gifts, the old ones too. So if the typed amount already includes gifts paid through this bot, take them out of `Raised
+elsewhere` first, or donors see them twice. Sorting by goal or total is right for an appeal once it is saved in the
+console. `octwin deploy --seed` puts goal and `Raised elsewhere` of the five demo appeals back to the demo amounts.
 
 ### 2 — Console → Outbound → Integrations → `moyasar`
 

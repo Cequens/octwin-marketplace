@@ -66,6 +66,8 @@ steps:
       else: [{ goto: show }]
 
   show:
+    # `raised_total` is computed when an appeal is saved; one not saved since the field was added has only
+    # the amount the charity typed.
     - assign:
         items: '$map($hits, {
                   id:      $item.id,
@@ -73,7 +75,7 @@ steps:
                   summary: $item.fields.summary,
                   image:   $item.fields.image,
                   goal:    $item.fields.goal,
-                  raised:  $item.fields.raised
+                  raised:  $coalesce($item.fields.raised_total, $item.fields.raised, 0)
                 })'
     # A CAROUSEL, not a list_picker: appeals carry a photo, and someone decides
     # what to give to by looking. A carousel card has NO `title` / `description`
@@ -93,8 +95,8 @@ steps:
           body: '$lines($compact([
                    $t("campaigns.card_title", { title: $item.title }),
                    $t("campaigns.card_progress", {
-                     raised: $format_money($item.raised, "SAR"),
-                     goal:   $format_money($item.goal, "SAR") }),
+                     raised: $format_money_field($item.raised, "SAR"),
+                     goal:   $format_money_field($item.goal, "SAR") }),
                    $item.summary
                  ]), "\n")'
           buttons:

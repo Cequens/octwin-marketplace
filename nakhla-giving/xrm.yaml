@@ -21,14 +21,20 @@ entities:
       title_ar:    { type: text,   required: true, label: { en: 'Title (AR)', ar: 'العنوان' } }
       title_en:    { type: text,   label: { en: 'Title (EN)', ar: 'العنوان بالإنجليزي' } }
       summary:     { type: text,   label: { en: 'Summary', ar: 'نبذة' } }
-      goal:        { type: number, label: { en: 'Goal', ar: 'الهدف' }, sortable: true, description: { en: 'The fundraising target the appeal is measured against.', ar: 'المبلغ المستهدف الذي تُقاس عليه الحملة.' } }
-      raised:      { type: number, label: { en: 'Raised', ar: 'المُحصّل' }, sortable: true, description: { en: 'Total settled donations against this appeal. Accumulated as gifts are paid — not a target you set.', ar: 'إجمالي التبرعات المسددة لهذه الحملة. يتراكم مع سداد التبرعات وليس رقماً تحدده.' } }
+      goal:        { type: money, currency: SAR, label: { en: 'Goal', ar: 'الهدف' }, sortable: true, description: { en: 'The fundraising target the appeal is measured against.', ar: 'المبلغ المستهدف الذي تُقاس عليه الحملة.' } }
+      # What the donor reads as "raised" is TWO amounts. `raised` is typed by the charity, and stays theirs:
+      # money this bot never saw. `raised_recorded` is kept by the platform from the paid donation records.
+      # The card and the list show their sum, `raised_total`. Never make `raised` itself the computed one: a
+      # computed field reads an absent part as 0, so the number the charity typed would be lost.
+      raised:          { type: money, currency: SAR, sortable: true, label: { en: 'Raised elsewhere', ar: 'محصّل خارج المحادثة' }, description: { en: 'Money this appeal received that has NO donation record here: cash, bank transfers, gifts from before. Typed by your team. Do not add gifts that are already recorded as donations — they are counted by themselves.', ar: 'مبالغ وصلت لهذه الحملة وليس لها سجل تبرع هنا: نقداً أو بتحويل بنكي أو من قبل. يكتبها فريقكم. لا تضيفوا تبرعات مسجّلة هنا، فهي تُحسب تلقائياً.' } }
+      raised_recorded: { type: money, currency: SAR, rollup: { from: donation, via: appeal_id, op: sum, field: amount, where: { stage: paid } }, label: { en: 'Paid donations', ar: 'التبرعات المسددة' }, description: { en: 'The sum of the paid donation records of this appeal. Kept by the platform.', ar: 'مجموع سجلات التبرع المسددة لهذه الحملة. تحسبه المنصة.' } }
+      raised_total:    { type: money, currency: SAR, sortable: true, formula: 'raised + raised_recorded', label: { en: 'Total raised', ar: 'إجمالي المُحصّل' }, description: { en: 'What donors see: raised elsewhere plus paid donations. Kept by the platform.', ar: 'ما يراه المتبرعون: المحصّل خارج المحادثة مع التبرعات المسددة. تحسبه المنصة.' } }
       category:    { type: select, options: [food, health, education, shelter, water], label: { en: 'Category', ar: 'التصنيف' } }
       # A donor gives to what they can see. Seeded via `generate:` so a pure-YAML
       # pack (which ships no binaries) still arrives with real imagery; an
       # unresolved marker OMITS the field rather than writing a broken ref.
       image:       { type: image,  label: { en: 'Photo', ar: 'صورة' } }
-    list:   [title_ar, goal, raised]
+    list:   [title_ar, goal, raised_total]
     search: { text: [title_ar, title_en, summary] }
     pipeline:
       stages:      [draft, active, closed]

@@ -106,6 +106,19 @@ steps:
         derive:
           amount:     '$coalesce($state.amount, $input.amount)'
           donor_name: '$coalesce($state.donor_name, $input.donor_name)'
+        # Another campaign at the summary: read its title again. Without this the card, the invoice and the
+        # receipt kept naming the first campaign while the gift counted for the new one.
+        before_each:
+          - if: '$in("appeal_id", $collect_changed)'
+            then:
+              - assign: { state.appeal_title: null }      # a failed read must not leave the old name
+              - do: record_get
+                args: { entity: appeal, record_id: '$state.appeal_id' }
+                bind: ap
+                outputs:
+                  ok:        [{ assign: { state.appeal_title: '$ap.fields.title_ar' } }]
+                  not_found: []      # no title → `check_resolved` says it is gone
+                  failed:    []
         fields:
           # `all: true` because appeals belong to the CHARITY, not to the donor.
           # Without it `record_list` scopes to the current contact and the picker
