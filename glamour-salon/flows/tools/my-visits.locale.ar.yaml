@@ -12,7 +12,7 @@ strings:
   btn_mine:       '🗓️ مواعيدي'
 
   visit_header:     '📅 الموعد رقم {ref}'
-  visit_body:       'مع {stylist} — {time}. بنذكّرك قبلها بيوم.'
+  visit_body:       'مع {stylist} — {time}.'
   btn_cancel_visit: '❌ إلغاء الموعد'
 
   rate_header:    '⭐ قيّمي زيارتك'

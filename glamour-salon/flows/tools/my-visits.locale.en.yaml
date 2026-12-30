@@ -12,7 +12,7 @@ strings:
   btn_mine:       '🗓️ My appointments'
 
   visit_header:     '📅 Appointment #{ref}'
-  visit_body:       'With {stylist} — {time}. We will remind you the day before.'
+  visit_body:       'With {stylist} — {time}.'
   btn_cancel_visit: '❌ Cancel it'
 
   rate_header:    '⭐ Rate your visit'

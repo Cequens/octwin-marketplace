@@ -67,11 +67,20 @@ steps:
                   - assign: { bay_label: '$bay.fields.name' }
           # The effective work area: the package's own, else what the triage decided.
           - assign: { area: '$coalesce($pkg_area, $state.work_area, "mechanical")' }
+          # The customer changed the package to one this bay cannot do — ask for a bay that can.
+          - if: '$state.bay_id != null && $bay.fields != null && $bay.fields.work_area != $area'
+            then:
+              - assign: { state.bay_id: null, state.bay_label: null, bay_label: null }
+          # The time belongs to one bay. Another bay: forget it, so the day and the time are asked again.
+          - if: '$state.slots_of != null && $state.bay_id != null && $state.slots_of != $state.bay_id'
+            then:
+              - assign: { state.slot_start: null, state.slot_day: null, state.slot_label: null, state.slot_minutes: null }
+          - assign: { state.slots_of: '$coalesce($state.bay_id, $state.slots_of)' }
         progress: '$lines($compact([
                      $t("book-service.progress.header"),
                      $pkg_label != null ? $t("book-service.progress.package", { package: $pkg_label }) : null,
                      $bay_label != null ? $t("book-service.progress.bay", { bay: $bay_label }) : null,
-                     $state.slot_label != null ? $t("book-service.progress.slot", { slot: $state.slot_label }) : null
+                     $state.slot_start != null && $state.slot_label != null ? $t("book-service.progress.slot", { slot: $state.slot_label }) : null
                    ]), "\n")'
         gap_instructions: 'Ask the customer for the next missing detail ({$collect_field}), one at a time, in their language. Re-call book-service once they answer. NEVER quote a repair price.'
         fields:
@@ -233,8 +242,7 @@ steps:
         header: '{$t("book-service.done_header")}'
         body: '$lines($compact([
                  $t("book-service.done_slot", { slot: $coalesce($state.slot_label, ""), bay: $coalesce($bay_label, "") }),
-                 $t("book-service.done_job", { ref: $job.record_number }),
-                 $t("book-service.done_note")
+                 $t("book-service.done_job", { ref: $job.record_number })
                ]), "\n")'
         buttons:
           - { title: '{$t("book-service.btn_garage")}', on_select: { invoke: my-garage } }

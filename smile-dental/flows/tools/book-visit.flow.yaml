@@ -103,11 +103,16 @@ steps:
               - if: '$dt.fields != null'
                 then:
                   - assign: { dent_label: '$dt.fields.name' }
+          # The time belongs to one dentist. Another dentist: forget it, so the day and the time are asked again.
+          - if: '$state.slots_of != null && $state.dentist_id != null && $state.slots_of != $state.dentist_id'
+            then:
+              - assign: { state.slot_start: null, state.slot_day: null, state.slot_label: null, state.slot_minutes: null }
+          - assign: { state.slots_of: '$coalesce($state.dentist_id, $state.slots_of)' }
         progress: '$lines($compact([
                      $t("book-visit.progress.header"),
                      $treat_label != null ? $t("book-visit.progress.treatment", { treatment: $treat_label }) : null,
                      $dent_label != null ? $t("book-visit.progress.dentist", { dentist: $dent_label }) : null,
-                     $state.slot_label != null ? $t("book-visit.progress.slot", { slot: $state.slot_label }) : null
+                     $state.slot_start != null && $state.slot_label != null ? $t("book-visit.progress.slot", { slot: $state.slot_label }) : null
                    ]), "\n")'
         gap_instructions: 'Ask the patient for the next missing detail ({$collect_field}), one at a time, in their language. Re-call book-visit once they answer. NEVER give clinical advice or diagnose.'
         fields:
@@ -236,8 +241,7 @@ steps:
         header: '{$t("book-visit.done_header")}'
         body: '$lines($compact([
                  $t("book-visit.done_body", { dentist: $coalesce($dent_label, ""), slot: $coalesce($state.slot_label, "") }),
-                 $t("book-visit.done_ref", { ref: $visit.record_number }),
-                 $t("book-visit.done_reminder")
+                 $t("book-visit.done_ref", { ref: $visit.record_number })
                ]), "\n")'
         buttons:
           - { title: '{$t("book-visit.btn_mine")}',       on_select: { invoke: my-visits } }

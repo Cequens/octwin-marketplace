@@ -52,7 +52,7 @@ strings:
   day_slots:             '{count} free times'
   label.slot:            'New time'
   no_slots:          'This doctor has no times available soon. Please try later.'
-  rescheduled:       '🔄 Your appointment has been moved. We will remind you before the new time.'
+  rescheduled:       '🔄 Your appointment has been moved. New time: {slot}'
   reschedule_failed: 'Sorry, we could not move the appointment (was the new time just taken?). Try another one.'
   not_movable:        "This appointment can't be moved — it is already done, cancelled or in the past. Would you like to book a new one?"
   button.book_new:    '📅 Book a new time'

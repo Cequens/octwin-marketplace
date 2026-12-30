@@ -40,7 +40,6 @@ strings:
   done_header:      '✅ Your appointment is booked'
   done_slot:        '🕐 {slot} — 🏭 {bay}'
   done_job:         '🧾 Job card number: #{ref}'
-  done_note:        '⏰ We will send you a reminder before the appointment.'
   done_no_job:      '⚠️ The appointment is booked, but we could not open the job card automatically — customer service will open it by hand.'
   btn_garage:       '🚗 My cars'
   btn_more:         '🔧 Other packages'

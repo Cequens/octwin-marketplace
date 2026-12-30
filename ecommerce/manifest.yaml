@@ -12,7 +12,7 @@
 # byte-faithful widget simulation on web.
 
 id:          ecommerce
-version:     '1.7.0'
+version:     '1.7.1'
 description: 'Meta-commerce demo — catalog, product cards, cart, and checkout on WhatsApp + web.'
 
 # Marketplace presentation — how this pack appears in the console catalog a
@@ -101,13 +101,6 @@ agents:
       - orders
     instructions:
       - file: prompts/identity.md
-    working_memory:
-      populate: |-
-        # Shopper
-        - Channel: {{channel.kind}}
-        - Name: {{channel.display_name}}
-        - Language: {{channel.lang}}
-        - Handle: {{channel.from}}
 
 # ONE failure card for every flow: it answers any `failed` port a step leaves out (which used to throw into the
 # generic apology). "Start again" re-opens the flow that failed (`$self`) — honestly named, since answers already

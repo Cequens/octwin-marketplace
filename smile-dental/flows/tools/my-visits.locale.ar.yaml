@@ -19,7 +19,7 @@ strings:
   btn_mine:      '📋 مواعيدي'
 
   visit_header:     '🗓️ الموعد رقم {ref}'
-  visit_body:       'مع {dentist} — {slot}. سنذكّرك قبله بيوم.'
+  visit_body:       'مع {dentist} — {slot}.'
   btn_cancel_visit: '❌ إلغاء الموعد'
 
   rate_header:   '⭐ قيّم زيارتك'

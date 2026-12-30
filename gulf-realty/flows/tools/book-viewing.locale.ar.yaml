@@ -44,7 +44,7 @@ strings:
   lead_note:        'حجز معاينة {slot} مع {advisor}.'
   # Double-quoted so `\n` is a REAL newline (a single-quoted YAML scalar would
   # emit the two characters verbatim).
-  success:          "✅ تم تأكيد المعاينة مع {advisor} — {slot}.\nرقم الحجز: {ref}\n⏰ ستصلك رسالة تذكير قبل الموعد."
+  success:          "✅ تم تأكيد المعاينة مع {advisor} — {slot}.\nرقم الحجز: {ref}"
   slot_taken:       '⚠️ للأسف تم حجز هذا الموعد قبل لحظات. اختر موعداً آخر وسنكمل الحجز.'
   aborted:          'تم إلغاء الحجز. تحت أمرك في أي وقت 🌟'
   no_slots:   'عذراً، لا تتوفر مواعيد مع هذا المستشار حالياً. اختر مستشاراً آخر، أو استعرض المشاريع الأخرى.'

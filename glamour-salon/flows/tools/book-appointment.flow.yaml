@@ -67,6 +67,16 @@ steps:
               - if: '$st.fields != null'
                 then:
                   - assign: { st_label: '$st.fields.name' }
+          # The client chose a treatment this stylist does not do — ask for a stylist who does. (A stylist
+          # with no specialties filled in is left alone: nobody said what she does not do.)
+          - if: '$state.stylist_id != null && $tr_category != null && $length($coalesce($st.fields.specialties, [])) > 0 && !$in($tr_category, $st.fields.specialties)'
+            then:
+              - assign: { state.stylist_id: null, state.st_label: null, st_label: null }
+          # The time belongs to one stylist. Another stylist: forget it, so the day and the time are asked again.
+          - if: '$state.slots_of != null && $state.stylist_id != null && $state.slots_of != $state.stylist_id'
+            then:
+              - assign: { state.slot_start: null, state.slot_day: null, state.slot_label: null }
+          - assign: { state.slots_of: '$coalesce($state.stylist_id, $state.slots_of)' }
         # `retry_note` is set by the recovery steps below and carried here rather than
         # rendered on its own: the accumulator keeps only the LAST render of a turn, so a
         # separate warning card followed by this picker would show the picker alone.
@@ -77,7 +87,7 @@ steps:
                      $t("book-appointment.progress.header"),
                      $tr_label != null ? $t("book-appointment.progress.treatment", { treatment: $tr_label }) : null,
                      $st_label != null ? $t("book-appointment.progress.stylist", { stylist: $st_label }) : null,
-                     $state.slot_label != null ? $t("book-appointment.progress.slot", { slot: $state.slot_label }) : null
+                     $state.slot_start != null && $state.slot_label != null ? $t("book-appointment.progress.slot", { slot: $state.slot_label }) : null
                    ]), "\n")'
         gap_instructions: 'Ask the client for the next missing detail ({$collect_field}), one at a time, in her language. Re-call book-appointment once she answers. Never give beauty or medical advice.'
         fields:
@@ -209,8 +219,7 @@ steps:
         header: '{$t("book-appointment.done_header")}'
         body: '$lines($compact([
                  $t("book-appointment.done_body", { stylist: $coalesce($st_label, ""), slot: $coalesce($state.slot_label, "") }),
-                 $t("book-appointment.done_ref", { ref: $appt.record_number }),
-                 $t("book-appointment.done_note")
+                 $t("book-appointment.done_ref", { ref: $appt.record_number })
                ]), "\n")'
         buttons:
           - { title: '{$t("book-appointment.btn_mine")}',     on_select: { invoke: my-visits } }
@@ -230,7 +239,8 @@ steps:
 
   # Clear the chosen time only — treatment and stylist survive, so she re-picks one thing.
   reoffer_slot:
-    - assign: { state: '$merge($state, { slot_start: null, slot_label: null })' }
+    # The day goes too: when the lost time was the last one that day, the old day would offer nothing.
+    - assign: { state: '$merge($state, { slot_start: null, slot_day: null, slot_label: null })' }
     - note: 'That time did not hold — showing her the available times again. The appointment is NOT booked.'
     - goto: collect_fields
 

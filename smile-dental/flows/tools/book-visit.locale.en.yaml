@@ -48,7 +48,6 @@ strings:
   done_header:       '✅ Your appointment is confirmed'
   done_body:         '👩‍⚕️ {dentist} — 🕐 {slot}'
   done_ref:          '🧾 Booking number: #{ref}'
-  done_reminder:     '⏰ We will remind you the day before and again two hours ahead.'
   btn_mine:          '📋 My appointments'
   btn_treatments:    '🦷 Treatments'
   slot_taken:        '⚠️ Sorry, that time was booked moments ago. Pick another one and we will carry on.'

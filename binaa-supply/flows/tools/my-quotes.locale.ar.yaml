@@ -2,10 +2,19 @@ flow_id: my-quotes
 
 strings:
   header:        '📄 طلباتي'
-  intro:         'عندك {count} طلب. اضغط أي طلب لتصفح أسعار جديدة.'
+  intro:         'عندك {count} طلب. اضغط أي طلب لعرض تفاصيله.'
   cta:           'اختر طلب'
   row_title:     '{ref} · {material}'
   row_qty:       '{qty} {unit}'
+
+  # One request, opened from its row.
+  d_header:      '🧾 الطلب رقم {ref}'
+  d_stage:       '📌 الحالة: {stage}'
+  d_material:    '🧱 الصنف: {material}'
+  d_qty:         '🔢 الكمية: {qty} {unit}'
+  d_total:       '💰 الإجمالي: {total}'
+  d_site:        '📍 التسليم: {site}'
+  btn_mine:      '📄 طلباتي'
 
   none_header:   '📄 ما عندك طلبات بعد'
   none_body:     'تقدر تتصفح الأسعار أو تسجّل طلب عرض سعر وبنرجع لك بعرض معتمد.'

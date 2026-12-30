@@ -38,7 +38,6 @@ strings:
   done_header:   '✅ تم تأكيد موعدك'
   done_body:     '👩‍🎨 {stylist} — 🕐 {slot}'
   done_ref:      '🧾 رقم الحجز: #{ref}'
-  done_note:     '⏰ بنرسل لك تذكيراً قبل الموعد بيوم.'
   btn_mine:      '🗓️ مواعيدي'
   btn_services:  '💅 خدمات أخرى'
   # Two failures, two strings — they shared one line until 2026-08-08, which told a

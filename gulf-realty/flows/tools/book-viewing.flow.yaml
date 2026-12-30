@@ -63,11 +63,21 @@ steps:
           # re-evaluated into it — the one string the row is already displaying. Carry the
           # id (slot_start, backfilled by the engine) and re-read the label here instead.
           # See the platform KB, craft-flows "Bind identifiers, not labels". Guarded on
-          # slot_label so this costs ONE slot_list for the whole run, and `$merge($state, …)`
+          # slot_label, so a turn that does not touch the time costs no slot_list, and `$merge($state, …)`
           # carries it through the approve_apply suspend into the preview / the lead note /
           # the success card. It is never stored on the booking — a stored copy of the time
           # goes stale on any move made outside this flow; a list reads `slot_start`.
-          - if: '$state.slot_start != null && $state.slot_label == null'
+          # The time belongs to one advisor. Another advisor: forget it, so the day and the time are asked again.
+          - if: '$state.slots_of != null && $state.advisor_id != null && $state.slots_of != $state.advisor_id'
+            then:
+              - assign: { state.slot_start: null, state.slot_day: null, state.slot_label: null, state.slot_minutes: null, state.retry_note: null }
+          - assign: { state.slots_of: '$coalesce($state.advisor_id, $state.slots_of)' }
+          # Another time makes both stale: forget them, so the read below runs again (KB craft-collect,
+          # "When an answer changes"). Without it the card named the OLD time while the viewing took the new one.
+          - if: '$in("slot_start", $collect_changed)'
+            then:
+              - assign: { state.slot_label: null, state.slot_minutes: null }
+          - if: '$state.advisor_id != null && $state.slot_start != null && $state.slot_label == null'
             then:
               - do: slot_list
                 args: { resource_record_id: '$state.advisor_id' }
@@ -78,14 +88,20 @@ steps:
                     - if: '$hit != null'
                       then:
                         - assign:
-                            state: '$merge($state, { slot_minutes: $hit.slot_minutes, slot_label: $format_date($hit.local_date + "T" + $hit.local_time, "day_time") })'
-                  empty:  []
+                            state: '$merge($state, { retry_note: null, slot_minutes: $hit.slot_minutes, slot_label: $format_date($hit.local_date + "T" + $hit.local_time, "day_time") })'
+                      # Somebody else took it while the buyer was still answering — say so (`progress:`
+                      # carries the note) and ask the day and the time again.
+                      else:
+                        - assign: { state.slot_start: null, state.slot_day: null, state.retry_note: '$t("book-viewing.slot_taken")' }
+                  empty:
+                    - assign: { state.slot_start: null, state.slot_day: null, state.retry_note: '$t("book-viewing.slot_taken")' }
                   failed: []
         progress: '$lines($compact([
+                     $state.retry_note,
                      $t("book-viewing.progress.header"),
                      $dev_label != null ? $t("book-viewing.progress.project", { project: $dev_label }) : null,
                      $advisor_label != null ? $t("book-viewing.progress.advisor", { advisor: $advisor_label }) : null,
-                     $state.slot_label != null ? $t("book-viewing.progress.slot", { slot: $state.slot_label }) : null
+                     $state.slot_start != null && $state.slot_label != null ? $t("book-viewing.progress.slot", { slot: $state.slot_label }) : null
                    ]), "\n")'
         gap_instructions: 'Ask the buyer for the next missing detail ({$collect_field}), one at a time, in their language. Re-call book-viewing once they answer.'
         fields:
@@ -163,7 +179,9 @@ steps:
             required: false
             label:    '$t("book-viewing.label.name")'
             describe: "The buyer's full name for the site-access pass."
-        complete: [{ goto: confirm }]
+        complete:
+          - assign: { state.retry_note: null }      # said once
+          - goto: confirm
 
   confirm:
     - assign:

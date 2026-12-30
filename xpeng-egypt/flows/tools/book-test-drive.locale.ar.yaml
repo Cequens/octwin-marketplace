@@ -40,12 +40,12 @@ strings:
   first_days_desc: 'أقرب الأيام'
 
   f_name:  'اسمك الكريم؟'
-  f_phone: 'رقم تليفونك؟ (للتأكيد والتذكير)'
+  f_phone: 'رقم تليفونك؟ (للتأكيد)'
 
   c_title:         'تم تأكيد تجربة القيادة 🚗'
   confirmed_line:  'حجزنا لك تجربة القيادة بنجاح!'
   any_model:       'حسب اختيارك في الفرع'
-  reminder_note:   'هنفكّرك قبل الموعد بـ ٢٤ ساعة وبساعتين.'
+  booking_ref:     'رقم الحجز: {ref}'
   photo_caption:   'فرع {branch} — مستنينك 👇'
 
   btn_other_time:   '📅 اختار موعد تاني'

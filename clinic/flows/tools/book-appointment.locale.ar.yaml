@@ -56,9 +56,7 @@ strings:
   confirm_title:      'تأكيد الحجز ✅'
   cancel_title:       'إلغاء ❌'
 
-  # Reminder card (delivered T-24h / T-2h)
-
-  success:    '✅ تم تأكيد حجزك مع {doctor} يوم {slot}. هنفكّرك قبل الموعد.'
+  success:    "✅ تم تأكيد حجزك مع {doctor} يوم {slot}.\nرقم الحجز: {ref}"
   slot_taken: 'للأسف الموعد ده اتحجز للتو. تحب تختار موعد تاني؟'
   aborted:    'تمام، ألغينا الحجز. لو حبيت تحجز تاني قولّي.'
   no_slots:   'معلش، مفيش مواعيد متاحة للدكتور ده حالياً.'

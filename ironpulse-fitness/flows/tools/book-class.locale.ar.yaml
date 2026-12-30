@@ -40,7 +40,7 @@ strings:
   done_header:    '✅ تم حجز مقعدك'
   done_body:      '🏋️ {class} مع {trainer} — 🕐 {slot}'
   done_ref:       '🎟️ رقم الحجز: #{ref}'
-  done_arrive:    '⏰ احضر ١٠ دقائق قبل البداية، وسنرسل لك تذكيراً قبل الحصة بيوم ثم بساعتين.'
+  done_arrive:    '⏰ احضر قبل البداية بـ ١٠ دقائق.'
   btn_mine:       '🗓️ حصصي'
   btn_classes:    '🏋️ حصص أخرى'
   btn_retry:      '🕐 مواعيد أخرى'

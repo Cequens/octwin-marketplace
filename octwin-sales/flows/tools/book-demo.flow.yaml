@@ -68,8 +68,9 @@ steps:
   intake:
     - collect:
         # The card that opens the form, in our words — not the platform's "Tap below… · Open form". When the
-        # details came with the flow (the page form), the form is only the time, and the card says so.
-        form_body: '$state.name != null && $state.email != null ? $t("book-demo.form_body_time") : $t("book-demo.form_body")'
+        # details came with the flow (the page form), the form is only the time, and the card says so. After a
+        # lost race it says THAT first: the card is all the visitor reads before opening the form again.
+        form_body: '$state.taken == true ? $t("book-demo.taken") : ($state.name != null && $state.email != null ? $t("book-demo.form_body_time") : $t("book-demo.form_body"))'
         form_cta:  '$state.name != null && $state.email != null ? $t("book-demo.form_cta_time") : $t("book-demo.form_cta")'
         fields:
           - field: name
@@ -129,7 +130,9 @@ steps:
             required: false
             label: '$t("book-demo.ask_notes")'
         # A correction typed at the summary comes back through here, and only what changed is asked.
-        complete: [{ goto: confirm }]
+        complete:
+          - assign: { state.taken: null }      # said once — a later correction is not a lost race
+          - goto: confirm
 
   confirm:
     - use: approve_apply

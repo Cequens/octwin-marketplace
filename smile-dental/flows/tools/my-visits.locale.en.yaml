@@ -19,7 +19,7 @@ strings:
   btn_mine:      '📋 My appointments'
 
   visit_header:     '🗓️ Appointment #{ref}'
-  visit_body:       'With {dentist} — {slot}. We will remind you the day before.'
+  visit_body:       'With {dentist} — {slot}.'
   btn_cancel_visit: '❌ Cancel it'
 
   rate_header:   '⭐ Rate your visit'

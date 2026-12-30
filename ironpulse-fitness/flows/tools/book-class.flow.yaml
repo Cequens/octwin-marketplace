@@ -104,6 +104,15 @@ steps:
               - if: '$tr.fields != null'
                 then:
                   - assign: { trainer_label: '$tr.fields.name' }
+          # The member changed the class to one this trainer does not teach — ask for a trainer who does.
+          - if: '$state.trainer_id != null && $tr.fields != null && $class_discipline != null && $tr.fields.specialty != $class_discipline'
+            then:
+              - assign: { state.trainer_id: null, state.trainer_label: null, trainer_label: null }
+          # The time belongs to one trainer. Another trainer: forget it, so the day and the time are asked again.
+          - if: '$state.slots_of != null && $state.trainer_id != null && $state.slots_of != $state.trainer_id'
+            then:
+              - assign: { state.slot_start: null, state.slot_day: null, state.slot_label: null, state.slot_minutes: null, state.remaining: null }
+          - assign: { state.slots_of: '$coalesce($state.trainer_id, $state.slots_of)' }
           # The plan row ships its id only — a tap id carries identifiers, not display
           # strings (BACKLOG.md, the 200-code-point list-row cap). Re-read the name so
           # the preview can name the plan and `after_booking` can file it on the lead.
@@ -123,7 +132,7 @@ steps:
                      $t("book-class.progress.header"),
                      $class_label != null ? $t("book-class.progress.class", { class: $class_label }) : null,
                      $trainer_label != null ? $t("book-class.progress.trainer", { trainer: $trainer_label }) : null,
-                     $state.slot_label != null ? $t("book-class.progress.slot", { slot: $state.slot_label }) : null
+                     $state.slot_start != null && $state.slot_label != null ? $t("book-class.progress.slot", { slot: $state.slot_label }) : null
                    ]), "\n")'
         gap_instructions: 'Ask the member for the next missing detail ({$collect_field}), one at a time, in their language. Re-call book-class once they answer. Never give training or medical advice.'
         fields:
@@ -211,15 +220,10 @@ steps:
         cancel_title:  '{$t("book-class.cancel_title")}'
         apply:         commit
         abort:         aborted
-        # Neither approve nor decline (a typed reply, an agent resume, a stale tap)
-        # → re-enter THIS step: re-render the card and pause on a FRESH token.
-        # It used to point at `collect_fields`, which looks like it lets the member
-        # amend a field mid-preview but cannot: every field is guarded
-        # `when: $state.x == null` and by now the bag is full, so collect completes
-        # asking nothing, `goto: confirm` re-renders, and the card the member is
-        # looking at is orphaned. Tap again → "انتهت صلاحيته", forever. Same shape as
-        # `heshamrabea/flows/tools/book.flow.yaml` and `clinic`'s confirm_cancel.
-        on_other:      confirm
+        # Another class at the summary, or a tap on an older trainer row, goes back through the questions:
+        # `before_each` reads the names again and drops a trainer or a time that no longer fits. Nothing
+        # changed → nothing is asked and the same summary is drawn again.
+        on_other:      collect_fields
         memory_note:   'Seat NOT reserved yet — awaiting the member''s ✅.'
 
   commit:

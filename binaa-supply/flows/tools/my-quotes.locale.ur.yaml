@@ -2,10 +2,19 @@ flow_id: my-quotes
 
 strings:
   header:        '📄 میری درخواستیں'
-  intro:         'آپ کی {count} درخواستیں ہیں۔ نئی قیمتیں دیکھنے کے لیے کسی پر دبائیں۔'
+  intro:         'آپ کی {count} درخواستیں ہیں۔ تفصیل دیکھنے کے لیے کسی پر دبائیں۔'
   cta:           'درخواست منتخب کریں'
   row_title:     '{ref} · {material}'
   row_qty:       '{qty} {unit}'
+
+  # One request, opened from its row.
+  d_header:      '🧾 درخواست نمبر {ref}'
+  d_stage:       '📌 حالت: {stage}'
+  d_material:    '🧱 شے: {material}'
+  d_qty:         '🔢 مقدار: {qty} {unit}'
+  d_total:       '💰 کل: {total}'
+  d_site:        '📍 ترسیل: {site}'
+  btn_mine:      '📄 میری درخواستیں'
 
   none_header:   '📄 ابھی کوئی درخواست نہیں'
   none_body:     'آپ قیمتوں کی فہرست دیکھ سکتے ہیں یا قیمت کی درخواست درج کروا سکتے ہیں، اور ہم منظور شدہ قیمت کے ساتھ رابطہ کریں گے۔'

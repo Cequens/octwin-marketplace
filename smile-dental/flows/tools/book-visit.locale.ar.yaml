@@ -48,7 +48,6 @@ strings:
   done_header:       '✅ تم تأكيد موعدك'
   done_body:         '👩‍⚕️ {dentist} — 🕐 {slot}'
   done_ref:          '🧾 رقم الحجز: #{ref}'
-  done_reminder:     '⏰ بنرسل لك تذكيراً قبل الموعد بيوم وبساعتين.'
   btn_mine:          '📋 مواعيدي'
   btn_treatments:    '🦷 الإجراءات'
   slot_taken:        '⚠️ للأسف تم حجز هذا الموعد قبل لحظات. اختر موعداً آخر ونكمل.'

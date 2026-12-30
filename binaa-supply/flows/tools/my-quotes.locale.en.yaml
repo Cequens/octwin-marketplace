@@ -2,10 +2,19 @@ flow_id: my-quotes
 
 strings:
   header:        '📄 My requests'
-  intro:         'You have {count} request(s). Tap any one to browse fresh prices.'
+  intro:         'You have {count} request(s). Tap one to see its details.'
   cta:           'Pick a request'
   row_title:     '{ref} · {material}'
   row_qty:       '{qty} {unit}'
+
+  # One request, opened from its row.
+  d_header:      '🧾 Request number {ref}'
+  d_stage:       '📌 Status: {stage}'
+  d_material:    '🧱 Item: {material}'
+  d_qty:         '🔢 Quantity: {qty} {unit}'
+  d_total:       '💰 Total: {total}'
+  d_site:        '📍 Delivery: {site}'
+  btn_mine:      '📄 My requests'
 
   none_header:   '📄 No requests yet'
   none_body:     'You can browse the price list or file a quote request, and we will come back with an approved price.'

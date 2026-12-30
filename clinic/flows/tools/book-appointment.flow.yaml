@@ -54,10 +54,21 @@ steps:
           # re-evaluated into it — the one string the row is already displaying — which
           # took the id to 220. Carry the id (slot_start, backfilled by the engine) and
           # re-read the label here instead. See the platform KB, craft-flows "Bind
-          # identifiers, not labels". Guarded on slot_label so this costs ONE slot_list
-          # for the whole run, and `$merge($state, …)` is what carries it through the
-          # approve_apply suspend into commit_booking / the reminders / the success card.
-          - if: '$state.slot_start != null && $state.slot_label == null'
+          # identifiers, not labels". Guarded on slot_label, so a turn that does not touch
+          # the time costs no slot_list, and `$merge($state, …)` is what carries it through the
+          # approve_apply suspend into commit_booking / the success card.
+          # The time belongs to one doctor. Another doctor: forget it, so the day and the time are asked again.
+          - if: '$state.slots_of != null && $state.doctor_id != null && $state.slots_of != $state.doctor_id'
+            then:
+              - assign: { state.slot_start: null, state.slot_day: null, state.slot_label: null, state.slot_minutes: null, state.branch_id: null, state.retry_note: null }
+          - assign: { state.slots_of: '$coalesce($state.doctor_id, $state.slots_of)' }
+          # Another time makes all three stale: forget them, so the read below runs again (KB craft-collect,
+          # "When an answer changes"). Without it the card named the OLD time and branch while the booking
+          # took the new one.
+          - if: '$in("slot_start", $collect_changed)'
+            then:
+              - assign: { state.slot_label: null, state.branch_id: null, state.slot_minutes: null }
+          - if: '$state.doctor_id != null && $state.slot_start != null && $state.slot_label == null'
             then:
               - do: slot_list
                 args: { resource_record_id: '$state.doctor_id' }
@@ -68,10 +79,15 @@ steps:
                     - if: '$hit != null'
                       then:
                         - assign:
-                            state: '$merge($state, { slot_minutes: $hit.slot_minutes, branch_id: $hit.meta.branch, slot_label: $lines($compact([$format_date($hit.local_date + "T" + $hit.local_time, "day_time"), $loc($hit.meta.branch_label)]), " — ") })'
-                  empty:  []
+                            state: '$merge($state, { retry_note: null, slot_minutes: $hit.slot_minutes, branch_id: $hit.meta.branch, slot_label: $lines($compact([$format_date($hit.local_date + "T" + $hit.local_time, "day_time"), $loc($hit.meta.branch_label)]), " — ") })'
+                      # Somebody else took it while the patient was still answering — say so (`progress:`
+                      # carries the note) and ask the day and the time again.
+                      else:
+                        - assign: { state.slot_start: null, state.slot_day: null, state.retry_note: '$t("book-appointment.slot_taken")' }
+                  empty:
+                    - assign: { state.slot_start: null, state.slot_day: null, state.retry_note: '$t("book-appointment.slot_taken")' }
                   failed: []
-        progress: '$lines($compact([$t("book-appointment.progress.header"), $doctor_label != null ? $t("book-appointment.progress.doctor", { doctor: $doctor_label }) : null, $state.slot_label != null ? $t("book-appointment.progress.slot", { slot: $state.slot_label }) : null, $state.for_whom != null ? $t("book-appointment.progress.for_whom", { who: ($state.for_whom == "dependent" ? $coalesce($state.dependent_name, $t("book-appointment.for_whom.dependent")) : $t("book-appointment.for_whom.self")) }) : null]), "\n")'
+        progress: '$lines($compact([$state.retry_note, $t("book-appointment.progress.header"), $doctor_label != null ? $t("book-appointment.progress.doctor", { doctor: $doctor_label }) : null, $state.slot_start != null && $state.slot_label != null ? $t("book-appointment.progress.slot", { slot: $state.slot_label }) : null, $state.for_whom != null ? $t("book-appointment.progress.for_whom", { who: ($state.for_whom == "dependent" ? $coalesce($state.dependent_name, $t("book-appointment.for_whom.dependent")) : $t("book-appointment.for_whom.self")) }) : null]), "\n")'
         # The card that opens the form (web sheet / WhatsApp form): the clinic's words, not the platform's
         # "Open form". form_cta is also the web sheet's title; WhatsApp cuts the button at 20 characters.
         form_body: '$t("book-appointment.form_body")'
@@ -152,7 +168,9 @@ steps:
             required: false
             label:    '$t("book-appointment.label.insurance")'
             describe: 'Insurance company (TPA), e.g. GlobeMed — may be pre-filled from an insurance-card photo.'
-        complete: [ { goto: confirm_booking } ]
+        complete:
+          - assign: { state.retry_note: null }      # said once
+          - goto: confirm_booking
 
   confirm_booking:
     - assign:
@@ -250,7 +268,7 @@ steps:
     # them, and moves or stops them with the booking, from every door.
     - render:
         render_intent: text_card
-        body: '{$t("book-appointment.success", { doctor: $coalesce($doctor_label, ""), slot: $coalesce($state.slot_label, "") })}'
+        body: '{$t("book-appointment.success", { doctor: $coalesce($doctor_label, ""), slot: $coalesce($state.slot_label, ""), ref: $appt.record_number })}'
       memory_note: 'Booked appointment {$appt.record_id}'
       data: { appointment_id: '$appt.record_id' }
     - end: applied

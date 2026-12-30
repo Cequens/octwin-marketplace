@@ -44,7 +44,7 @@ strings:
   lead_note:        'Viewing booked for {slot} with {advisor}.'
   # Double-quoted so `\n` is a REAL newline (a single-quoted YAML scalar would
   # emit the two characters verbatim).
-  success:          "✅ Your viewing with {advisor} is confirmed — {slot}.\nBooking number: {ref}\n⏰ You will get a reminder before the appointment."
+  success:          "✅ Your viewing with {advisor} is confirmed — {slot}.\nBooking number: {ref}"
   slot_taken:       '⚠️ Sorry, that time was booked moments ago. Pick another one and we will finish the booking.'
   aborted:          'The booking is cancelled. We are here whenever you need us 🌟'
   no_slots:   'Sorry, this advisor has no viewing times available right now. Choose another advisor, or browse the other projects.'

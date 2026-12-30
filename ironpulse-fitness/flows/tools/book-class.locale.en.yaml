@@ -40,7 +40,7 @@ strings:
   done_header:    '✅ Your place is booked'
   done_body:      '🏋️ {class} with {trainer} — 🕐 {slot}'
   done_ref:       '🎟️ Booking number: #{ref}'
-  done_arrive:    '⏰ Arrive 10 minutes before the start. We will remind you the day before and again two hours ahead.'
+  done_arrive:    '⏰ Arrive 10 minutes before the start.'
   btn_mine:       '🗓️ My classes'
   btn_classes:    '🏋️ Other classes'
   btn_retry:      '🕐 Other times'

@@ -305,7 +305,7 @@ steps:
     - render:
         render_intent: detail_card
         header: '{$t("book-test-drive.c_title")}'
-        body: "$lines([ '✅ ' + $t('book-test-drive.confirmed_line'), '', '🏢 ' + $state.branch_name, '📅 ' + $coalesce($state.slot_label, $format_date($state.slot_start, 'day_time', null, 'Africa/Cairo')), '🚗 ' + $coalesce($state.model_name, $state.model_code, $t('book-test-drive.any_model')), '👤 ' + $state.name, '', '🔔 ' + $t('book-test-drive.reminder_note') ])"
+        body: "$lines([ '✅ ' + $t('book-test-drive.confirmed_line'), '', '🏢 ' + $state.branch_name, '📅 ' + $coalesce($state.slot_label, $format_date($state.slot_start, 'day_time', null, 'Africa/Cairo')), '🚗 ' + $coalesce($state.model_name, $state.model_code, $t('book-test-drive.any_model')), '👤 ' + $state.name, '', '🧾 ' + $t('book-test-drive.booking_ref', { ref: $booking.record_number }) ])"
         buttons:
           - { title: '{$t("xpeng-egypt.cta_browse")}', on_select: { invoke: browse-models } }
       memory_note: 'Test drive booked at {$state.branch_name} for {$coalesce($state.slot_label, $format_date($state.slot_start, "day_time", null, "Africa/Cairo"))} ({$state.phone}).'

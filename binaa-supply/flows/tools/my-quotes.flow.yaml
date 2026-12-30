@@ -1,5 +1,10 @@
 # my-quotes — the caller's own RFQs and where each one has got to.
 #
+# TWO MODES, decided by whether `quote_id` arrived (the shape of nakhla-giving's `my-donations`):
+#   absent  → the list
+#   present → that one request, with its details and the ways onward
+# Every row used to open the PRICE LIST — a customer who tapped their request never saw it.
+#
 # Purely LOCAL: reads the xrm records, no integration call. The stage shown here is
 # whatever the last inbound webhook set, so this is where seam 4 becomes visible to
 # the customer — they see "شُحن" because someone edited a cell in the workbook.
@@ -8,13 +13,29 @@ flow_id:     my-quotes
 version:     1
 description: The caller's own quote requests and their current status. Call on "طلباتي" / "وين وصل طلبي" / "my quotes" / a status question.
 
-input: {}
+input:
+  # The record ID, never the number on the row: `record_get` finds by `record_id:`, and only among the
+  # caller's own records.
+  quote_id:
+    type:     string
+    optional: true
+    describe: 'A request reference — ONLY from a row the customer tapped, never anything they typed.'
 
 entry:
   - else: true
-    goto: load
+    goto: route
 
 steps:
+
+  route:
+    - if: '$input.quote_id == null'
+      goto: load
+    - do: record_get
+      args: { entity: quote, record_id: '$input.quote_id' }
+      bind: quote
+      outputs:
+        ok:        [{ goto: detail }]
+        not_found: [{ goto: load }]     # gone, or not theirs — they asked for their requests either way
 
   load:
     - do: record_list
@@ -29,12 +50,12 @@ steps:
   show:
     - assign:
         rows: '$map($quotes.rows, {
+                 id:       $item.id,
                  ref:      $item.record_number,
                  material: $item.fields.material_name,
                  qty:      $item.fields.qty,
                  unit:     $coalesce($item.fields.unit, ""),
                  total:    $item.fields.total,
-                 currency: "SAR",
                  stage:    $enum_label($item.stage, "stage")
                })'
     - render:
@@ -48,10 +69,32 @@ steps:
           description: '$lines($compact([
                           $item.stage,
                           $item.qty != null ? $t("my-quotes.row_qty", { qty: $item.qty, unit: $item.unit }) : null,
-                          $item.total != null ? $format_money_field($item.total, $item.currency) : null
+                          $coalesce($item.total.value, 0) > 0 ? $format_money_field($item.total, "SAR") : null
                         ]), " · ")'
-          on_select:   { invoke: price-list }
+          on_select:   { invoke: "$self", with: { quote_id: '$item.id' } }
       memory_note: 'Listed {$length($rows)} quote(s) for this contractor.'
+    - end: applied
+
+  # ── one request ───────────────────────────────────────────────────────────
+  # A request the desk has not priced holds a total of 0 (`request-quote` saves the line total either
+  # way), so "has a price" is `total > 0`, not `total != null`.
+  detail:
+    - render:
+        render_intent: detail_card
+        header: '{$t("my-quotes.d_header", { ref: $quote.record_number })}'
+        body: '$lines($compact([
+                 $t("my-quotes.d_stage",    { stage: $enum_label($quote.stage, "stage") }),
+                 $t("my-quotes.d_material", { material: $quote.fields.material_name }),
+                 $t("my-quotes.d_qty",      { qty: $quote.fields.qty, unit: $coalesce($quote.fields.unit, "") }),
+                 $coalesce($quote.fields.total.value, 0) > 0 ? $t("my-quotes.d_total", { total: $format_money_field($quote.fields.total, "SAR") }) : null,
+                 $coalesce($quote.fields.site_name, "") != "" ? $t("my-quotes.d_site", { site: $quote.fields.site_name }) : null
+               ]), "\n")'
+        buttons:
+          - { title: '{$t("my-quotes.btn_mine")}',   on_select: { invoke: "$self" } }
+          - { title: '{$t("my-quotes.btn_prices")}', on_select: { invoke: price-list } }
+          - { title: '{$t("my-quotes.btn_rfq")}',    on_select: { invoke: request-quote } }
+      memory_note: 'Showed request {$quote.record_number} — {$quote.fields.material_name}, stage {$quote.stage}.'
+      data: { reference: '$quote.record_number', stage: '$quote.stage' }
     - end: applied
 
   none:

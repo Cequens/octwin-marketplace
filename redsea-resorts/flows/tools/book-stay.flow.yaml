@@ -53,10 +53,15 @@ steps:
                       rate_bb:      '$rm.fields.nightly_bb.value / $rm.fields.nightly_bb.offset'
                       rate_hb:      '$rm.fields.nightly_hb.value / $rm.fields.nightly_hb.offset'
                       rate_ai:      '$rm.fields.nightly_ai.value / $rm.fields.nightly_ai.offset'
+          # The time belongs to one room type. Another room type: forget it, so the arrival date is asked again.
+          - if: '$state.slots_of != null && $state.room_id != null && $state.slots_of != $state.room_id'
+            then:
+              - assign: { state.slot_start: null, state.slot_label: null, state.slot_minutes: null }
+          - assign: { state.slots_of: '$coalesce($state.room_id, $state.slots_of)' }
         progress: '$lines($compact([
                      $t("book-stay.progress.header"),
                      $room_label != null ? $t("book-stay.progress.room", { room: $room_label }) : null,
-                     $state.slot_label != null ? $t("book-stay.progress.arrival", { arrival: $state.slot_label }) : null
+                     $state.slot_start != null && $state.slot_label != null ? $t("book-stay.progress.arrival", { arrival: $state.slot_label }) : null
                    ]), "\n")'
         gap_instructions: 'Ask the guest for the next detail ({$collect_field}) in one short line, in the language the customer writes in. Re-call book-stay once they answer. NEVER quote a nightly rate or a total yourself.'
         fields:

@@ -40,12 +40,12 @@ strings:
   first_days_desc: 'The nearest days'
 
   f_name:  'Your name?'
-  f_phone: 'Your phone number? (for confirmation & reminders)'
+  f_phone: 'Your phone number? (for confirmation)'
 
   c_title:        'Test drive confirmed 🚗'
   confirmed_line: 'Your test drive is booked!'
   any_model:      'To choose at the showroom'
-  reminder_note:  "We'll remind you 24 hours and 2 hours before."
+  booking_ref:    'Booking number: {ref}'
   photo_caption:  '{branch} — see you there 👇'
 
   btn_other_time:   '📅 Pick another time'

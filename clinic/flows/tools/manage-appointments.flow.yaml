@@ -353,7 +353,7 @@ steps:
     # Its reminders moved with it, the new time in their words (scheduling.yaml).
     - render:
         render_intent: text_card
-        body: '{$t("manage-appointments.rescheduled")}'
+        body: '{$t("manage-appointments.rescheduled", { slot: $lines($compact([$format_date($hit.local_date + "T" + $hit.local_time, "day_time"), $loc($hit.meta.branch_label)]), " — ") })}'
       memory_note: 'Rescheduled {$state.appointment_id}'
     - end: applied
 

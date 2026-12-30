@@ -38,7 +38,6 @@ strings:
   done_header:   '✅ Your appointment is confirmed'
   done_body:     '👩‍🎨 {stylist} — 🕐 {slot}'
   done_ref:      '🧾 Booking number: #{ref}'
-  done_note:     '⏰ We will send you a reminder the day before.'
   btn_mine:      '🗓️ My appointments'
   btn_services:  '💅 Other services'
   # Two failures, two strings — they shared one line until 2026-08-08, which told a
