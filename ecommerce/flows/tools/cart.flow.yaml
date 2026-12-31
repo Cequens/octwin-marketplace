@@ -26,6 +26,7 @@ input:
   product_id: { type: string, optional: true, describe: 'Product retailer_id — required for add / remove / set_qty.' }
   qty:        { type: number, optional: true, describe: 'Quantity (add defaults to 1; set_qty requires it — 0 removes the line).' }
   confirmed:  { type: boolean, optional: true, describe: 'Pass true only when the shopper explicitly confirmed placing the order (the Confirm tap sets it).' }
+  seen:       { type: number, optional: true, describe: 'Set by the Confirm button only: the total its card showed. Never pass it.' }
 
 entry:
   - else: true
@@ -106,12 +107,11 @@ steps:
     - track: { event: started_checkout, timeline: true }
     # Always require the explicit Confirm tap before an order exists — no accidental
     # orders. Whether payment is then offered is the gateway's answer, not an env's.
-    - if: '$input.confirmed == true'
-      goto: submit_order
     - goto: load_confirm_view
 
   # Pre-submit review: nothing is written yet — the shopper commits via the
-  # Confirm tap, which re-invokes checkout with confirmed: true.
+  # Confirm tap, which re-invokes checkout with confirmed: true. The cart is read again on
+  # that tap too: it may be empty by now (a second tap after the order), or not what the card showed.
   load_confirm_view:
     - do: cart_view
       args: { contact_id: '$contact.id' }
@@ -125,24 +125,28 @@ steps:
       then:
         - render:
             render_intent: detail_card
-            body: '{$t("cart.empty_checkout")}'
+            body: '$coalesce($state.short_note, $t("cart.empty_checkout"))'
             buttons:
               - { title: '{$t("cart.btn_browse")}', on_select: { invoke: 'shop' } }
               - { title: '{$t("cart.btn_home")}',   on_select: { invoke: 'home' } }
-          memory_note: 'Checkout skipped — the cart is empty; offered the catalog.'
+          memory_note: '{$state.short_note != null ? "Order NOT placed — what was in the cart just sold out. " : ""}Checkout skipped — the cart is empty; offered the catalog.'
         - end: applied
+    # The button carries the total its card showed. Another total now (a double tap after a shortage, an older
+    # card, a cart changed since) → the review card again, never an order the shopper did not see.
+    - if: '$input.confirmed == true && $state.short_note == null && ($input.seen == null || $input.seen == $cart.subtotal_minor)'
+      goto: submit_order
     - render:
         render_intent: detail_card
         header: '{$t("cart.confirm_header")}'
-        body:   '$summarize_items($cart.items, "{quantity}× {title} — {line_total}", { separator: "\n" })'
+        body:   '$lines($compact([$state.short_note, $summarize_items($cart.items, "{quantity}× {title} — {line_total}", { separator: "\n" })]), "\n")'
         # No payment promise here — whether the next step is a card checkout or
         # pay-on-delivery is only known after the order exists (see build_payment).
         footer: '{$t("cart.total", { total: $cart.subtotal })}'
         buttons:
-          - { title: '{$t("cart.btn_confirm")}', on_select: { invoke: 'cart', with: { action: checkout, confirmed: true } } }
+          - { title: '{$t("cart.btn_confirm")}', on_select: { invoke: 'cart', with: { action: checkout, confirmed: true, seen: '$cart.subtotal_minor' } } }
           - { title: '{$t("cart.btn_edit")}',    on_select: { invoke: 'cart', with: { action: view } } }
           - { title: '{$t("cart.btn_shop")}',    on_select: { invoke: 'shop' } }
-      memory_note: 'Order NOT placed yet — showed a confirm-order review ({$cart.count} item(s), subtotal {$cart.subtotal}); awaiting the Confirm tap.'
+      memory_note: '{$state.short_note != null ? "Too few in stock, so the cart was cut to what is left. " : ""}Order NOT placed yet — showed a confirm-order review ({$cart.count} item(s), subtotal {$cart.subtotal}); awaiting the Confirm tap.'
     - end: applied
 
   submit_order:
@@ -156,7 +160,26 @@ steps:
           # One point covers both the gateway-checkout and pay-on-delivery branches.
           - track: { event: order_placed, value: '$order.total_minor / 100', timeline: true }
           - goto: build_payment
-        failed: [ { render: { render_intent: text_card, body: '{$t("cart.err_checkout")}' } }, { end: failed } ]
+        failed:
+          # A shop that counts its stock: too few are left of something. Nothing was ordered or taken.
+          - if: '$order.short != null'
+            goto: fit_cart
+          - render: { render_intent: text_card, body: '{$t("cart.err_checkout")}' }
+          - end: failed
+
+  # Cut the short lines to what the shop has (0 takes the line out) and show the review card again, with
+  # the reason on top. Sent back to the cart as it was, the shopper would only be refused again.
+  fit_cart:
+    - assign:
+        state.short_note: '$lines($map($order.short, $item.left > 0 ? $t("cart.only_left", { product: $item.name, left: $item.left }) : $t("cart.none_left", { product: $item.name })), "\n")'
+    - foreach:
+        in: '$order.short'
+        as: line
+        body:
+          - do: cart_update_qty
+            args: { contact_id: '$contact.id', retailer_id: '$line.retailer_id', qty: '$line.left' }
+            bind: fitted
+    - goto: load_confirm_view
 
   # OPEN the payment rail. A configured gateway creates a real hosted checkout
   # session (order → payment_status: pending + the gateway ref stored; its webhook

@@ -59,10 +59,12 @@ strings:
   placed_cash:     '💵 Cash on delivery — please have the amount ready for the courier.'
   placed_transfer: '🏦 We will send you the account number for the transfer, and the order ships once the transfer is confirmed.'
   placed_footer:   'You can ask me about your order at any time 📦'
-  aborted:         'The order is cancelled — your basket is saved as it was 🛒'
+  aborted:         'The order is cancelled — your basket is still saved 🛒'
 
   # Edge steps — a short line + taps that move the shopper on (no model speaks here).
   out_of_stock:    '😔 {product} is sold out right now. Pick from similar scents, or let us help you find yours.'
+  only_left:       '⚠️ Only {left} left of {product}, so your order now has {left}.'
+  none_left:       '😔 {product} has just sold out, so it is no longer in your order.'
   order_failed:    '😔 We could not save your order because of a problem on our side — your basket is kept as it is. Please try again in a little while.'
   unavailable:     '😔 The basket is not available right now. Please try again in a little while.'
   btn_similar:     '✨ Similar scents'

@@ -19,8 +19,9 @@ boutique gets an order record, a fulfilment funnel, and decremented stock.
 
 - **A fulfilment funnel.** `purchase` runs `placed → packed → shipped → delivered`, so the console
   charts stage-by-stage conversion with no extra setup, plus milestones on placed and delivered.
-- **Stock that moves.** Confirming an order decrements each item's stock, and a `low_stock`
-  segment surfaces anything at five or fewer.
+- **Stock that moves, and never sells one bottle twice.** Confirming an order takes each item's stock
+  first. If too few are left, nothing is ordered: the shopper sees what is left and confirms again. A
+  `low_stock` segment surfaces anything at five or fewer.
 - **An operator-editable catalog.** Add a fragrance in the console and both the search and the
   quiz pick it up immediately.
 - **No accidental orders.** The order record only exists after the shopper's ✅.
@@ -46,10 +47,8 @@ Worth reading:
 - `xrm.yaml` — the three entities, `search: { semantic: [...] }` (what makes the quiz work), the
   pipeline + milestones, and the `generate:` demo seed.
 - `flows/tools/cart.flow.yaml` — a `dispatch:` router, an add that upserts on the composite
-  `unique` constraint `(contact_id, sku)` in `xrm.yaml`, and a `collect:` → `approve_apply` →
-  write → `foreach` stock-decrement commit path. One comment in it records a real gotcha: a
-  `record` field's value is not a plain `record_id` — resolve it by the entity's unique `sku`
-  (`record_get match:`) instead.
+  `unique` constraint `(contact_id, sku)` in `xrm.yaml`, and a `collect:` → a ✅ card that carries the
+  total it shows → `record_adjust` (take the stock, or be told what is left) → write commit path.
 - `flows/tools/fragrance-finder.flow.yaml` — a `collect:` whose `derive:` block turns three taps
   into one sentence.
 

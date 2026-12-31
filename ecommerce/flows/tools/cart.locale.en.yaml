@@ -21,3 +21,5 @@ strings:
   err_add:        'Could not add that item right now.'
   err_load:       'Could not load your cart right now.'
   err_checkout:   'Checkout failed — your cart may be empty.'
+  only_left:      '⚠️ Only {left} left of {product}, so your order now has {left}.'
+  none_left:      '😔 {product} has just sold out, so it is no longer in your order.'

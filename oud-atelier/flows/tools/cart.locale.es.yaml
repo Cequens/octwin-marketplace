@@ -59,10 +59,12 @@ strings:
   placed_cash:     '💵 Pago contra entrega — ten preparado el importe para el repartidor.'
   placed_transfer: '🏦 Te enviaremos el número de cuenta para la transferencia, y el pedido se envía una vez confirmada.'
   placed_footer:   'Puedes preguntarme por tu pedido cuando quieras 📦'
-  aborted:         'El pedido está cancelado — tu cesta se conserva tal cual 🛒'
+  aborted:         'El pedido está cancelado — tu cesta sigue guardada 🛒'
 
   # Edge steps — a short line + taps that move the shopper on (no model speaks here).
   out_of_stock:    '😔 {product} está agotado por ahora. Elige entre aromas parecidos, o déjanos ayudarte a encontrar el tuyo.'
+  only_left:       '⚠️ Solo hay {left} de {product}, así que tu pedido ahora tiene {left}.'
+  none_left:       '😔 {product} se acaba de agotar, así que ya no está en tu pedido.'
   order_failed:    '😔 No pudimos guardar tu pedido por un problema nuestro — tu cesta se conserva tal cual. Inténtalo de nuevo en un rato.'
   unavailable:     '😔 La cesta no está disponible ahora mismo. Inténtalo de nuevo en un rato.'
   btn_similar:     '✨ Aromas parecidos'
