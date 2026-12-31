@@ -105,6 +105,7 @@ steps:
             label:    '$t("book-tour.label.guardian")'
             describe: "The guardian's name for the visitor list."
           - field: party_size
+            type: choice
             label: '$t("book-tour.label.party")'
             options:
               header: book-tour.field_header.party

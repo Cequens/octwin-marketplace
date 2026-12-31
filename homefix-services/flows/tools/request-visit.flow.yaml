@@ -159,6 +159,7 @@ steps:
                 description: '$coalesce($item.fields.address, "")'
               auto_resolve: true
           - field: emirate
+            type: choice
             when: '$state.property_id == "__new"'
             label: '$t("request-visit.label.emirate")'
             options:
@@ -198,6 +199,7 @@ steps:
             label:    '$t("request-visit.label.phone")'
             describe: 'The number the technician rings on arrival or if they are delayed.'
           - field: preferred_window
+            type: choice
             label: '$t("request-visit.label.window")'
             options:
               header: request-visit.field_header.window
@@ -236,8 +238,23 @@ steps:
         not_found: [{ goto: create_property }]   # deleted between turns → fall back to creating one
         failed:  []
 
+  # The saved home's emirate and address also go into `$state`, so a correction on the ✅ card has
+  # something to differ from. Back here for the SAME home with a different value = the customer said
+  # the visit is somewhere else: that is a new address, never a silent edit of the saved home. The
+  # old street and pin belong to the old place: the pin is dropped, and the street is asked again
+  # unless the customer just gave the new one.
   adopt_existing:
+    - if: '$state.home_id == $state.property_id && ($state.emirate != $prop_row.fields.emirate || $state.address != $prop_row.fields.address)'
+      then:
+        - assign:
+            state.property_id: '__new'
+            state.address: '$state.address != $prop_row.fields.address ? $state.address : null'
+            state.pin: null
+        - goto: collect_fields
     - assign:
+        state.home_id: '$state.property_id'
+        state.emirate: '$prop_row.fields.emirate'
+        state.address: '$prop_row.fields.address'
         prop_id:     '$prop_row.id'
         eff_address: '$prop_row.fields.address'
         eff_emirate: '$prop_row.fields.emirate'

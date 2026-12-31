@@ -79,3 +79,7 @@ strings:
   weight.under_5:   'Up to 5 kg'
   weight.under_20:  'Up to 20 kg'
   weight.over_20:   'Over 20 kg'
+
+  window.morning:   'Morning'
+  window.afternoon: 'Afternoon'
+  window.evening:   'Evening'

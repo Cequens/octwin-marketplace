@@ -42,6 +42,7 @@ steps:
                 - { value: standard, label: book-pickup.svc.standard }
                 - { value: bulky,    label: book-pickup.svc.bulky }
           - field: from_region
+            type: choice
             label: '$t("book-pickup.label.from")'
             options:
               header: book-pickup.field_header.from
@@ -52,6 +53,7 @@ steps:
                 - { value: delta,      label: book-pickup.reg.delta }
                 - { value: upper,      label: book-pickup.reg.upper }
           - field: to_region
+            type: choice
             label: '$t("book-pickup.label.to")'
             options:
               header: book-pickup.field_header.to
@@ -62,6 +64,7 @@ steps:
                 - { value: delta,      label: book-pickup.reg.delta }
                 - { value: upper,      label: book-pickup.reg.upper }
           - field: weight_band
+            type: choice
             label: '$t("book-pickup.label.weight")'
             options:
               header: book-pickup.field_header.weight
@@ -103,6 +106,7 @@ steps:
             label:    '$t("book-pickup.label.sender_phone")'
             describe: "The sender's own number, for the rider at pickup."
           - field: window
+            type: choice
             label: '$t("book-pickup.label.window")'
             options:
               header: book-pickup.field_header.window
@@ -150,6 +154,7 @@ steps:
                     $t("book-pickup.preview.weight", { weight: $enum_label($state.weight_band, "weight", $state.weight_band) }),
                     $t("book-pickup.preview.price", { price: $format_money($price, "EGP") }),
                     $t("book-pickup.preview.eta", { hours: $eta }),
+                    $t("book-pickup.preview.window", { window: $enum_label($state.window, "window", $state.window) }),
                     $t("book-pickup.preview.address", { address: $state.pickup_address })
                   ]), "\n")'
         header:        '{$t("book-pickup.approve_header")}'
@@ -169,6 +174,8 @@ steps:
                     $t("book-pickup.preview.header"),
                     $t("book-pickup.preview.service", { service: $enum_label($state.service, "service", $state.service) }),
                     $t("book-pickup.preview.route", { from: $enum_label($state.from_region, "region", $state.from_region), to: $enum_label($state.to_region, "region", $state.to_region) }),
+                    $t("book-pickup.preview.weight", { weight: $enum_label($state.weight_band, "weight", $state.weight_band) }),
+                    $t("book-pickup.preview.window", { window: $enum_label($state.window, "window", $state.window) }),
                     $t("book-pickup.preview.address", { address: $state.pickup_address }),
                     $t("book-pickup.preview.no_rate")
                   ]), "\n")'

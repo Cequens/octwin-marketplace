@@ -232,6 +232,7 @@ steps:
             label:    '$t("otc.label.name")'
             describe: "The customer's name for the delivery."
           - field: delivery_area
+            type: choice
             label: '$t("otc.label.area")'
             options:
               header: otc.field_header.area
@@ -260,6 +261,7 @@ steps:
             label:    '$t("otc.label.phone")'
             describe: 'A mobile number the pharmacy can call.'
           - field: payment_method
+            type: choice
             label: '$t("otc.label.payment")'
             options:
               header: otc.field_header.payment
@@ -279,6 +281,7 @@ steps:
                     $t("otc.fee", { fee: $format_money($fee, "EGP") }),
                     $t("otc.total", { total: $format_money($order_total, "EGP") }),
                     $t("otc.preview.to", { name: $state.patient_name }),
+                    $t("otc.preview.area", { area: $enum_label($state.delivery_area, "area", $state.delivery_area) }),
                     $t("otc.preview.address", { address: $state.address }),
                     $t("otc.preview.payment", { payment: $enum_lookup($state.payment_method, { cash_on_delivery: $t("otc.pay.cash_plain"), card_on_delivery: $t("otc.pay.card_plain") }, $state.payment_method) })
                   ]), "\n")'

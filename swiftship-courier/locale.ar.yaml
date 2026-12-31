@@ -75,3 +75,7 @@ strings:
   weight.under_5:   'حتى ٥ كيلو'
   weight.under_20:  'حتى ٢٠ كيلو'
   weight.over_20:   'أكثر من ٢٠ كيلو'
+
+  window.morning:   'صباحاً'
+  window.afternoon: 'بعد الظهر'
+  window.evening:   'مساءً'

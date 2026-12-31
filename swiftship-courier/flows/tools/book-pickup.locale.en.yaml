@@ -51,6 +51,7 @@ strings:
   preview.weight:   '⚖️ Weight: {weight}'
   preview.price:    '💰 Price: {price}'
   preview.eta:      '⏱️ Delivery takes about {hours} hours'
+  preview.window:   '🕐 Collection time: {window}'
   preview.address:  '🏠 Collect from: {address}'
   preview.no_rate:  'ℹ️ There is no published price for this route — our team will price it and contact you before collection.'
   approve_header:   '🚚 Review the request'

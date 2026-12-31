@@ -55,6 +55,7 @@ strings:
   confirm_footer:   'راجع الطلب واضغط تأكيد.'
   preview.header:   '🧾 طلبك:'
   preview.to:       '👤 الاسم: {name}'
+  preview.area:     '🏙️ المنطقة: {area}'
   preview.address:  '📍 العنوان: {address}'
   preview.payment:  '💳 الدفع: {payment}'
 

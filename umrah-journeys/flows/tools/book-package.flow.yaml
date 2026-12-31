@@ -81,6 +81,7 @@ steps:
                 selection:   { pkg_name: '$item.fields.name' }
               auto_resolve: true
           - field: travellers
+            type: choice
             label: '$t("book-package.label.travellers")'
             options:
               header: book-package.field_header.travellers
@@ -91,6 +92,7 @@ steps:
                 - { value: '4', label: book-package.travellers.four }
                 - { value: '6', label: book-package.travellers.six }
           - field: room_type
+            type: choice
             label: '$t("book-package.label.room")'
             options:
               header: book-package.field_header.room
@@ -100,6 +102,7 @@ steps:
                 - { value: triple, label: book-package.room.triple }
                 - { value: quad,   label: book-package.room.quad }
           - field: departure_city
+            type: choice
             label: '$t("book-package.label.city")'
             options:
               header: book-package.field_header.city
@@ -112,6 +115,7 @@ steps:
                 - { value: casablanca, label: book-package.city.casablanca }
                 - { value: jakarta,    label: book-package.city.jakarta }
           - field: travel_month
+            type: choice
             label: '$t("book-package.label.month")'
             options:
               header: book-package.field_header.month

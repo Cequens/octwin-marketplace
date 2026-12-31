@@ -55,6 +55,7 @@ strings:
   confirm_footer:   'Check the order and tap confirm.'
   preview.header:   '🧾 Your order:'
   preview.to:       '👤 Name: {name}'
+  preview.area:     '🏙️ Area: {area}'
   preview.address:  '📍 Address: {address}'
   preview.payment:  '💳 Payment: {payment}'
 

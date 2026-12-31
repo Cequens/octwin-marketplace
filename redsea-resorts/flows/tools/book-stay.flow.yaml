@@ -103,6 +103,7 @@ steps:
                   slot_minutes: '$item.slot_minutes'
                   slot_label:   '$format_date($item.local_date)'
           - field: nights_band
+            type: choice
             label: '$t("book-stay.label.nights")'
             options:
               header: book-stay.field_header.nights
@@ -114,6 +115,7 @@ steps:
                 - { value: n10, label: book-stay.nights.n10 }
                 - { value: n14, label: book-stay.nights.n14 }
           - field: party_band
+            type: choice
             label: '$t("book-stay.label.adults")'
             options:
               header: book-stay.field_header.adults
@@ -124,6 +126,7 @@ steps:
                 - { value: a3, label: book-stay.adults.a3 }
                 - { value: a4, label: book-stay.adults.a4 }
           - field: children_band
+            type: choice
             label: '$t("book-stay.label.children")'
             options:
               header: book-stay.field_header.children
@@ -134,6 +137,7 @@ steps:
                 - { value: c2, label: book-stay.children.c2 }
                 - { value: c3, label: book-stay.children.c3 }
           - field: board
+            type: choice
             label: '$t("book-stay.label.board")'
             options:
               header: book-stay.field_header.board

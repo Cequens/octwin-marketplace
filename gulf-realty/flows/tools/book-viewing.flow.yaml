@@ -167,6 +167,7 @@ steps:
                 label: '$format_date($item.local_date + "T" + $item.local_time, "time")'
                 description: '$format_date($item.local_date)'
           - field: party_size
+            type: choice
             label: '$t("book-viewing.label.party")'
             options:
               header: book-viewing.field_header.party

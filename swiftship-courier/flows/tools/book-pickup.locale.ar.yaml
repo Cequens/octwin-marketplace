@@ -51,6 +51,7 @@ strings:
   preview.weight:   '⚖️ الوزن: {weight}'
   preview.price:    '💰 السعر: {price}'
   preview.eta:      '⏱️ مدة التوصيل: حوالي {hours} ساعة'
+  preview.window:   '🕐 وقت الاستلام: {window}'
   preview.address:  '🏠 الاستلام من: {address}'
   preview.no_rate:  'ℹ️ مفيش سعر منشور للمسار ده — فريقنا بيسعّره ويتواصل معاك قبل الاستلام.'
   approve_header:   '🚚 مراجعة الطلب'

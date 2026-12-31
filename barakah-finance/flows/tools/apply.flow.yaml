@@ -116,6 +116,7 @@ steps:
             label:    '$t("apply.label.name")'
             describe: 'Full name as printed on the national ID.'
           - field: employment
+            type: choice
             label: '$t("apply.label.employment")'
             options:
               header: apply.field_header.employment
@@ -126,6 +127,7 @@ steps:
                 - { value: self_employed, label: apply.emp.self_employed }
                 - { value: retired,       label: apply.emp.retired }
           - field: city
+            type: choice
             label: '$t("apply.label.city")'
             options:
               header: apply.field_header.city
